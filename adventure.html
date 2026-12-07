@@ -1,0 +1,693 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="情境大冒險">
+<meta name="theme-color" content="#16295a"><meta name="color-scheme" content="light dark">
+<link rel="manifest" href="adventure.webmanifest"><link rel="apple-touch-icon" href="a-icon-180.png"><link rel="icon" href="a-icon-192.png">
+<title>英語護照 情境大冒險</title>
+<style>
+:root{
+  --ink:#14274e;--ink2:#51628a;--paper:#f3f6fb;--card:#fff;--line:#d5deee;
+  --cover:#16295a;--gold:#f5bd3a;--gold-ink:#5b3d00;--red:#d8364a;--green:#178f72;--blue:#2c7be0;--violet:#6a4fb0;
+  --ok:#dcf4ea;--ok-line:#178f72;--bad:#fde4e7;--bad-line:#d8364a;
+  --shadow:0 1px 0 rgba(20,39,78,.06),0 6px 18px rgba(20,39,78,.08);
+  --font:"PingFang TC","Noto Sans TC","Microsoft JhengHei",ui-rounded,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--ink:#eaf0ff;--ink2:#9fb0d6;--paper:#0d1730;--card:#172647;--line:#2a3b64;--cover:#1a2f66;--ok:#0f3a33;--bad:#43202b;--shadow:0 1px 0 rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35)}}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.45;padding:0 16px 48px;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+button[disabled]{cursor:default}
+.wrap{max-width:980px;margin-inline:auto}
+h1,h2,h3,p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:700;color:var(--ink2)}
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:12px;background:var(--paper)}
+.bar h2{flex:1;font-size:21px;min-width:0}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:46px;padding:0 16px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:700;font-size:16px;box-shadow:var(--shadow);white-space:nowrap}
+.pill:active{transform:translateY(1px)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border-radius:16px;background:var(--cover);color:#fff;font-weight:700;font-size:19px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn.gold{background:var(--gold);color:var(--gold-ink)}
+.btn[disabled]{opacity:.4}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+.hint{color:var(--ink2);font-size:15px;text-align:center;margin-top:14px}
+.say{display:inline-flex;align-items:center;justify-content:center;width:64px;height:64px;border-radius:50%;background:var(--blue);color:#fff;font-size:28px;box-shadow:0 4px 0 rgba(0,0,0,.18);flex:none}
+.say:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.say.sm{width:48px;height:48px;font-size:21px}
+.say.kid{background:var(--green)}
+
+/* cover */
+.cover{position:relative;overflow:hidden;background:var(--cover);color:#fff;border-radius:22px;padding:24px;margin-top:10px;display:grid;gap:12px;grid-template-columns:1fr auto;align-items:center}
+.cover:before{content:"";position:absolute;inset:10px;border:2px solid rgba(245,189,58,.55);border-radius:14px;pointer-events:none}
+.cover .eyebrow{color:var(--gold)}
+.cover h1{font-size:clamp(26px,5.4vw,40px);line-height:1.2;text-wrap:balance}
+.cover .credit{color:var(--gold);font-weight:700;letter-spacing:.08em;font-size:16px;margin-top:4px}
+.cover .who{color:#cfd9f5;font-size:16px;margin-top:8px}
+.coin{width:112px;height:112px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;text-align:center;color:var(--gold);line-height:1.05;flex:none}
+.coin b{font-size:30px;display:block}.coin span{font-size:12px;letter-spacing:.08em}
+@media (max-width:520px){.cover{grid-template-columns:1fr}.coin{width:auto;height:auto;border-radius:16px;padding:10px}}
+.sec{margin:24px 0 12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec h2{font-size:21px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.lvcard{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;display:grid;gap:6px;box-shadow:var(--shadow);min-height:150px;align-content:start}
+.lvcard:active{transform:translateY(2px)}
+.lvcard .no{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--ink2)}
+.lvcard .nm{font-weight:700;font-size:17px;line-height:1.25;text-wrap:balance}
+.lvcard .meter{display:flex;gap:5px;margin-top:auto}
+.lvcard .meter i{flex:1;height:8px;border-radius:4px;background:var(--line)}
+.lvcard .meter i.on{background:var(--green)}
+.lvcard .pts{font-size:14px;color:var(--ink2);font-weight:700}
+.lvcard.done{border-color:var(--gold)}
+.lvcard .tag{position:absolute;right:10px;top:10px;font-size:12px;font-weight:800;color:var(--gold-ink);background:var(--gold);border-radius:999px;padding:2px 8px}
+
+/* level page */
+.lvhead{display:flex;gap:14px;align-items:center;margin:4px 0 16px}
+.lvhead .emo{width:72px;height:72px;font-size:38px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px dashed var(--line);flex:none}
+.lvhead h1{font-size:27px;line-height:1.15}
+.lvhead p{color:var(--ink2)}
+.games{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:12px}
+.game{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:86px;box-shadow:var(--shadow)}
+.game:active{transform:translateY(2px)}
+.game .ic{font-size:32px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none;background:var(--paper)}
+.game b{display:block;font-size:19px}.game small{color:var(--ink2);font-size:14px;display:block}
+.game .st{margin-left:auto;flex:none;text-align:center;font-weight:800;font-size:14px;color:var(--ink2);min-width:58px}
+.game .st.ok{color:var(--green)}
+.game.pass{border-color:var(--green)}
+
+/* scratch card */
+.scratchwrap{margin-top:22px;display:grid;justify-items:center;gap:10px}
+#sc{width:min(420px,100%)}
+.scratch{position:relative;width:100%;aspect-ratio:2/1;border-radius:20px;overflow:hidden;background:linear-gradient(135deg,#fff4cf,#ffe08a);border:3px solid var(--gold);box-shadow:var(--shadow);color:#5b3d00;touch-action:none}
+.scratch .prize{position:absolute;inset:0;display:grid;place-items:center;text-align:center;line-height:1.15}
+.scratch .prize b{font-size:54px;display:block}
+.scratch .prize small{font-size:15px}
+.scratch canvas{position:absolute;inset:0;width:100%;height:100%}
+.scratch.locked{background:var(--card);border:3px dashed var(--line);color:var(--ink2)}
+
+/* question area */
+.qhead{display:flex;justify-content:space-between;color:var(--ink2);font-weight:700;font-variant-numeric:tabular-nums}
+.prog{height:12px;border-radius:999px;background:var(--line);overflow:hidden;margin:4px 0 14px}
+.prog i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s}
+.stage{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:18px;box-shadow:var(--shadow);display:grid;gap:12px}
+.scene{display:flex;align-items:center;gap:10px;color:var(--ink2);font-weight:700}
+.scene .se{font-size:34px}
+.bubble{display:flex;gap:10px;align-items:flex-start}
+.bubble .av{width:52px;height:52px;border-radius:50%;background:var(--paper);display:grid;place-items:center;font-size:30px;flex:none;border:2px solid var(--line)}
+.bubble .tx{background:var(--paper);border-radius:4px 18px 18px 18px;padding:10px 14px;min-height:52px;flex:1;display:grid;gap:2px}
+.bubble.me{flex-direction:row-reverse}
+.bubble.me .tx{border-radius:18px 4px 18px 18px;background:color-mix(in srgb,var(--green) 14%,var(--card))}
+.bubble .who{font-size:13px;font-weight:700;color:var(--ink2)}
+.bubble .en{font-size:clamp(20px,4.6vw,26px);font-weight:700;line-height:1.3}
+.bubble .zh{font-size:16px;color:var(--ink2)}
+.bubble .hide{color:var(--ink2);font-size:16px}
+.ask{font-size:18px;font-weight:700;text-align:center}
+.opts{display:grid;gap:10px;margin-top:12px}
+.opt{min-height:66px;padding:10px 16px;border-radius:16px;background:var(--card);border:3px solid var(--line);font-size:clamp(19px,4.2vw,24px);font-weight:700;text-align:left;box-shadow:var(--shadow);overflow-wrap:anywhere}
+.opt.chunk{text-align:center}
+.opts.row{grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr))}
+.opt:active{transform:translateY(2px)}
+.opt.right{background:var(--ok);border-color:var(--ok-line)}
+.opt.wrong{background:var(--bad);border-color:var(--bad-line)}
+.opt.dim{opacity:.5}
+.feedback{margin-top:12px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;min-height:60px}
+.feedback .msg{font-size:21px;font-weight:800}
+.feedback .msg.ok{color:var(--green)}.feedback .msg.no{color:var(--red)}
+.feedback .msg small{display:block;font-size:16px;font-weight:500;color:var(--ink2)}
+.blank{display:inline-block;min-width:90px;border-bottom:3px solid var(--blue);color:var(--blue);text-align:center}
+
+/* train */
+.track{position:relative;min-height:88px;border-radius:16px;background:repeating-linear-gradient(90deg,var(--line) 0 14px,transparent 14px 26px) bottom/100% 6px no-repeat;display:flex;flex-wrap:wrap;gap:6px;align-items:flex-end;padding:8px 8px 14px}
+.track .loco{font-size:44px;line-height:1}
+.track.go{animation:depart 1s ease-in forwards}
+@keyframes depart{to{transform:translateX(110%);opacity:0}}
+.car{min-height:52px;padding:0 14px;border-radius:12px;background:var(--gold);color:var(--gold-ink);font-weight:800;font-size:19px;border:2px solid #d9a21f;box-shadow:0 3px 0 rgba(0,0,0,.15)}
+.cars{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:12px}
+.cars .car{background:var(--card);color:var(--ink);border-color:var(--line)}
+.cars .car.used{opacity:.25;pointer-events:none}
+.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+
+/* judge */
+.timer{height:10px;border-radius:999px;background:var(--line);overflow:hidden}
+.timer i{display:block;height:100%;width:100%;background:var(--gold);transform-origin:left}
+.judge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+.judge .opt{text-align:center;font-size:24px;min-height:84px}
+
+/* dub */
+.rec{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 26px;border-radius:999px;background:var(--red);color:#fff;font-weight:800;font-size:19px;box-shadow:0 4px 0 rgba(0,0,0,.18);user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;touch-action:none}
+.rec.on{animation:pulse 1s infinite}
+@keyframes pulse{50%{box-shadow:0 4px 0 rgba(0,0,0,.18),0 0 0 12px rgba(216,54,74,.18)}}
+.center{display:grid;justify-items:center;gap:10px;text-align:center}
+
+
+.speechscore{display:grid;justify-items:center;gap:2px;padding:10px 18px;border-radius:18px;border:3px solid var(--line);min-width:220px}
+.speechscore b{font-size:56px;line-height:1}.speechscore span{font-weight:800}.speechscore small{color:var(--ink2);font-size:14px}
+.speechscore em{font-style:normal;font-size:15px;color:var(--ink2);max-width:520px}
+.speechscore.great{border-color:var(--green);background:var(--ok)}.speechscore.good{border-color:var(--gold)}.speechscore.try{border-color:var(--red);background:var(--bad)}
+.michelp{background:var(--paper);border:2px dashed var(--red);border-radius:16px;padding:12px 16px;text-align:left;max-width:620px;display:grid;gap:8px}
+.michelp ol{margin:0;padding-left:22px;display:grid;gap:6px}
+/* results */
+.result{text-align:center;display:grid;gap:12px;justify-items:center;padding-top:14px}
+.result .score{font-size:64px;font-weight:800;line-height:1}
+.stars{font-size:40px;letter-spacing:6px}
+.codebox{background:var(--card);border:3px solid var(--gold);border-radius:18px;padding:16px;font-family:ui-monospace,Menlo,monospace;font-size:clamp(18px,4.6vw,26px);font-weight:800;letter-spacing:.04em;word-break:break-all;text-align:center}
+table.sum{border-collapse:collapse;width:100%;margin-top:10px;font-size:16px}
+table.sum th,table.sum td{border-bottom:1px solid var(--line);padding:8px;text-align:left}
+table.sum td.n{text-align:right;font-variant-numeric:tabular-nums}
+
+/* forms / lock */
+.form{display:grid;gap:12px;max-width:420px;margin:20px auto}
+.form label{font-weight:700}
+.form input{font:inherit;font-size:20px;min-height:52px;border-radius:12px;border:2px solid var(--line);padding:0 14px;background:var(--card);color:var(--ink);width:100%}
+.lock{position:fixed;inset:0;z-index:50;background:var(--cover);color:#fff;display:grid;place-items:center;padding:24px 16px;overflow:auto}
+.lock .box{width:min(360px,100%);text-align:center;display:grid;gap:14px;justify-items:center}
+.lock .eyebrow{color:var(--gold)}
+.lock h1{font-size:clamp(24px,6vw,30px);line-height:1.2}
+.lock .credit2{color:var(--gold);font-weight:700;font-size:15px}
+.lock .msg{min-height:26px;color:#cfd9f5}.lock .msg.bad{color:#ffb3bd}
+.pdots{display:flex;gap:16px}.pdots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--gold);display:block}.pdots i.on{background:var(--gold)}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.pad button{min-height:66px;border-radius:18px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);color:#fff;font-size:28px;font-weight:700}
+.pad button.ghost{background:none;border-color:transparent;font-size:20px;color:#cfd9f5}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cover);color:#fff;padding:10px 18px;border-radius:999px;font-size:15px;z-index:20;max-width:90vw;text-align:center}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:30}
+.confetti i{position:absolute;top:-40px;font-style:normal;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.track.go,.shake,.rec.on{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+const DATA=[{"id":1,"name":"動物與交通工具","items":[{"id":"1-1","e":"🦁","scene":"動物園","who":"朋友","voice":"friend","npc":"Look! What animal is that?","npczh":"看！那是什麼動物？","rep":"It's a lion. It's so big!","repzh":"那是獅子，牠好大！","chunk":"It's a","wrong":["It are a","Its a are"]},{"id":"1-2","e":"🐒","scene":"動物園","who":"老師","voice":"teacher","npc":"What do monkeys like to eat?","npczh":"猴子喜歡吃什麼？","rep":"Monkeys like bananas.","repzh":"猴子喜歡香蕉。","chunk":"Monkeys like","wrong":["Monkeys likes","Monkey like"]},{"id":"1-3","e":"🐶","scene":"家裡","who":"媽媽","voice":"mom","npc":"Can you walk the dog?","npczh":"你可以去遛狗嗎？","rep":"Yes, I can walk the dog.","repzh":"可以，我可以去遛狗。","chunk":"I can walk","wrong":["I can walks","I can to walk"]},{"id":"1-4","e":"🚌","scene":"上學路上","who":"朋友","voice":"friend","npc":"How do you go to school?","npczh":"你怎麼去上學？","rep":"I go to school by bus.","repzh":"我搭公車上學。","chunk":"by bus","wrong":["on bus","by a bus"]},{"id":"1-5","e":"🚲","scene":"公園","who":"爸爸","voice":"dad","npc":"Do you want to ride a bike?","npczh":"你想騎腳踏車嗎？","rep":"Yes! I like riding my bike.","repzh":"好！我喜歡騎我的腳踏車。","chunk":"I like riding","wrong":["I like ride","I likes riding"]},{"id":"1-6","e":"🚕","scene":"路邊","who":"媽媽","voice":"mom","npc":"We are late. Let's take a taxi.","npczh":"我們遲到了，搭計程車吧。","rep":"OK. Look, there's a taxi!","repzh":"好。看，那裡有一輛計程車！","chunk":"there's a","wrong":["there are a","there is an"]},{"id":"1-7","e":"✈️","scene":"機場","who":"爸爸","voice":"dad","npc":"This is our plane. Are you excited?","npczh":"這是我們的飛機。你興奮嗎？","rep":"Yes! I love planes!","repzh":"是的！我好喜歡飛機！","chunk":"I love","wrong":["I loves","I am love"]},{"id":"1-8","e":"🐢","scene":"寵物店","who":"店員","voice":"man","npc":"Which pet do you like?","npczh":"你喜歡哪一隻寵物？","rep":"I like the turtle. It's cute.","repzh":"我喜歡那隻烏龜，牠很可愛。","chunk":"I like the","wrong":["I likes the","I like a the"]},{"id":"1-9","e":"🚇","scene":"校外教學","who":"老師","voice":"teacher","npc":"How do we go to the museum?","npczh":"我們要怎麼去博物館？","rep":"We can take the MRT.","repzh":"我們可以搭捷運。","chunk":"We can take","wrong":["We can takes","We can taking"]},{"id":"1-10","e":"🐘","scene":"動物園","who":"朋友","voice":"friend","npc":"How many elephants can you see?","npczh":"你看到幾隻大象？","rep":"I can see two elephants.","repzh":"我看到兩隻大象。","chunk":"two elephants","wrong":["two elephant","two an elephants"]}],"emoji":"🦁"},{"id":2,"name":"家人與代名詞","items":[{"id":"2-1","e":"👧","scene":"家裡","who":"朋友","voice":"friend","npc":"Who is she?","npczh":"她是誰？","rep":"She is my sister.","repzh":"她是我的姊姊。","chunk":"She is","wrong":["She are","Her is"]},{"id":"2-2","e":"📷","scene":"教室","who":"老師","voice":"teacher","npc":"Is this your family?","npczh":"這是你的家人嗎？","rep":"Yes. This is my family.","repzh":"是的，這是我的家人。","chunk":"This is my","wrong":["This are my","These is my"]},{"id":"2-3","e":"👴","scene":"公園","who":"朋友","voice":"friend","npc":"Who is he?","npczh":"他是誰？","rep":"He is my grandpa.","repzh":"他是我的爺爺。","chunk":"He is","wrong":["He am","His is"]},{"id":"2-4","e":"👩","scene":"學校門口","who":"老師","voice":"teacher","npc":"Is your mom here?","npczh":"你媽媽來了嗎？","rep":"Yes, she is. She's over there.","repzh":"是的，她在那邊。","chunk":"she is","wrong":["she does","she are"]},{"id":"2-5","e":"🎂","scene":"家裡","who":"奶奶","voice":"grandma","npc":"How old are you?","npczh":"你幾歲了？","rep":"I'm ten years old.","repzh":"我十歲了。","chunk":"I'm ten","wrong":["I ten","I'm is ten"]},{"id":"2-6","e":"🍽️","scene":"晚餐時間","who":"媽媽","voice":"mom","npc":"Where is Dad?","npczh":"爸爸在哪裡？","rep":"He's in the kitchen.","repzh":"他在廚房。","chunk":"He's","wrong":["She's","They're"]},{"id":"2-7","e":"👫","scene":"操場","who":"老師","voice":"teacher","npc":"Are they your friends?","npczh":"他們是你的朋友嗎？","rep":"Yes, they are my friends.","repzh":"是的，他們是我的朋友。","chunk":"they are","wrong":["they is","them are"]},{"id":"2-8","e":"🧸","scene":"教室","who":"朋友","voice":"friend","npc":"Is this your toy?","npczh":"這是你的玩具嗎？","rep":"No, it's not. It's my brother's.","repzh":"不是，那是我弟弟的。","chunk":"my brother's","wrong":["my brother","me brother's"]},{"id":"2-9","e":"🌳","scene":"家裡","who":"爸爸","voice":"dad","npc":"What do we do on Sundays?","npczh":"我們星期天都做什麼？","rep":"We go to the park together.","repzh":"我們一起去公園。","chunk":"We go","wrong":["We goes","Us go"]},{"id":"2-10","e":"🍎","scene":"家裡","who":"媽媽","voice":"mom","npc":"Do you want an apple or a banana?","npczh":"你要一顆蘋果還是一根香蕉？","rep":"An apple, please.","repzh":"請給我一顆蘋果。","chunk":"An apple","wrong":["A apple","An apples"]}],"emoji":"👨‍👩‍👧‍👦"},{"id":3,"name":"身體部位與狀態","items":[{"id":"3-1","e":"🏥","scene":"健康中心","who":"護理師","voice":"woman","npc":"What's wrong?","npczh":"怎麼了？","rep":"I have a headache.","repzh":"我頭痛。","chunk":"I have a","wrong":["I am a","I has a"]},{"id":"3-2","e":"🦷","scene":"牙醫診所","who":"醫生","voice":"man","npc":"Does it hurt?","npczh":"會痛嗎？","rep":"Yes. I have a toothache.","repzh":"會，我牙痛。","chunk":"toothache","wrong":["headache","stomachache"]},{"id":"3-3","e":"💧","scene":"操場","who":"老師","voice":"teacher","npc":"Do you want some water?","npczh":"你要喝點水嗎？","rep":"Yes, please. I'm thirsty.","repzh":"好，麻煩了，我口渴了。","chunk":"I'm thirsty","wrong":["I thirsty","I'm thirst"]},{"id":"3-4","e":"🍱","scene":"午餐時間","who":"媽媽","voice":"mom","npc":"Are you hungry?","npczh":"你餓了嗎？","rep":"Yes, I'm very hungry.","repzh":"是的，我好餓。","chunk":"I'm very","wrong":["I very","I'm much"]},{"id":"3-5","e":"🤧","scene":"家裡","who":"媽媽","voice":"mom","npc":"You have a runny nose.","npczh":"你在流鼻水。","rep":"I feel sick, Mom.","repzh":"媽，我覺得不舒服。","chunk":"I feel","wrong":["I feels","I am feel"]},{"id":"3-6","e":"🧼","scene":"洗手台","who":"老師","voice":"teacher","npc":"Wash your hands, please.","npczh":"請洗手。","rep":"OK. My hands are clean now.","repzh":"好，我的手現在乾淨了。","chunk":"My hands are","wrong":["My hands is","My hand are"]},{"id":"3-7","e":"👂","scene":"教室","who":"老師","voice":"teacher","npc":"Can you hear me?","npczh":"你聽得到我說話嗎？","rep":"Yes, I can hear you.","repzh":"可以，我聽得到。","chunk":"I can hear","wrong":["I can hears","I can hearing"]},{"id":"3-8","e":"🤕","scene":"操場","who":"朋友","voice":"friend","npc":"What happened to your leg?","npczh":"你的腳怎麼了？","rep":"I hurt my leg.","repzh":"我的腳受傷了。","chunk":"I hurt my","wrong":["I hurts my","I hurt me"]},{"id":"3-9","e":"🗣️","scene":"醫院","who":"醫生","voice":"man","npc":"Open your mouth, please.","npczh":"請張開嘴巴。","rep":"My throat is sore.","repzh":"我喉嚨痛。","chunk":"My throat is","wrong":["My throat are","My throat am"]},{"id":"3-10","e":"🍬","scene":"家裡","who":"媽媽","voice":"mom","npc":"Don't eat too much candy.","npczh":"不要吃太多糖果。","rep":"Oh no, I have a stomachache.","repzh":"糟糕，我肚子痛。","chunk":"stomachache","wrong":["toothache","headache"]}],"emoji":"🧍"},{"id":4,"name":"動詞一","items":[{"id":"4-1","e":"🧹","scene":"教室","who":"老師","voice":"teacher","npc":"Please help me clean the classroom.","npczh":"請幫我打掃教室。","rep":"Sure, I can help you.","repzh":"好，我可以幫你。","chunk":"I can help","wrong":["I can helps","I can to help"]},{"id":"4-2","e":"😷","scene":"公車上","who":"媽媽","voice":"mom","npc":"Put on your mask, please.","npczh":"請戴上口罩。","rep":"OK. I'll wear my mask.","repzh":"好，我會戴口罩。","chunk":"I'll wear","wrong":["I'll wears","I'll wearing"]},{"id":"4-3","e":"🍽️","scene":"餐桌","who":"媽媽","voice":"mom","npc":"Dinner is ready!","npczh":"晚餐好了！","rep":"I have to wash my hands first.","repzh":"我得先洗手。","chunk":"I have to","wrong":["I has to","I have"]},{"id":"4-4","e":"🔍","scene":"教室","who":"朋友","voice":"friend","npc":"I can't find my eraser.","npczh":"我找不到我的橡皮擦。","rep":"Let me help you find it.","repzh":"我幫你找。","chunk":"Let me","wrong":["Let I","Lets me"]},{"id":"4-5","e":"🏃","scene":"操場","who":"老師","voice":"teacher","npc":"Are you tired?","npczh":"你累了嗎？","rep":"Yes. I need to rest.","repzh":"是的，我需要休息。","chunk":"I need to","wrong":["I need","I needs to"]},{"id":"4-6","e":"🛒","scene":"商店","who":"店員","voice":"man","npc":"That's fifty dollars.","npczh":"一共五十元。","rep":"Here is fifty dollars.","repzh":"這是五十元。","chunk":"Here is","wrong":["Here are","Here am"]},{"id":"4-7","e":"✏️","scene":"教室","who":"老師","voice":"teacher","npc":"Please write your name.","npczh":"請寫下你的名字。","rep":"OK. I'm writing my name.","repzh":"好，我正在寫我的名字。","chunk":"I'm writing","wrong":["I writing","I'm write"]},{"id":"4-8","e":"🔁","scene":"英文課","who":"老師","voice":"teacher","npc":"Please open your book to page twenty.","npczh":"請把課本翻到第二十頁。","rep":"Sorry, can you repeat that?","repzh":"對不起，可以再說一次嗎？","chunk":"can you repeat","wrong":["can you repeats","you can repeat"]},{"id":"4-9","e":"♻️","scene":"家裡","who":"媽媽","voice":"mom","npc":"Don't throw away this bottle.","npczh":"不要丟掉這個瓶子。","rep":"OK. We can reuse it.","repzh":"好，我們可以再利用它。","chunk":"We can reuse","wrong":["We can reuses","We reuse can"]},{"id":"4-10","e":"🍪","scene":"廚房","who":"媽媽","voice":"mom","npc":"Do you want to try my cookies?","npczh":"你想嚐嚐我做的餅乾嗎？","rep":"Yes, I want to try one.","repzh":"好，我想吃一塊試試。","chunk":"I want to","wrong":["I want","I wants to"]}],"emoji":"🏃"},{"id":5,"name":"地點・天氣・季節・人物","items":[{"id":"5-1","e":"☀️","scene":"校門口","who":"老師","voice":"teacher","npc":"How's the weather today?","npczh":"今天天氣怎麼樣？","rep":"It's sunny and hot.","repzh":"晴天而且很熱。","chunk":"It's sunny","wrong":["It sunny","It's sun"]},{"id":"5-2","e":"☔","scene":"家門口","who":"媽媽","voice":"mom","npc":"It's raining. Take your umbrella.","npczh":"下雨了，帶你的傘。","rep":"OK. I'll take my raincoat, too.","repzh":"好，我也會帶雨衣。","chunk":"I'll take","wrong":["I'll takes","I'll taking"]},{"id":"5-3","e":"❄️","scene":"冬天","who":"朋友","voice":"friend","npc":"Do you like winter?","npczh":"你喜歡冬天嗎？","rep":"Yes, I like snowy days.","repzh":"喜歡，我喜歡下雪天。","chunk":"snowy days","wrong":["snowy day","snows days"]},{"id":"5-4","e":"🌸","scene":"公園","who":"奶奶","voice":"grandma","npc":"What's your favorite season?","npczh":"你最喜歡哪個季節？","rep":"My favorite season is spring.","repzh":"我最喜歡的季節是春天。","chunk":"My favorite season is","wrong":["My favorite season are","My favorite seasons is"]},{"id":"5-5","e":"✈️","scene":"機場","who":"爸爸","voice":"dad","npc":"Look at all the planes!","npczh":"看那些飛機！","rep":"We are at the airport!","repzh":"我們在機場！","chunk":"We are at","wrong":["We is at","We are on"]},{"id":"5-6","e":"🎅","scene":"聖誕節","who":"媽媽","voice":"mom","npc":"Who is that man in red?","npczh":"那個穿紅衣服的人是誰？","rep":"He's Santa Claus!","repzh":"他是聖誕老公公！","chunk":"He's","wrong":["She's","It's"]},{"id":"5-7","e":"👧","scene":"教室","who":"老師","voice":"teacher","npc":"Who is that girl?","npczh":"那個女孩是誰？","rep":"She's my friend, Amy.","repzh":"她是我的朋友 Amy。","chunk":"She's my friend","wrong":["She my friend","She's me friend"]},{"id":"5-8","e":"🌬️","scene":"公園","who":"朋友","voice":"friend","npc":"It's windy. Let's fly a kite!","npczh":"起風了，我們去放風箏吧！","rep":"Good idea! Let's go!","repzh":"好主意！走吧！","chunk":"Let's go","wrong":["Let's goes","Let go us"]},{"id":"5-9","e":"🧥","scene":"早上出門","who":"媽媽","voice":"mom","npc":"It's cold today.","npczh":"今天很冷。","rep":"I'll wear my warm jacket.","repzh":"我會穿我的保暖外套。","chunk":"I'll wear","wrong":["I'll wearing","I wear will"]},{"id":"5-10","e":"👩‍🏫","scene":"走廊","who":"朋友","voice":"friend","npc":"Who is our new teacher?","npczh":"我們的新老師是誰？","rep":"She's Miss Lin.","repzh":"她是林老師。","chunk":"She's Miss","wrong":["She's Mr.","He's Miss"]}],"emoji":"🌤️"},{"id":6,"name":"動詞二","items":[{"id":"6-1","e":"🎤","scene":"才藝表演","who":"老師","voice":"teacher","npc":"Can you sing?","npczh":"你會唱歌嗎？","rep":"Yes, I can sing and dance.","repzh":"會，我會唱歌也會跳舞。","chunk":"I can sing","wrong":["I can sings","I can singing"]},{"id":"6-2","e":"📖","scene":"圖書館","who":"老師","voice":"teacher","npc":"What are you doing?","npczh":"你在做什麼？","rep":"I'm reading a book.","repzh":"我在看書。","chunk":"I'm reading","wrong":["I reading","I'm read"]},{"id":"6-3","e":"🎨","scene":"美術課","who":"朋友","voice":"friend","npc":"What do you like to do?","npczh":"你喜歡做什麼？","rep":"I like to draw pictures.","repzh":"我喜歡畫畫。","chunk":"I like to draw","wrong":["I like to draws","I like draw to"]},{"id":"6-4","e":"🍳","scene":"廚房","who":"媽媽","voice":"mom","npc":"Can you help me cook?","npczh":"你可以幫我煮飯嗎？","rep":"Sure. I can wash the vegetables.","repzh":"當然，我可以洗菜。","chunk":"I can wash","wrong":["I can washes","I can washing"]},{"id":"6-5","e":"🎁","scene":"生日","who":"朋友","voice":"friend","npc":"Happy birthday! This is for you.","npczh":"生日快樂！這是給你的。","rep":"Thank you! Can I open it?","repzh":"謝謝！我可以打開嗎？","chunk":"Can I open","wrong":["Can I opens","I can open"]},{"id":"6-6","e":"🙏","scene":"教室門口","who":"老師","voice":"teacher","npc":"Thank you for your help.","npczh":"謝謝你的幫忙。","rep":"You're welcome.","repzh":"不客氣。","chunk":"You're welcome","wrong":["You welcome","You're welcoming"]},{"id":"6-7","e":"📺","scene":"客廳","who":"爸爸","voice":"dad","npc":"Do you want to watch TV?","npczh":"你想看電視嗎？","rep":"No, I should do my homework.","repzh":"不了，我應該寫功課。","chunk":"I should do","wrong":["I should does","I should doing"]},{"id":"6-8","e":"🚶","scene":"上學前","who":"媽媽","voice":"mom","npc":"Should we take the bus?","npczh":"我們要搭公車嗎？","rep":"No, let's walk to school.","repzh":"不用，我們走路上學吧。","chunk":"let's walk","wrong":["let's walks","let's walking"]},{"id":"6-9","e":"⚽","scene":"下課","who":"朋友","voice":"friend","npc":"Let's play soccer!","npczh":"我們來踢足球！","rep":"Sorry, I can't. I hurt my foot.","repzh":"抱歉，我不行，我腳受傷了。","chunk":"I can't","wrong":["I don't can","I can't not"]},{"id":"6-10","e":"🎧","scene":"英文課","who":"老師","voice":"teacher","npc":"Please listen and answer.","npczh":"請聽並回答。","rep":"OK. I'm listening.","repzh":"好，我在聽。","chunk":"I'm listening","wrong":["I listening","I'm listen"]}],"emoji":"🎤"},{"id":7,"name":"數字","items":[{"id":"7-1","e":"🎂","scene":"生日派對","who":"朋友","voice":"friend","npc":"How old are you now?","npczh":"你現在幾歲？","rep":"I'm eleven years old.","repzh":"我十一歲。","chunk":"eleven","wrong":["seven","twelve"]},{"id":"7-2","e":"🏫","scene":"教室","who":"老師","voice":"teacher","npc":"How many students are in your class?","npczh":"你們班有幾個學生？","rep":"There are twenty-five students.","repzh":"有二十五個學生。","chunk":"twenty-five","wrong":["twenty-nine","thirty-five"]},{"id":"7-3","e":"🖊️","scene":"文具店","who":"店員","voice":"man","npc":"Can I help you?","npczh":"需要幫忙嗎？","rep":"How much is this pen?","repzh":"這支筆多少錢？","chunk":"How much is","wrong":["How many is","How much are"]},{"id":"7-4","e":"🏃","scene":"運動會","who":"老師","voice":"teacher","npc":"Who is first?","npczh":"誰第一名？","rep":"Tom is first. I'm second.","repzh":"Tom 第一名，我第二名。","chunk":"I'm second","wrong":["I'm two","I'm secondly"]},{"id":"7-5","e":"📚","scene":"教室","who":"老師","voice":"teacher","npc":"Open your book to page thirty.","npczh":"打開課本第三十頁。","rep":"Is it page thirteen or thirty?","repzh":"是十三頁還是三十頁？","chunk":"thirteen or thirty","wrong":["three or thirty","thirteen or third"]},{"id":"7-6","e":"🧮","scene":"數學課","who":"老師","voice":"teacher","npc":"What is ten plus eight?","npczh":"十加八是多少？","rep":"Ten plus eight is eighteen.","repzh":"十加八等於十八。","chunk":"eighteen","wrong":["eighty","eight"]},{"id":"7-7","e":"🏠","scene":"家裡","who":"奶奶","voice":"grandma","npc":"How many people are in your family?","npczh":"你家有幾個人？","rep":"There are five people in my family.","repzh":"我家有五個人。","chunk":"There are","wrong":["There is","They are"]},{"id":"7-8","e":"🍪","scene":"廚房","who":"媽媽","voice":"mom","npc":"How many cookies do you want?","npczh":"你要幾塊餅乾？","rep":"Two cookies, please.","repzh":"請給我兩塊餅乾。","chunk":"Two cookies","wrong":["Two cookie","Second cookies"]},{"id":"7-9","e":"🎟️","scene":"電影院","who":"店員","voice":"man","npc":"How many tickets?","npczh":"幾張票？","rep":"Three tickets, please.","repzh":"請給我三張票。","chunk":"Three tickets","wrong":["Three ticket","Third tickets"]},{"id":"7-10","e":"🛗","scene":"電梯裡","who":"爸爸","voice":"dad","npc":"Which floor is our home on?","npczh":"我們家在幾樓？","rep":"It's on the fourth floor.","repzh":"在四樓。","chunk":"the fourth floor","wrong":["the four floor","the forty floor"]}],"emoji":"🔢"},{"id":8,"name":"節日","items":[{"id":"8-1","e":"🧧","scene":"春節","who":"奶奶","voice":"grandma","npc":"Happy Chinese New Year!","npczh":"新年快樂！","rep":"Happy New Year, Grandma!","repzh":"奶奶，新年快樂！","chunk":"Happy New Year","wrong":["Merry New Year","Happy New Years"]},{"id":"8-2","e":"🎃","scene":"萬聖節","who":"鄰居","voice":"woman","npc":"Hello! What do you say?","npczh":"哈囉！你要說什麼呢？","rep":"Trick or treat!","repzh":"不給糖就搗蛋！","chunk":"Trick or treat","wrong":["Trick and treat","Treat or trick"]},{"id":"8-3","e":"🎄","scene":"聖誕節","who":"媽媽","voice":"mom","npc":"What do you want for Christmas?","npczh":"你聖誕節想要什麼？","rep":"I want a new robot.","repzh":"我想要一個新的機器人。","chunk":"I want a new","wrong":["I want an new","I wants a new"]},{"id":"8-4","e":"🥮","scene":"中秋節","who":"爸爸","voice":"dad","npc":"Look at the moon. It's so big!","npczh":"看月亮，好大！","rep":"Let's eat mooncakes together.","repzh":"我們一起吃月餅吧。","chunk":"Let's eat","wrong":["Let's eats","Let's eating"]},{"id":"8-5","e":"🐉","scene":"端午節","who":"老師","voice":"teacher","npc":"What do we eat at the Dragon Boat Festival?","npczh":"端午節我們吃什麼？","rep":"We eat rice dumplings.","repzh":"我們吃粽子。","chunk":"We eat","wrong":["We eats","We eating"]},{"id":"8-6","e":"💐","scene":"母親節","who":"朋友","voice":"friend","npc":"What's your gift for Mother's Day?","npczh":"你母親節送什麼禮物？","rep":"I made a card for my mom.","repzh":"我做了一張卡片給媽媽。","chunk":"I made a card","wrong":["I making a card","I made a cards"]},{"id":"8-7","e":"🎉","scene":"生日派對","who":"朋友","voice":"friend","npc":"Welcome to my birthday party!","npczh":"歡迎來我的生日派對！","rep":"Happy birthday! This gift is for you.","repzh":"生日快樂！這個禮物送你。","chunk":"is for you","wrong":["are for you","is for your"]},{"id":"8-8","e":"🏮","scene":"元宵節","who":"媽媽","voice":"mom","npc":"Let's go see the lanterns.","npczh":"我們去看燈籠吧。","rep":"Wow, the lanterns are beautiful!","repzh":"哇，燈籠好漂亮！","chunk":"are beautiful","wrong":["is beautiful","are beauty"]},{"id":"8-9","e":"🍎","scene":"教師節","who":"朋友","voice":"friend","npc":"Teacher's Day is coming.","npczh":"教師節快到了。","rep":"Let's say thank you to our teacher.","repzh":"我們來跟老師說謝謝。","chunk":"Let's say","wrong":["Let's says","Let's saying"]},{"id":"8-10","e":"🎆","scene":"跨年夜","who":"爸爸","voice":"dad","npc":"It's New Year's Eve. Look at the fireworks!","npczh":"今天是跨年夜，看煙火！","rep":"The fireworks are so pretty!","repzh":"煙火好漂亮！","chunk":"are so pretty","wrong":["is so pretty","are so prettily"]}],"emoji":"🎉"},{"id":9,"name":"形容詞一","items":[{"id":"9-1","e":"👟","scene":"鞋店","who":"店員","voice":"man","npc":"How about these shoes?","npczh":"這雙鞋怎麼樣？","rep":"They're too big for me.","repzh":"對我來說太大了。","chunk":"They're too big","wrong":["It's too big","They're too small"]},{"id":"9-2","e":"🍋","scene":"餐桌","who":"媽媽","voice":"mom","npc":"How's the lemon juice?","npczh":"檸檬汁怎麼樣？","rep":"It's very sour!","repzh":"好酸！","chunk":"very sour","wrong":["very sweet","very soft"]},{"id":"9-3","e":"🍰","scene":"生日派對","who":"朋友","voice":"friend","npc":"Do you like the cake?","npczh":"你喜歡這個蛋糕嗎？","rep":"Yes! It's sweet and delicious.","repzh":"喜歡！又甜又好吃。","chunk":"sweet and delicious","wrong":["sweet and deliciously","sweets and delicious"]},{"id":"9-4","e":"🧑","scene":"教室","who":"老師","voice":"teacher","npc":"This is our new student, Ben.","npczh":"這是我們的新同學 Ben。","rep":"Hi, Ben! Nice to meet you.","repzh":"嗨 Ben，很高興認識你。","chunk":"Nice to meet you","wrong":["Nice to meeting you","Nice meet to you"]},{"id":"9-5","e":"🦒","scene":"動物園","who":"朋友","voice":"friend","npc":"Look at the giraffe!","npczh":"看那隻長頸鹿！","rep":"Wow, it's so tall!","repzh":"哇，牠好高！","chunk":"so tall","wrong":["so taller","so short"]},{"id":"9-6","e":"🎒","scene":"上學前","who":"媽媽","voice":"mom","npc":"Is your bag heavy?","npczh":"你的書包重嗎？","rep":"Yes, it's very heavy.","repzh":"是的，非常重。","chunk":"it's very heavy","wrong":["it very heavy","it's very heavily"]},{"id":"9-7","e":"🍀","scene":"抽獎","who":"朋友","voice":"friend","npc":"I won a prize!","npczh":"我中獎了！","rep":"Wow, you're so lucky!","repzh":"哇，你好幸運！","chunk":"you're so lucky","wrong":["you so lucky","you're so luck"]},{"id":"9-8","e":"😎","scene":"夏天","who":"朋友","voice":"friend","npc":"Do you like my new sunglasses?","npczh":"你喜歡我的新太陽眼鏡嗎？","rep":"Yes, they look cool!","repzh":"喜歡，看起來好酷！","chunk":"they look cool","wrong":["they looks cool","it look cool"]},{"id":"9-9","e":"🐱","scene":"奶奶家","who":"奶奶","voice":"grandma","npc":"Is your cat old?","npczh":"你的貓老了嗎？","rep":"No, she's young and cute.","repzh":"沒有，牠年輕又可愛。","chunk":"young and cute","wrong":["old and cute","young and cutely"]},{"id":"9-10","e":"🚦","scene":"過馬路","who":"老師","voice":"teacher","npc":"Is it safe to cross now?","npczh":"現在過馬路安全嗎？","rep":"No. Wait for the green light.","repzh":"不安全，等綠燈。","chunk":"Wait for","wrong":["Wait to","Waits for"]}],"emoji":"🌟"},{"id":10,"name":"形容詞二・感嘆詞","items":[{"id":"10-1","e":"😊","scene":"早上","who":"老師","voice":"teacher","npc":"How are you today?","npczh":"你今天好嗎？","rep":"I'm fine, thank you.","repzh":"我很好，謝謝。","chunk":"I'm fine","wrong":["I fine","I'm fines"]},{"id":"10-2","e":"😢","scene":"教室","who":"老師","voice":"teacher","npc":"You look sad. What's wrong?","npczh":"你看起來很難過，怎麼了？","rep":"My dog is sick.","repzh":"我的狗生病了。","chunk":"My dog is sick","wrong":["My dog sick","My dog are sick"]},{"id":"10-3","e":"🎢","scene":"遊樂園","who":"朋友","voice":"friend","npc":"Are you scared?","npczh":"你會怕嗎？","rep":"No, I'm excited!","repzh":"不會，我好興奮！","chunk":"I'm excited","wrong":["I'm exciting","I excited"]},{"id":"10-4","e":"🌶️","scene":"餐廳","who":"爸爸","voice":"dad","npc":"Is the soup spicy?","npczh":"湯會辣嗎？","rep":"Yes, it's too spicy for me.","repzh":"會，對我來說太辣了。","chunk":"too spicy","wrong":["too spice","very too spicy"]},{"id":"10-5","e":"⏰","scene":"教室","who":"老師","voice":"teacher","npc":"Why are you late?","npczh":"你為什麼遲到？","rep":"Sorry, I got up late.","repzh":"對不起，我太晚起床了。","chunk":"I got up late","wrong":["I get up lately","I got up early"]},{"id":"10-6","e":"😴","scene":"晚上","who":"媽媽","voice":"mom","npc":"You look tired.","npczh":"你看起來很累。","rep":"Yes. I want to go to bed.","repzh":"是的，我想去睡覺。","chunk":"I want to go","wrong":["I want go","I wants to go"]},{"id":"10-7","e":"💯","scene":"教室","who":"老師","voice":"teacher","npc":"You got one hundred!","npczh":"你考一百分！","rep":"Great! I'm so happy!","repzh":"太棒了！我好開心！","chunk":"I'm so happy","wrong":["I so happy","I'm so happily"]},{"id":"10-8","e":"🤫","scene":"圖書館","who":"圖書館員","voice":"woman","npc":"Please be quiet in the library.","npczh":"在圖書館請保持安靜。","rep":"OK. Sorry about that.","repzh":"好，對不起。","chunk":"Sorry about that","wrong":["Sorry for about that","Sorry about those"]},{"id":"10-9","e":"🧥","scene":"外面","who":"媽媽","voice":"mom","npc":"It's cold. Wear your thick jacket.","npczh":"好冷，穿上你的厚外套。","rep":"OK. Now I feel warmer.","repzh":"好，現在我覺得比較暖和了。","chunk":"I feel warmer","wrong":["I feels warmer","I feel warm more"]},{"id":"10-10","e":"🐢","scene":"賽跑","who":"朋友","voice":"friend","npc":"Hurry up! You're so slow!","npczh":"快點！你好慢！","rep":"Wait for me! I'm coming!","repzh":"等等我！我來了！","chunk":"I'm coming","wrong":["I coming","I'm come"]}],"emoji":"😃"},{"id":11,"name":"名詞一","items":[{"id":"11-1","e":"📚","scene":"書店","who":"店員","voice":"man","npc":"Can I help you?","npczh":"需要幫忙嗎？","rep":"I'm looking for a comic book.","repzh":"我在找漫畫書。","chunk":"I'm looking for","wrong":["I'm looking","I'm look for"]},{"id":"11-2","e":"🏥","scene":"路上","who":"朋友","voice":"friend","npc":"Where are you going?","npczh":"你要去哪裡？","rep":"I'm going to the hospital.","repzh":"我要去醫院。","chunk":"I'm going to","wrong":["I going to","I'm go to"]},{"id":"11-3","e":"🦁","scene":"家裡","who":"爸爸","voice":"dad","npc":"Where do you want to go this weekend?","npczh":"你這週末想去哪裡？","rep":"I want to go to the zoo.","repzh":"我想去動物園。","chunk":"to the zoo","wrong":["to zoo the","at the zoo"]},{"id":"11-4","e":"📮","scene":"家裡","who":"媽媽","voice":"mom","npc":"Where can we send this letter?","npczh":"我們可以在哪裡寄這封信？","rep":"At the post office.","repzh":"在郵局。","chunk":"At the post office","wrong":["At the bank","At the library"]},{"id":"11-5","e":"🗺️","scene":"路上","who":"路人","voice":"woman","npc":"Excuse me, where is the library?","npczh":"請問圖書館在哪裡？","rep":"It's next to the school.","repzh":"在學校旁邊。","chunk":"next to","wrong":["next of","next at"]},{"id":"11-6","e":"🍜","scene":"餐廳","who":"店員","voice":"man","npc":"Welcome! How many people?","npczh":"歡迎光臨！幾位？","rep":"Four people, please.","repzh":"四位，謝謝。","chunk":"Four people","wrong":["Four peoples","Four person"]},{"id":"11-7","e":"🏛️","scene":"博物館","who":"老師","voice":"teacher","npc":"Do you like the museum?","npczh":"你喜歡博物館嗎？","rep":"Yes, it's really interesting.","repzh":"喜歡，真的很有趣。","chunk":"really interesting","wrong":["really interested","real interesting"]},{"id":"11-8","e":"🏦","scene":"銀行門口","who":"媽媽","voice":"mom","npc":"Let's go to the bank first.","npczh":"我們先去銀行。","rep":"OK. Then let's go to the supermarket.","repzh":"好，然後去超市吧。","chunk":"let's go to","wrong":["let's going to","let's goes to"]},{"id":"11-9","e":"📝","scene":"學校","who":"朋友","voice":"friend","npc":"Do we have a test today?","npczh":"我們今天要考試嗎？","rep":"Yes, we have a math test.","repzh":"有，我們要考數學。","chunk":"we have a","wrong":["we has a","we have an"]},{"id":"11-10","e":"🗼","scene":"東京","who":"爸爸","voice":"dad","npc":"Look! That's Tokyo Tower.","npczh":"看！那是東京鐵塔。","rep":"Wow! Let's take a photo!","repzh":"哇！我們來拍照！","chunk":"Let's take a photo","wrong":["Let's take photo","Let's takes a photo"]}],"emoji":"📦"},{"id":12,"name":"名詞二","items":[{"id":"12-1","e":"🚻","scene":"百貨公司","who":"店員","voice":"man","npc":"Hi! Do you need anything?","npczh":"嗨！需要什麼嗎？","rep":"Excuse me, where is the restroom?","repzh":"不好意思，洗手間在哪裡？","chunk":"where is the","wrong":["where are the","where the is"]},{"id":"12-2","e":"🏊","scene":"學校","who":"朋友","voice":"friend","npc":"Let's go to the pool this afternoon!","npczh":"我們今天下午去游泳池吧！","rep":"Sounds fun! What time?","repzh":"聽起來很好玩！幾點？","chunk":"What time","wrong":["What times","What timing"]},{"id":"12-3","e":"⏰","scene":"家裡","who":"媽媽","voice":"mom","npc":"What time is it?","npczh":"現在幾點？","rep":"It's seven o'clock.","repzh":"七點了。","chunk":"It's seven o'clock","wrong":["It seven o'clock","It's seven o'clocks"]},{"id":"12-4","e":"🤒","scene":"醫院","who":"醫生","voice":"man","npc":"What's the matter?","npczh":"怎麼了？","rep":"I have a fever and a cough.","repzh":"我發燒又咳嗽。","chunk":"a fever and a cough","wrong":["a fever and cough a","fever and a coughs"]},{"id":"12-5","e":"🏖️","scene":"海邊","who":"爸爸","voice":"dad","npc":"Do you like the beach?","npczh":"你喜歡海邊嗎？","rep":"Yes! I want to swim in the sea.","repzh":"喜歡！我想在海裡游泳。","chunk":"swim in the sea","wrong":["swim on the sea","swims in the sea"]},{"id":"12-6","e":"🗑️","scene":"公園","who":"老師","voice":"teacher","npc":"Please don't leave your trash here.","npczh":"請不要把垃圾留在這裡。","rep":"Sorry. I'll put it in the trash can.","repzh":"對不起，我會丟進垃圾桶。","chunk":"I'll put it in","wrong":["I'll put in it","I'll puts it in"]},{"id":"12-7","e":"🛍️","scene":"商場","who":"媽媽","voice":"mom","npc":"Look, there's a big sale!","npczh":"看，有大拍賣！","rep":"Can we go in and look?","repzh":"我們可以進去看看嗎？","chunk":"Can we go in","wrong":["Can we goes in","We can go in"]},{"id":"12-8","e":"🚉","scene":"車站附近","who":"路人","voice":"woman","npc":"Do you need help?","npczh":"需要幫忙嗎？","rep":"Yes. Which way is the station?","repzh":"是的，車站要往哪邊走？","chunk":"Which way is","wrong":["Which way are","Which ways is"]},{"id":"12-9","e":"🐰","scene":"復活節","who":"老師","voice":"teacher","npc":"Let's find the eggs. Take a basket.","npczh":"我們來找蛋，拿一個籃子。","rep":"Look! I found three eggs!","repzh":"看！我找到三顆蛋！","chunk":"I found three eggs","wrong":["I find three egg","I founded three eggs"]},{"id":"12-10","e":"🏀","scene":"下課","who":"朋友","voice":"friend","npc":"What's your favorite sport?","npczh":"你最喜歡什麼運動？","rep":"My favorite sport is basketball.","repzh":"我最喜歡的運動是籃球。","chunk":"My favorite sport is","wrong":["My favorite sports is","My favorite sport are"]}],"emoji":"🏬"},{"id":13,"name":"職業・語言・貨幣・學科・家具","items":[{"id":"13-1","e":"👩‍⚕️","scene":"職業日","who":"老師","voice":"teacher","npc":"What do you want to be?","npczh":"你長大想當什麼？","rep":"I want to be a doctor.","repzh":"我想當醫生。","chunk":"I want to be a","wrong":["I want be a","I want to be an"]},{"id":"13-2","e":"👮","scene":"路上","who":"朋友","voice":"friend","npc":"Who is that man?","npczh":"那個男人是誰？","rep":"He's a police officer.","repzh":"他是警察。","chunk":"He's a police officer","wrong":["He's an police officer","He police officer"]},{"id":"13-3","e":"🗣️","scene":"交換學生","who":"路人","voice":"woman","npc":"Do you speak Chinese?","npczh":"你會說中文嗎？","rep":"Yes, I speak Chinese and Taiwanese.","repzh":"會，我會說中文和台語。","chunk":"I speak","wrong":["I speaks","I speaking"]},{"id":"13-4","e":"💵","scene":"夜市","who":"店員","voice":"man","npc":"It's eighty dollars.","npczh":"八十元。","rep":"Here's one hundred dollars.","repzh":"這是一百元。","chunk":"one hundred dollars","wrong":["one hundred dollar","one hundreds dollars"]},{"id":"13-5","e":"📐","scene":"學校","who":"朋友","voice":"friend","npc":"What's your favorite subject?","npczh":"你最喜歡哪一科？","rep":"I like math and science.","repzh":"我喜歡數學和自然。","chunk":"math and science","wrong":["math and art","music and science"]},{"id":"13-6","e":"🎵","scene":"走廊","who":"老師","voice":"teacher","npc":"Do you have music class today?","npczh":"你今天有音樂課嗎？","rep":"Yes, I have music and PE.","repzh":"有，我有音樂課和體育課。","chunk":"I have music","wrong":["I has music","I having music"]},{"id":"13-7","e":"📝","scene":"晚上","who":"媽媽","voice":"mom","npc":"Did you finish your homework?","npczh":"你寫完功課了嗎？","rep":"Not yet. I'm doing it now.","repzh":"還沒，我正在寫。","chunk":"I'm doing it","wrong":["I doing it","I'm do it"]},{"id":"13-8","e":"🛏️","scene":"家裡","who":"媽媽","voice":"mom","npc":"Where is your cat?","npczh":"你的貓在哪裡？","rep":"She's under my bed.","repzh":"牠在我的床底下。","chunk":"under my bed","wrong":["on my bed","under me bed"]},{"id":"13-9","e":"🍳","scene":"家裡","who":"爸爸","voice":"dad","npc":"Where is Mom?","npczh":"媽媽在哪裡？","rep":"She's in the kitchen.","repzh":"她在廚房。","chunk":"in the kitchen","wrong":["in the bedroom","in the bathroom"]},{"id":"13-10","e":"🪑","scene":"教室","who":"老師","voice":"teacher","npc":"Please put your bag on the chair.","npczh":"請把書包放在椅子上。","rep":"OK. My bag is on the chair now.","repzh":"好，我的書包現在在椅子上了。","chunk":"is on the chair","wrong":["is on the table","are on the chair"]}],"emoji":"🧑‍⚕️"},{"id":14,"name":"月份・介系詞","items":[{"id":"14-1","e":"🎂","scene":"教室","who":"朋友","voice":"friend","npc":"When is your birthday?","npczh":"你的生日是什麼時候？","rep":"My birthday is in May.","repzh":"我的生日在五月。","chunk":"in May","wrong":["on May","at May"]},{"id":"14-2","e":"🏖️","scene":"教室","who":"老師","voice":"teacher","npc":"When is summer vacation?","npczh":"暑假是什麼時候？","rep":"It's in July and August.","repzh":"在七月和八月。","chunk":"July and August","wrong":["June and August","July and October"]},{"id":"14-3","e":"🎄","scene":"奶奶家","who":"奶奶","voice":"grandma","npc":"Christmas is in December.","npczh":"聖誕節在十二月。","rep":"Yes! It's on December twenty-fifth.","repzh":"對！在十二月二十五日。","chunk":"December twenty-fifth","wrong":["November twenty-fifth","December twenty-first"]},{"id":"14-4","e":"🔑","scene":"家裡","who":"媽媽","voice":"mom","npc":"Where are my keys?","npczh":"我的鑰匙在哪裡？","rep":"They're on the table.","repzh":"在桌上。","chunk":"They're on","wrong":["It's on","They're under"]},{"id":"14-5","e":"📦","scene":"房間","who":"媽媽","voice":"mom","npc":"Is the ball in the box?","npczh":"球在箱子裡嗎？","rep":"No, it's under the box.","repzh":"不，在箱子下面。","chunk":"under the box","wrong":["in the box","on the box"]},{"id":"14-6","e":"🍎","scene":"市場","who":"店員","voice":"man","npc":"Do you want these apples or those apples?","npczh":"你要這些蘋果還是那些蘋果？","rep":"These apples, please.","repzh":"請給我這些蘋果。","chunk":"These apples","wrong":["This apples","Those apple"]},{"id":"14-7","e":"🧑‍🤝‍🧑","scene":"家裡","who":"媽媽","voice":"mom","npc":"Who are you going with?","npczh":"你要跟誰一起去？","rep":"I'm going with my friends.","repzh":"我要跟朋友一起去。","chunk":"with my friends","wrong":["with me friends","to my friends"]},{"id":"14-8","e":"🏫","scene":"早上","who":"爸爸","voice":"dad","npc":"What time do you go to school?","npczh":"你幾點去上學？","rep":"I go to school at seven thirty.","repzh":"我七點半去上學。","chunk":"at seven thirty","wrong":["in seven thirty","on seven thirty"]},{"id":"14-9","e":"🍪","scene":"點心時間","who":"朋友","voice":"friend","npc":"Can I have some cookies?","npczh":"我可以吃一些餅乾嗎？","rep":"Sure. Take some.","repzh":"當然，拿一些吧。","chunk":"Take some","wrong":["Takes some","Take any"]},{"id":"14-10","e":"🌸","scene":"教室","who":"老師","voice":"teacher","npc":"Which month do you like?","npczh":"你喜歡哪個月份？","rep":"I like April. The flowers are beautiful.","repzh":"我喜歡四月，花很漂亮。","chunk":"I like April","wrong":["I like August","I likes April"]}],"emoji":"📅"},{"id":15,"name":"服裝・活動","items":[{"id":"15-1","e":"🧣","scene":"冬天早上","who":"媽媽","voice":"mom","npc":"Put on your scarf. It's cold.","npczh":"戴上圍巾，很冷。","rep":"OK. Where is my hat?","repzh":"好，我的帽子在哪裡？","chunk":"Where is my hat","wrong":["Where are my hat","Where is me hat"]},{"id":"15-2","e":"👗","scene":"服飾店","who":"店員","voice":"man","npc":"Do you like this dress?","npczh":"你喜歡這件洋裝嗎？","rep":"Yes. Can I try it on?","repzh":"喜歡，我可以試穿嗎？","chunk":"Can I try it on","wrong":["Can I try on it","Can I tries it on"]},{"id":"15-3","e":"🧦","scene":"早上","who":"媽媽","voice":"mom","npc":"Hurry! Put on your socks and shoes.","npczh":"快點！穿上襪子和鞋子。","rep":"I can't find my socks!","repzh":"我找不到我的襪子！","chunk":"I can't find","wrong":["I can't finds","I don't can find"]},{"id":"15-4","e":"🏊","scene":"週末","who":"朋友","voice":"friend","npc":"Do you want to go swimming?","npczh":"你想去游泳嗎？","rep":"Yes, I love swimming!","repzh":"想，我超愛游泳！","chunk":"I love swimming","wrong":["I love swim","I loves swimming"]},{"id":"15-5","e":"🏕️","scene":"假期","who":"爸爸","voice":"dad","npc":"We're going camping this weekend.","npczh":"我們這週末要去露營。","rep":"Great! Can we have a BBQ?","repzh":"太好了！我們可以烤肉嗎？","chunk":"Can we have","wrong":["Can we has","We can have"]},{"id":"15-6","e":"🎣","scene":"湖邊","who":"奶奶","voice":"grandma","npc":"What are you doing?","npczh":"你在做什麼？","rep":"I'm fishing with Grandpa.","repzh":"我在跟爺爺釣魚。","chunk":"I'm fishing","wrong":["I fishing","I'm fish"]},{"id":"15-7","e":"🎫","scene":"遊樂園","who":"店員","voice":"man","npc":"Do you have a ticket?","npczh":"你有票嗎？","rep":"Yes, here is my ticket.","repzh":"有，這是我的票。","chunk":"here is my ticket","wrong":["here are my ticket","here is me ticket"]},{"id":"15-8","e":"🌧️","scene":"學校","who":"老師","voice":"teacher","npc":"It's raining. Do you have a raincoat?","npczh":"下雨了，你有雨衣嗎？","rep":"Yes, I have a yellow raincoat.","repzh":"有，我有一件黃色雨衣。","chunk":"a yellow raincoat","wrong":["an yellow raincoat","a raincoat yellow"]},{"id":"15-9","e":"⛸️","scene":"溜冰場","who":"朋友","voice":"friend","npc":"Can you skate?","npczh":"你會溜冰嗎？","rep":"Not really. Can you teach me?","repzh":"不太會，你可以教我嗎？","chunk":"Can you teach me","wrong":["Can you teach I","Can you teaches me"]},{"id":"15-10","e":"🧳","scene":"家裡","who":"媽媽","voice":"mom","npc":"Where do you want to go on vacation?","npczh":"你放假想去哪裡？","rep":"I want to take a trip to Japan.","repzh":"我想去日本旅行。","chunk":"take a trip to","wrong":["take a trip at","takes a trip to"]}],"emoji":"👗"},{"id":16,"name":"文具・時間・活動","items":[{"id":"16-1","e":"✏️","scene":"教室","who":"朋友","voice":"friend","npc":"Can I borrow your pencil?","npczh":"我可以借你的鉛筆嗎？","rep":"Sure. Here you are.","repzh":"當然，給你。","chunk":"Here you are","wrong":["Here are you","Here you is"]},{"id":"16-2","e":"📏","scene":"美勞課","who":"老師","voice":"teacher","npc":"Do you have a ruler?","npczh":"你有尺嗎？","rep":"No, I don't. I have scissors.","repzh":"沒有，但我有剪刀。","chunk":"No, I don't","wrong":["No, I doesn't","No, I not"]},{"id":"16-3","e":"📅","scene":"早上","who":"媽媽","voice":"mom","npc":"What day is it today?","npczh":"今天星期幾？","rep":"It's Monday.","repzh":"星期一。","chunk":"Monday","wrong":["Sunday","Friday"]},{"id":"16-4","e":"🌙","scene":"睡前","who":"爸爸","voice":"dad","npc":"Good night! Sleep well.","npczh":"晚安！好好睡。","rep":"Good night, Dad. See you tomorrow.","repzh":"晚安，爸爸。明天見。","chunk":"See you tomorrow","wrong":["See you yesterday","Seeing you tomorrow"]},{"id":"16-5","e":"🐕","scene":"週末","who":"朋友","voice":"friend","npc":"What do you do on weekends?","npczh":"你週末都做什麼？","rep":"I usually play with my dog.","repzh":"我通常和我的狗玩。","chunk":"I usually play","wrong":["I usually plays","I usually playing"]},{"id":"16-6","e":"🌳","scene":"教室","who":"老師","voice":"teacher","npc":"What did you do yesterday?","npczh":"你昨天做了什麼？","rep":"I went to the park yesterday.","repzh":"我昨天去了公園。","chunk":"I went","wrong":["I go","I goed"]},{"id":"16-7","e":"🌅","scene":"早上","who":"老師","voice":"teacher","npc":"Good morning, class!","npczh":"同學們早安！","rep":"Good morning, Miss Lin!","repzh":"林老師早安！","chunk":"Good morning","wrong":["Good night","Good evening"]},{"id":"16-8","e":"🥄","scene":"午餐時間","who":"媽媽","voice":"mom","npc":"Do you need a spoon?","npczh":"你需要湯匙嗎？","rep":"Yes, please. Thank you.","repzh":"要，麻煩了，謝謝。","chunk":"Yes, please","wrong":["Yes, pleases","Yes, pleased"]},{"id":"16-9","e":"📝","scene":"教室","who":"朋友","voice":"friend","npc":"Is the test on Friday?","npczh":"考試是星期五嗎？","rep":"No, it's on Thursday.","repzh":"不是，是在星期四。","chunk":"on Thursday","wrong":["in Thursday","at Thursday"]},{"id":"16-10","e":"🎹","scene":"放學","who":"老師","voice":"teacher","npc":"What do you do in the afternoon?","npczh":"你下午做什麼？","rep":"I have piano class in the afternoon.","repzh":"我下午有鋼琴課。","chunk":"in the afternoon","wrong":["on the afternoon","at the afternoon"]}],"emoji":"✏️"},{"id":17,"name":"物品","items":[{"id":"17-1","e":"🎁","scene":"生日","who":"朋友","voice":"friend","npc":"This gift is for you!","npczh":"這個禮物給你！","rep":"Thank you! What is it?","repzh":"謝謝！是什麼呢？","chunk":"What is it","wrong":["What are it","What it is"]},{"id":"17-2","e":"🌂","scene":"出門前","who":"媽媽","voice":"mom","npc":"Don't forget your umbrella.","npczh":"別忘了你的雨傘。","rep":"Thanks, Mom. It's in my bag.","repzh":"謝謝媽，在我的包包裡。","chunk":"in my bag","wrong":["on my bag","in me bag"]},{"id":"17-3","e":"🎨","scene":"美術課","who":"老師","voice":"teacher","npc":"What's your favorite color?","npczh":"你最喜歡什麼顏色？","rep":"My favorite color is blue.","repzh":"我最喜歡藍色。","chunk":"My favorite color is","wrong":["My favorite colors is","My favorite color are"]},{"id":"17-4","e":"🎬","scene":"週末","who":"朋友","voice":"friend","npc":"Let's watch a movie this weekend.","npczh":"我們這週末去看電影吧。","rep":"OK! What time does it start?","repzh":"好！幾點開始？","chunk":"does it start","wrong":["do it start","does it starts"]},{"id":"17-5","e":"🪁","scene":"公園","who":"爸爸","voice":"dad","npc":"Do you want to fly a kite?","npczh":"你想放風箏嗎？","rep":"Yes! My kite is red and yellow.","repzh":"想！我的風箏是紅色和黃色的。","chunk":"My kite is","wrong":["My kite are","Me kite is"]},{"id":"17-6","e":"🎹","scene":"音樂教室","who":"老師","voice":"teacher","npc":"Can you play the piano?","npczh":"你會彈鋼琴嗎？","rep":"Yes, and I can play the flute, too.","repzh":"會，我也會吹長笛。","chunk":"play the flute","wrong":["plays the flute","play flute the"]},{"id":"17-7","e":"📱","scene":"客廳","who":"媽媽","voice":"mom","npc":"Where is my phone?","npczh":"我的手機在哪裡？","rep":"It's next to the TV.","repzh":"在電視旁邊。","chunk":"next to the TV","wrong":["next the TV","next of the TV"]},{"id":"17-8","e":"👕","scene":"服飾店","who":"店員","voice":"man","npc":"This T-shirt is two hundred dollars.","npczh":"這件 T 恤兩百元。","rep":"OK. I'll take it.","repzh":"好，我買了。","chunk":"I'll take it","wrong":["I'll takes it","I'll take them"]},{"id":"17-9","e":"🪟","scene":"教室","who":"老師","voice":"teacher","npc":"It's hot in here.","npczh":"這裡好熱。","rep":"Let me open the window.","repzh":"我來開窗。","chunk":"Let me open","wrong":["Let me opens","Let I open"]},{"id":"17-10","e":"💡","scene":"晚上","who":"媽媽","voice":"mom","npc":"It's so dark in here.","npczh":"這裡好暗。","rep":"I'll turn on the light.","repzh":"我來開燈。","chunk":"turn on the light","wrong":["turn off the light","turn in the light"]}],"emoji":"🎒"},{"id":18,"name":"生活物品","items":[{"id":"18-1","e":"💻","scene":"書房","who":"爸爸","voice":"dad","npc":"What are you doing on the computer?","npczh":"你在用電腦做什麼？","rep":"I'm doing my homework.","repzh":"我在寫功課。","chunk":"I'm doing","wrong":["I doing","I'm do"]},{"id":"18-2","e":"🧸","scene":"玩具店","who":"店員","voice":"man","npc":"Which toy do you want?","npczh":"你想要哪個玩具？","rep":"I want that robot, please.","repzh":"我想要那個機器人。","chunk":"that robot","wrong":["those robot","that robots"]},{"id":"18-3","e":"🏀","scene":"操場","who":"朋友","voice":"friend","npc":"Is this your ball?","npczh":"這是你的球嗎？","rep":"Yes, it's mine. Thank you!","repzh":"是的，是我的。謝謝！","chunk":"it's mine","wrong":["it's my","it's me"]},{"id":"18-4","e":"🔑","scene":"家門口","who":"媽媽","voice":"mom","npc":"Do you have your key?","npczh":"你有帶鑰匙嗎？","rep":"Yes, my key is in my coat.","repzh":"有，我的鑰匙在外套裡。","chunk":"in my coat","wrong":["on my coat","in my pants"]},{"id":"18-5","e":"📷","scene":"旅行","who":"爸爸","voice":"dad","npc":"Let's take a photo.","npczh":"我們來拍張照片。","rep":"OK. Say cheese!","repzh":"好，說「起司」！","chunk":"Say cheese","wrong":["Says cheese","Say cheeses"]},{"id":"18-6","e":"⛄","scene":"冬天","who":"朋友","voice":"friend","npc":"Look! It's snowing!","npczh":"看！下雪了！","rep":"Let's make a snowman!","repzh":"我們來堆雪人！","chunk":"Let's make a snowman","wrong":["Let's make an snowman","Let's makes a snowman"]},{"id":"18-7","e":"🚗","scene":"車上","who":"爸爸","voice":"dad","npc":"Please sit in your seat.","npczh":"請坐在你的座位上。","rep":"OK. I'm wearing my seat belt.","repzh":"好，我有繫安全帶。","chunk":"I'm wearing","wrong":["I wearing","I'm wear"]},{"id":"18-8","e":"🛁","scene":"浴室","who":"媽媽","voice":"mom","npc":"Do you need a towel?","npczh":"你需要毛巾嗎？","rep":"Yes, please. Can you give me one?","repzh":"要，可以給我一條嗎？","chunk":"give me one","wrong":["give I one","gives me one"]},{"id":"18-9","e":"🖼️","scene":"教室","who":"老師","voice":"teacher","npc":"Whose picture is this?","npczh":"這是誰的畫？","rep":"It's my picture. I drew it.","repzh":"是我的畫，我畫的。","chunk":"I drew it","wrong":["I drawed it","I drew them"]},{"id":"18-10","e":"📬","scene":"家裡","who":"媽媽","voice":"mom","npc":"Can you get the mail?","npczh":"你可以去拿信嗎？","rep":"Sure. There are two letters.","repzh":"好。有兩封信。","chunk":"There are two letters","wrong":["There is two letters","There are two letter"]}],"emoji":"🖥️"},{"id":19,"name":"運動・顏色・食物","items":[{"id":"19-1","e":"🏀","scene":"下課","who":"朋友","voice":"friend","npc":"Do you like basketball or baseball?","npczh":"你喜歡籃球還是棒球？","rep":"I like basketball.","repzh":"我喜歡籃球。","chunk":"basketball","wrong":["baseball","tennis"]},{"id":"19-2","e":"🍔","scene":"速食店","who":"店員","voice":"man","npc":"What would you like?","npczh":"你想要點什麼？","rep":"I'd like a hamburger, please.","repzh":"我想要一個漢堡。","chunk":"I'd like","wrong":["I'd likes","I liking"]},{"id":"19-3","e":"🎨","scene":"美術課","who":"老師","voice":"teacher","npc":"What color is the sky?","npczh":"天空是什麼顏色？","rep":"The sky is blue.","repzh":"天空是藍色的。","chunk":"is blue","wrong":["are blue","is blues"]},{"id":"19-4","e":"🍜","scene":"午餐時間","who":"媽媽","voice":"mom","npc":"Do you want noodles or rice?","npczh":"你要麵還是飯？","rep":"Noodles, please.","repzh":"請給我麵。","chunk":"Noodles","wrong":["Rice","Dumplings"]},{"id":"19-5","e":"🎾","scene":"公園","who":"朋友","voice":"friend","npc":"Do you play tennis?","npczh":"你打網球嗎？","rep":"No, but I play baseball.","repzh":"不打，但我打棒球。","chunk":"but I play","wrong":["and I play","but I plays"]},{"id":"19-6","e":"🍳","scene":"早餐","who":"媽媽","voice":"mom","npc":"How many eggs do you want?","npczh":"你要幾顆蛋？","rep":"One egg, please.","repzh":"一顆蛋，謝謝。","chunk":"One egg","wrong":["One eggs","An eggs"]},{"id":"19-7","e":"🎤","scene":"音樂課","who":"老師","voice":"teacher","npc":"Let's sing a song together.","npczh":"我們一起唱首歌。","rep":"I know this song!","repzh":"我會唱這首歌！","chunk":"I know this song","wrong":["I knows this song","I know these song"]},{"id":"19-8","e":"🍰","scene":"生日派對","who":"朋友","voice":"friend","npc":"What color is your cake?","npczh":"你的蛋糕是什麼顏色？","rep":"It's pink and white.","repzh":"是粉紅色和白色的。","chunk":"pink and white","wrong":["purple and white","pink and yellow"]},{"id":"19-9","e":"🐟","scene":"晚餐","who":"爸爸","voice":"dad","npc":"Do you like fish or chicken?","npczh":"你喜歡魚還是雞肉？","rep":"I like chicken.","repzh":"我喜歡雞肉。","chunk":"chicken","wrong":["fish","kitchen"]},{"id":"19-10","e":"🥟","scene":"餐廳","who":"店員","voice":"man","npc":"Anything else?","npczh":"還要別的嗎？","rep":"Yes, ten dumplings, please.","repzh":"要，十顆水餃，謝謝。","chunk":"ten dumplings","wrong":["ten dumpling","two dumplings"]}],"emoji":"⚽"},{"id":20,"name":"食物","items":[{"id":"20-1","e":"🍕","scene":"派對","who":"朋友","voice":"friend","npc":"Do you want some pizza?","npczh":"你要吃點披薩嗎？","rep":"Yes, please. I love pizza!","repzh":"好啊，我超愛披薩！","chunk":"I love pizza","wrong":["I loves pizza","I lovely pizza"]},{"id":"20-2","e":"🍉","scene":"夏天","who":"媽媽","voice":"mom","npc":"Which fruit do you like?","npczh":"你喜歡什麼水果？","rep":"I like watermelon. It's sweet.","repzh":"我喜歡西瓜，很甜。","chunk":"It's sweet","wrong":["It sweet","It's sweets"]},{"id":"20-3","e":"🥗","scene":"餐廳","who":"店員","voice":"man","npc":"Would you like soup or salad?","npczh":"你要湯還是沙拉？","rep":"Salad, please.","repzh":"請給我沙拉。","chunk":"Salad","wrong":["Soup","Sandwich"]},{"id":"20-4","e":"🥕","scene":"晚餐","who":"媽媽","voice":"mom","npc":"Eat your vegetables.","npczh":"把蔬菜吃掉。","rep":"But I don't like carrots.","repzh":"可是我不喜歡紅蘿蔔。","chunk":"I don't like","wrong":["I doesn't like","I not like"]},{"id":"20-5","e":"🍫","scene":"商店","who":"店員","voice":"man","npc":"This chocolate is thirty dollars.","npczh":"這個巧克力三十元。","rep":"Can I have two, please?","repzh":"可以給我兩個嗎？","chunk":"Can I have","wrong":["Can I has","I can have"]},{"id":"20-6","e":"🍓","scene":"市場","who":"奶奶","voice":"grandma","npc":"These strawberries look good.","npczh":"這些草莓看起來很好吃。","rep":"Let's buy some!","repzh":"我們買一些吧！","chunk":"Let's buy some","wrong":["Let's buys some","Let's buy any"]},{"id":"20-7","e":"🥪","scene":"野餐","who":"朋友","voice":"friend","npc":"What's in your sandwich?","npczh":"你的三明治裡有什麼？","rep":"Cheese and tomato.","repzh":"起司和番茄。","chunk":"Cheese and tomato","wrong":["Cheese and potato","Beef and tomato"]},{"id":"20-8","e":"🍪","scene":"廚房","who":"媽媽","voice":"mom","npc":"Don't eat too many cookies.","npczh":"不要吃太多餅乾。","rep":"OK. Just one more, please?","repzh":"好，再一塊就好，好嗎？","chunk":"one more","wrong":["one many","more one"]},{"id":"20-9","e":"🍣","scene":"餐廳","who":"爸爸","voice":"dad","npc":"Have you tried sushi?","npczh":"你吃過壽司嗎？","rep":"No, I haven't. Is it good?","repzh":"沒有，好吃嗎？","chunk":"Is it good","wrong":["Is it well","It is good"]},{"id":"20-10","e":"🍞","scene":"早餐","who":"媽媽","voice":"mom","npc":"Bread or a banana for breakfast?","npczh":"早餐要麵包還是香蕉？","rep":"Bread with cheese, please.","repzh":"請給我麵包加起司。","chunk":"Bread with cheese","wrong":["Bread and cheeses","Bread on cheese"]}],"emoji":"🍕"},{"id":21,"name":"食物與飲料","items":[{"id":"21-1","e":"🧃","scene":"飲料店","who":"店員","voice":"man","npc":"What would you like to drink?","npczh":"你想喝什麼？","rep":"Orange juice, please.","repzh":"請給我柳橙汁。","chunk":"Orange juice","wrong":["Apple juice","Orange tea"]},{"id":"21-2","e":"🧋","scene":"早餐店","who":"店員","voice":"man","npc":"Hot or iced?","npczh":"熱的還是冰的？","rep":"Iced, please. It's hot today.","repzh":"冰的，今天好熱。","chunk":"Iced, please","wrong":["Hot, please","Ice, please"]},{"id":"21-3","e":"🍲","scene":"冬天","who":"爸爸","voice":"dad","npc":"Let's have hot pot for dinner.","npczh":"晚餐我們來吃火鍋吧。","rep":"Yay! I love hot pot!","repzh":"耶！我超愛火鍋！","chunk":"I love hot pot","wrong":["I loves hot pot","I love hot dogs"]},{"id":"21-4","e":"🍦","scene":"夏天","who":"朋友","voice":"friend","npc":"Do you want some ice cream?","npczh":"你要吃冰淇淋嗎？","rep":"Yes! Chocolate, please.","repzh":"要！巧克力口味。","chunk":"Chocolate, please","wrong":["Strawberry, please","Chocolates, please"]},{"id":"21-5","e":"🥛","scene":"早上","who":"媽媽","voice":"mom","npc":"Drink your milk.","npczh":"把牛奶喝掉。","rep":"OK. The milk is cold.","repzh":"好，牛奶好冰。","chunk":"The milk is cold","wrong":["The milk are cold","The milk is hot"]},{"id":"21-6","e":"🍽️","scene":"晚餐時間","who":"奶奶","voice":"grandma","npc":"Dinner is ready!","npczh":"晚餐準備好了！","rep":"Coming! It smells good!","repzh":"來了！好香！","chunk":"It smells good","wrong":["It smell good","It smells well"]},{"id":"21-7","e":"🍱","scene":"午餐時間","who":"老師","voice":"teacher","npc":"What do you want for lunch?","npczh":"午餐想吃什麼？","rep":"I want rice and pork.","repzh":"我想吃飯和豬肉。","chunk":"rice and pork","wrong":["rice and beef","rice and fork"]},{"id":"21-8","e":"🍮","scene":"點心時間","who":"媽媽","voice":"mom","npc":"Do you want some pudding?","npczh":"你要吃布丁嗎？","rep":"No, thanks. I'm full.","repzh":"不用了，謝謝。我飽了。","chunk":"I'm full","wrong":["I'm hungry","I full"]},{"id":"21-9","e":"🥮","scene":"中秋節","who":"奶奶","voice":"grandma","npc":"Have a mooncake.","npczh":"吃個月餅吧。","rep":"Thank you, Grandma. It's sweet!","repzh":"謝謝奶奶，好甜喔！","chunk":"It's sweet","wrong":["It's salty","It's sour"]},{"id":"21-10","e":"💧","scene":"運動後","who":"老師","voice":"teacher","npc":"You look thirsty. Drink some water.","npczh":"你看起來很渴，喝點水。","rep":"Thank you. I need some water.","repzh":"謝謝，我需要喝點水。","chunk":"I need some water","wrong":["I need any water","I needs some water"]}],"emoji":"🧃"},{"id":22,"name":"動詞三","items":[{"id":"22-1","e":"📞","scene":"家裡","who":"媽媽","voice":"mom","npc":"Grandma is on the phone.","npczh":"奶奶打電話來。","rep":"Can I talk to her?","repzh":"我可以跟她說話嗎？","chunk":"talk to her","wrong":["talk to she","talks to her"]},{"id":"22-2","e":"💤","scene":"午休","who":"老師","voice":"teacher","npc":"It's nap time.","npczh":"現在是午休時間。","rep":"OK. I'll sleep for a while.","repzh":"好，我睡一下。","chunk":"I'll sleep","wrong":["I'll sleeps","I'll sleeping"]},{"id":"22-3","e":"🎨","scene":"美術課","who":"老師","voice":"teacher","npc":"What are you painting?","npczh":"你在畫什麼？","rep":"I'm painting a big tree.","repzh":"我在畫一棵大樹。","chunk":"I'm painting","wrong":["I painting","I'm paint"]},{"id":"22-4","e":"🎄","scene":"聖誕節","who":"媽媽","voice":"mom","npc":"Let's decorate the Christmas tree.","npczh":"我們來裝飾聖誕樹。","rep":"Can I put the star on top?","repzh":"我可以把星星放在最上面嗎？","chunk":"put the star on top","wrong":["put the star in top","puts the star on top"]},{"id":"22-5","e":"🎂","scene":"廚房","who":"爸爸","voice":"dad","npc":"Let's make a cake.","npczh":"我們來做蛋糕。","rep":"I'll mix the eggs and milk.","repzh":"我來攪拌蛋和牛奶。","chunk":"I'll mix","wrong":["I'll mixes","I'll mixing"]},{"id":"22-6","e":"📚","scene":"考試前","who":"朋友","voice":"friend","npc":"Do you want to play?","npczh":"你想玩嗎？","rep":"Sorry, I have to study.","repzh":"抱歉，我得念書。","chunk":"I have to study","wrong":["I have study","I has to study"]},{"id":"22-7","e":"✋","scene":"上課","who":"老師","voice":"teacher","npc":"Who knows the answer?","npczh":"誰知道答案？","rep":"I know! Can I answer?","repzh":"我知道！我可以回答嗎？","chunk":"I know","wrong":["I knows","I am know"]},{"id":"22-8","e":"💐","scene":"母親節","who":"朋友","voice":"friend","npc":"What will you give your mom?","npczh":"你要送媽媽什麼？","rep":"I'll give her some flowers.","repzh":"我要送她一些花。","chunk":"give her some flowers","wrong":["give she some flowers","give her any flowers"]},{"id":"22-9","e":"🤒","scene":"教室","who":"老師","voice":"teacher","npc":"How do you feel now?","npczh":"你現在覺得怎麼樣？","rep":"I feel much better now.","repzh":"我現在覺得好多了。","chunk":"I feel much better","wrong":["I feel very better","I feels much better"]},{"id":"22-10","e":"🦘","scene":"操場","who":"朋友","voice":"friend","npc":"How high can you jump?","npczh":"你可以跳多高？","rep":"Watch me! I can jump very high.","repzh":"看我！我可以跳很高。","chunk":"I can jump","wrong":["I can jumps","I can jumping"]}],"emoji":"✍️"},{"id":23,"name":"動詞四","items":[{"id":"23-1","e":"📚","scene":"圖書館","who":"圖書館員","voice":"woman","npc":"Can I help you?","npczh":"需要幫忙嗎？","rep":"I want to borrow this book.","repzh":"我想借這本書。","chunk":"borrow this book","wrong":["lend this book","borrows this book"]},{"id":"23-2","e":"🛍️","scene":"商店","who":"店員","voice":"man","npc":"What do you want to buy?","npczh":"你想買什麼？","rep":"I want to buy a gift for my sister.","repzh":"我想買禮物給我妹妹。","chunk":"buy a gift for","wrong":["buy a gift to","buys a gift for"]},{"id":"23-3","e":"👓","scene":"教室","who":"老師","voice":"teacher","npc":"Can you see the board?","npczh":"你看得到黑板嗎？","rep":"No. I need to wear my glasses.","repzh":"看不到，我需要戴眼鏡。","chunk":"wear my glasses","wrong":["wear my glass","wearing my glasses"]},{"id":"23-4","e":"🍲","scene":"晚餐","who":"媽媽","voice":"mom","npc":"Taste this soup.","npczh":"嚐嚐這個湯。","rep":"Mmm, it tastes great!","repzh":"嗯，很好喝！","chunk":"it tastes great","wrong":["it taste great","it tastes greatly"]},{"id":"23-5","e":"🙋","scene":"新學期","who":"老師","voice":"teacher","npc":"Can you tell me your name?","npczh":"可以告訴我你的名字嗎？","rep":"My name is Jack.","repzh":"我叫 Jack。","chunk":"My name is","wrong":["My name are","Me name is"]},{"id":"23-6","e":"👶","scene":"公園","who":"媽媽","voice":"mom","npc":"Why is the baby crying?","npczh":"寶寶為什麼在哭？","rep":"Maybe she is hungry.","repzh":"也許她餓了。","chunk":"Maybe she is hungry","wrong":["Maybe she hungry","Maybe she is hunger"]},{"id":"23-7","e":"🧍","scene":"教室","who":"老師","voice":"teacher","npc":"Please stand up.","npczh":"請起立。","rep":"OK. Should I stand here?","repzh":"好，我應該站在這裡嗎？","chunk":"Should I stand","wrong":["Should I stands","I should stand"]},{"id":"23-8","e":"👃","scene":"廚房","who":"爸爸","voice":"dad","npc":"Can you smell that?","npczh":"你聞到了嗎？","rep":"Yes! It smells like cookies!","repzh":"聞到了！聞起來像餅乾！","chunk":"smells like cookies","wrong":["smell like cookies","smells likes cookies"]},{"id":"23-9","e":"💃","scene":"才藝表演","who":"老師","voice":"teacher","npc":"Show us your dance!","npczh":"跳你的舞給我們看！","rep":"OK. I'm ready!","repzh":"好，我準備好了！","chunk":"I'm ready","wrong":["I ready","I'm readies"]},{"id":"23-10","e":"🎈","scene":"生日派對","who":"朋友","voice":"friend","npc":"Who told you about my party?","npczh":"誰告訴你我的派對的？","rep":"Your brother told me.","repzh":"你哥哥告訴我的。","chunk":"told me","wrong":["telled me","told I"]}],"emoji":"🛍️"},{"id":24,"name":"副詞・助動詞・片語","items":[{"id":"24-1","e":"🙇","scene":"走廊","who":"朋友","voice":"friend","npc":"Ouch! You stepped on my foot.","npczh":"哎唷！你踩到我的腳了。","rep":"Oh, I'm sorry!","repzh":"喔，對不起！","chunk":"I'm sorry","wrong":["I sorry","I'm sorrying"]},{"id":"24-2","e":"🤝","scene":"分組活動","who":"老師","voice":"teacher","npc":"Let's work together.","npczh":"我們一起合作。","rep":"Sure. We can do it together.","repzh":"好，我們可以一起完成。","chunk":"do it together","wrong":["do together it","does it together"]},{"id":"24-3","e":"❓","scene":"課堂","who":"老師","voice":"teacher","npc":"Is it true or false?","npczh":"這是對還是錯？","rep":"I think it's true.","repzh":"我覺得是對的。","chunk":"I think it's true","wrong":["I think it true","I thinks it's true"]},{"id":"24-4","e":"🏠","scene":"週末","who":"朋友","voice":"friend","npc":"Do you go out on Sundays?","npczh":"你星期天會出去嗎？","rep":"Sometimes. I usually stay at home.","repzh":"有時候，我通常待在家。","chunk":"stay at home","wrong":["stay in home","stays at home"]},{"id":"24-5","e":"🔁","scene":"遊戲時間","who":"老師","voice":"teacher","npc":"Oops! Try again.","npczh":"哎呀！再試一次。","rep":"OK. I'll try one more time.","repzh":"好，我再試一次。","chunk":"one more time","wrong":["one more times","more one time"]},{"id":"24-6","e":"🍰","scene":"點心時間","who":"媽媽","voice":"mom","npc":"Do you want more cake?","npczh":"你還要蛋糕嗎？","rep":"No, thank you. That's too much.","repzh":"不用了，謝謝，太多了。","chunk":"That's too much","wrong":["That's too many","That's very too much"]},{"id":"24-7","e":"🚏","scene":"公車站","who":"朋友","voice":"friend","npc":"Is the bus here?","npczh":"公車來了嗎？","rep":"Not yet. It's coming soon.","repzh":"還沒，快來了。","chunk":"It's coming soon","wrong":["It coming soon","It's come soon"]},{"id":"24-8","e":"☝️","scene":"排隊","who":"老師","voice":"teacher","npc":"Who is next?","npczh":"下一個是誰？","rep":"I'm next!","repzh":"我是下一個！","chunk":"I'm next","wrong":["I next","I'm nextly"]},{"id":"24-9","e":"👍","scene":"教室","who":"老師","voice":"teacher","npc":"Can you finish it by Friday?","npczh":"你星期五前能完成嗎？","rep":"Sure, no problem.","repzh":"當然，沒問題。","chunk":"no problem","wrong":["not problem","no problems"]},{"id":"24-10","e":"🎡","scene":"遊樂園","who":"路人","voice":"woman","npc":"Where is the ticket office?","npczh":"售票處在哪裡？","rep":"It's over there, on the right.","repzh":"在那邊，右手邊。","chunk":"on the right","wrong":["in the right","at the right"]}],"emoji":"🚀"},{"id":25,"name":"疑問句・句型・教室用語","items":[{"id":"25-1","e":"🙋","scene":"上課","who":"老師","voice":"teacher","npc":"Who wants to try?","npczh":"誰想試試看？","rep":"I do! Can I try?","repzh":"我！我可以試試看嗎？","chunk":"Can I try","wrong":["Can I tries","I can try"]},{"id":"25-2","e":"🕥","scene":"下課","who":"朋友","voice":"friend","npc":"What time is it?","npczh":"現在幾點？","rep":"It's ten thirty.","repzh":"十點半。","chunk":"ten thirty","wrong":["ten thirteen","two thirty"]},{"id":"25-3","e":"🏫","scene":"校門口","who":"路人","voice":"woman","npc":"Where is the office?","npczh":"辦公室在哪裡？","rep":"It's on the second floor.","repzh":"在二樓。","chunk":"on the second floor","wrong":["in the second floor","on the two floor"]},{"id":"25-4","e":"🥳","scene":"教室","who":"朋友","voice":"friend","npc":"Why are you so happy today?","npczh":"你今天為什麼這麼開心？","rep":"Because it's my birthday!","repzh":"因為今天是我的生日！","chunk":"Because it's","wrong":["Because it","Why it's"]},{"id":"25-5","e":"📖","scene":"上課","who":"老師","voice":"teacher","npc":"Open your book, please.","npczh":"請打開課本。","rep":"Which page?","repzh":"哪一頁？","chunk":"Which page","wrong":["Who page","Where page"]},{"id":"25-6","e":"🚗","scene":"放學","who":"朋友","voice":"friend","npc":"How do you go home?","npczh":"你怎麼回家？","rep":"My mom picks me up.","repzh":"我媽媽來接我。","chunk":"picks me up","wrong":["pick me up","picks up me"]},{"id":"25-7","e":"🎉","scene":"下課","who":"朋友","voice":"friend","npc":"When is the party?","npczh":"派對是什麼時候？","rep":"It's on Saturday afternoon.","repzh":"在星期六下午。","chunk":"on Saturday afternoon","wrong":["in Saturday afternoon","at Saturday afternoon"]},{"id":"25-8","e":"🌟","scene":"教室","who":"老師","voice":"teacher","npc":"Good job, everyone!","npczh":"大家做得很好！","rep":"Thank you, Miss Lin!","repzh":"謝謝林老師！","chunk":"Thank you","wrong":["Thanks you","Thank your"]},{"id":"25-9","e":"🌈","scene":"戶外","who":"老師","voice":"teacher","npc":"Look at the rainbow!","npczh":"看那道彩虹！","rep":"Wow! How beautiful!","repzh":"哇！好漂亮！","chunk":"How beautiful","wrong":["What beautiful","How beauty"]},{"id":"25-10","e":"🌞","scene":"上課","who":"老師","voice":"teacher","npc":"Look at the board. What's this?","npczh":"看黑板，這是什麼？","rep":"It's a sun!","repzh":"是太陽！","chunk":"It's a sun","wrong":["It's an sun","It a sun"]}],"emoji":"❓"}];
+const $app=document.getElementById('app');
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const pad=(n,w)=>String(n).padStart(w,'0');
+let mem={};
+const store={get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},
+             set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+
+/* ---------- state ---------- */
+let prof=store.get('sg.prof',null);          // {cls:'401', seat:7, name:'小明'}
+let prog=store.get('sg.prog',{});           // {lv:{g:{gid:{best,first,plays}}, card:{perf,bonus,pts,ts,shown}}}
+const saveProg=()=>store.set('sg.prog',prog);
+const PASS=7;
+const ROLE={'老師':'👩‍🏫','媽媽':'👩','爸爸':'👨','奶奶':'👵','朋友':'🧒','店員':'🧑‍💼','路人':'🧑','醫生':'👨‍⚕️','護理師':'👩‍⚕️','圖書館員':'👩‍💼','鄰居':'🧑‍🦳'};
+const GAMES=[
+ {id:'reply', ic:'💬',t:'對話接龍',d:'聽對方說話，選出最適合的回答'},
+ {id:'say',   ic:'🗣️',t:'我會這樣說',d:'看情境，選出你要說的英文'},
+ {id:'train', ic:'🚂',t:'句子列車',d:'聽句子，把車廂按順序接起來'},
+ {id:'magic', ic:'🪄',t:'句型魔法',d:'聽句子，補上句型缺少的魔法字'},
+ {id:'judge', ic:'⚡',t:'是非快手',d:'這樣回答對不對？8 秒內判斷'},
+ {id:'dub',   ic:'🎬',t:'配音大明星',d:'大聲念出整句，每句都有分數'}];
+const lvById=id=>DATA.find(l=>l.id===id);
+const lvState=id=>(prog[id]=prog[id]||{g:{},card:null});
+const gameBest=(id,g)=>((prog[id]||{}).g||{})[g];
+const passedCount=id=>GAMES.filter(g=>(gameBest(id,g.id)||{}).best>=PASS).length;
+const totalPts=()=>DATA.reduce((a,L)=>a+(((prog[L.id]||{}).card||{}).shown?prog[L.id].card.pts:0),0);
+const levelsDone=()=>DATA.filter(L=>((prog[L.id]||{}).card||{}).shown).length;
+function firstTryPct(){let s=0,n=0;for(const L of DATA){const g=(prog[L.id]||{}).g||{};for(const k in g){if(k==='dub')continue;if(g[k].first!=null){s+=g[k].first;n+=10}}}return n?Math.round(s/n*100):0}
+
+/* ---------- audio: real human recordings, packed per level ---------- */
+window.GAUD=window.GAUD||{};
+const packState={};
+function ensurePack(id){
+  if(GAUD[id])return Promise.resolve();
+  if(packState[id])return packState[id];
+  return packState[id]=new Promise(res=>{const s=document.createElement('script');s.src='aG'+pad(id,2)+'.js';s.onload=s.onerror=()=>res();document.head.appendChild(s)});
+}
+const player=new Audio();player.preload='auto';
+let playTok=0;
+function stopAudio(){playTok++;try{player.pause()}catch(e){}}
+async function play(lv,key){
+  const tok=++playTok;try{player.pause()}catch(e){}
+  await ensurePack(lv); if(tok!==playTok)return;
+  const uri=(GAUD[lv]||{})[key];
+  if(!uri){toast('這一句的真人錄音還在收集中');return}
+  return new Promise(res=>{let d=false;const fin=()=>{if(!d){d=true;res()}};player.onended=fin;player.onerror=fin;player.src=uri;const p=player.play();if(p&&p.catch)p.catch(fin)});
+}
+const hasClip=(lv,key)=>!!(GAUD[lv]||{})[key];
+(function(){let done=false;addEventListener('pointerdown',()=>{if(done)return;done=true;
+  try{player.src='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=';const p=player.play();if(p&&p.then)p.then(()=>player.pause()).catch(()=>{})}catch(e){}
+  try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}},{capture:true})})();
+let actx=null;
+function tone(seq){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();let t=actx.currentTime;
+  seq.forEach(([f,d,type])=>{const o=actx.createOscillator(),g=actx.createGain();o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+  g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(.18,t+.02);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.start(t);o.stop(t+d+.02);t+=d*.85})}catch(e){}}
+const sfxOk=()=>tone([[660,.12],[880,.12],[1175,.22]]);
+const sfxNo=()=>tone([[300,.18,'triangle'],[220,.28,'triangle']]);
+const sfxWin=()=>tone([[523,.12],[659,.12],[784,.12],[1047,.3]]);
+function confetti(){if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;const d=document.createElement('div');d.className='confetti';
+  const em=['⭐','🎉','✨','🌟','🎈','🪙'];for(let i=0;i<28;i++){const e=document.createElement('i');e.textContent=em[i%em.length];e.style.left=Math.random()*100+'%';e.style.animationDelay=Math.random()*.8+'s';e.style.fontSize=20+Math.random()*20+'px';d.appendChild(e)}
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3600)}
+let toastT=null;function toast(m){let t=document.querySelector('.toast');if(!t){t=document.createElement('div');t.className='toast';document.body.appendChild(t)}t.textContent=m;clearTimeout(toastT);toastT=setTimeout(()=>t.remove(),2200)}
+
+/* ---------- navigation ---------- */
+let view={name:'home'},cleanup=null;
+function go(v){if(cleanup){try{cleanup()}catch(e){}cleanup=null}stopAudio();view=v;render();scrollTo(0,0)}
+const NAME_OK=/^[\u3400-\u4dbf\u4e00-\u9fff\uf900-\ufaff]{3}$/;   /* exactly 3 Chinese characters */
+function render(){if((!prof||!NAME_OK.test(prof.name||''))&&view.name!=='setup'){view={name:'setup'}}({home,setup,level,game,gres,final})[view.name]()}
+function bar(title,back){return `<div class="bar">${back?'<button class="pill" data-back>← 返回</button>':''}<h2>${title}</h2>
+  <button class="pill" data-final>🪙 ${totalPts()} 點</button></div>`}
+function wire(back){const b=$app.querySelector('[data-back]');if(b)b.onclick=back;const f=$app.querySelector('[data-final]');if(f)f.onclick=()=>go({name:'final'})}
+
+/* ---------- setup (class / seat) ---------- */
+function setup(){
+  $app.innerHTML=`<div class="bar"><h2>建立我的冒險護照</h2></div>
+  <div class="form">
+    <p>輸入班級、座號和名字，分數才能算進全校排行。名字只存在這台 iPad 上。</p>
+    <label for="cls">班級（例如四年一班寫 401）</label><input id="cls" inputmode="numeric" maxlength="3" placeholder="401" value="${prof?esc(prof.cls):''}">
+    <label for="seat">座號</label><input id="seat" inputmode="numeric" maxlength="2" placeholder="7" value="${prof?prof.seat:''}">
+    <label for="nm">名字（一定要填，三個中文字）</label><input id="nm" maxlength="12" autocomplete="off" placeholder="王小明" value="${prof?esc(prof.name):''}">
+    <p class="hint" id="err" style="color:var(--red)"></p>
+    <button class="btn" id="ok">開始冒險 ▶</button>
+  </div>`;
+  document.getElementById('ok').onclick=()=>{
+    const cls=document.getElementById('cls').value.trim(),seat=+document.getElementById('seat').value.trim(),name=document.getElementById('nm').value.replace(/\s+/g,'');
+    if(!/^[1-6][0-9]{2}$/.test(cls)){document.getElementById('err').textContent='班級請輸入 3 個數字，例如 401';return}
+    if(!(seat>=1&&seat<=60)){document.getElementById('err').textContent='座號請輸入 1 到 60';return}
+    if(!NAME_OK.test(name)){document.getElementById('err').textContent='名字請填寫三個中文字，例如：王小明';return}
+    prof={cls,seat,name};store.set('sg.prof',prof);go({name:'home'});
+  };
+}
+
+/* ---------- home ---------- */
+function home(){
+  const pts=totalPts(),done=levelsDone();
+  $app.innerHTML=`<div class="bar"><span class="eyebrow" style="flex:1">English Passport · Real-life Adventure</span>
+    <button class="pill" data-final>🏆 我的成績</button></div>
+  <section class="cover"><div>
+    <div class="eyebrow">Real-life English Adventure</div>
+    <h1>南投土城國小 2026 英語護照 情境大冒險</h1>
+    <div class="credit">Sandra C. 2026 著作</div>
+    <div class="who">${esc(prof.cls)} 班 ${prof.seat} 號 ${esc(prof.name||'')}　<button class="pill" id="edit" style="min-height:34px;font-size:14px;padding:0 10px;color:var(--ink)">修改</button></div>
+  </div><div class="coin"><div><b>${pts}</b><span>POINTS</span><br><span>${done} / ${DATA.length} 張刮刮卡</span></div></div></section>
+  <div class="sec"><h2>選一關，開始情境冒險</h2><span class="eyebrow">每關 6 個遊戲 × 10 題</span></div>
+  <div class="grid">${DATA.map(L=>{const pc=passedCount(L.id),card=(prog[L.id]||{}).card;
+    return `<button class="lvcard ${card&&card.shown?'done':''}" data-lv="${L.id}">
+      ${card&&card.shown?`<span class="tag">+${card.pts}</span>`:''}
+      <span class="no">STAGE ${pad(L.id,2)}</span><span style="font-size:30px">${L.emoji}</span>
+      <span class="nm">${esc(L.name)}</span>
+      <span class="meter">${GAMES.map((g,i)=>`<i class="${i<pc?'on':''}"></i>`).join('')}</span>
+      <span class="pts">${pc}/6 過關${card&&!card.shown&&pc===6?' · 可以刮卡了！':''}</span></button>`}).join('')}</div>
+  <p class="hint">每個遊戲答對 ${PASS} 題以上就過關。一關的 6 個遊戲都過關，就能刮一張刮刮卡拿點數。<br>點數會一直累積，全部 25 關完成後，把「成績碼」交給老師。</p>`;
+  wire();document.getElementById('edit').onclick=()=>go({name:'setup'});
+  $app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>go({name:'level',id:+b.dataset.lv}));
+}
+
+/* ---------- level page + scratch card ---------- */
+function level(){
+  const L=lvById(view.id),st=lvState(L.id),pc=passedCount(L.id);ensurePack(L.id);
+  $app.innerHTML=bar(`Stage ${pad(L.id,2)}`,true)+`
+  <div class="lvhead"><div class="emo">${L.emoji}</div><div><h1>${esc(L.name)}</h1><p>10 個生活情境・${pc}/6 個遊戲過關</p></div></div>
+  <div class="games">${GAMES.map(g=>{const b=st.g[g.id],ok=b&&b.best>=PASS;
+    return `<button class="game ${ok?'pass':''}" data-g="${g.id}"><span class="ic">${g.ic}</span><span><b>${g.t}</b><small>${g.d}</small></span>
+      <span class="st ${ok?'ok':''}">${ok?'✓ 過關<br>':''}${b?'最高 '+b.best+'/10':''}</span></button>`}).join('')}</div>
+  <div class="scratchwrap"><h3>🎫 這一關的刮刮卡</h3><div id="sc"></div><p class="hint" id="scmsg" style="margin-top:0"></p></div>`;
+  wire(()=>go({name:'home'}));
+  $app.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>go({name:'game',id:L.id,g:b.dataset.g}));
+  drawScratch(L,st,pc);
+}
+function makeCard(L,st){
+  const best=GAMES.reduce((a,g)=>a+Math.min(10,(st.g[g.id]||{}).best||0),0);
+  const perf=Math.round(best/60*90),bonus=Math.floor(Math.random()*11);
+  st.card={perf,bonus,pts:perf+bonus,ts:Date.now(),shown:false};saveProg();return st.card;
+}
+function drawScratch(L,st,pc){
+  const box=document.getElementById('sc'),msg=document.getElementById('scmsg');
+  if(pc<6&&!st.card){box.innerHTML=`<div class="scratch locked"><div class="prize"><div><b>🔒</b><small>還差 ${6-pc} 個遊戲過關就能刮</small></div></div></div>`;return}
+  const c=st.card;
+  if(c&&c.shown){box.innerHTML=`<div class="scratch"><div class="prize"><div><b>+${c.pts}</b><small>表現 ${c.perf} 點 ＋ 驚喜 ${c.bonus} 點</small></div></div></div>`;
+    msg.textContent='已經收進你的點數了！這一關可以繼續練習，但刮刮卡點數不會再改變。';return}
+  box.innerHTML=`<div class="scratch" id="scard"><div class="prize" id="prize"></div><canvas id="cv"></canvas></div>`;
+  msg.textContent='用手指把金色的地方刮開！刮開後點數就固定了，想拿更高分可以先回去把遊戲玩得更好再來刮。';
+  const card=document.getElementById('scard'),cv=document.getElementById('cv'),prize=document.getElementById('prize');
+  const r=card.getBoundingClientRect(),dpr=devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;
+  const g=cv.getContext('2d');g.scale(dpr,dpr);
+  const grad=g.createLinearGradient(0,0,r.width,r.height);grad.addColorStop(0,'#c9ccd6');grad.addColorStop(.5,'#eef0f5');grad.addColorStop(1,'#b7bbc8');
+  g.fillStyle=grad;g.fillRect(0,0,r.width,r.height);g.fillStyle='#5a6075';g.font='bold 26px sans-serif';g.textAlign='center';g.textBaseline='middle';g.fillText('刮開這裡 ✨',r.width/2,r.height/2);
+  let down=false,moves=0,finished=false;
+  const ensure=()=>{const cc=st.card||makeCard(L,st);prize.innerHTML=`<div><b>+${cc.pts}</b><small>表現 ${cc.perf} 點 ＋ 驚喜 ${cc.bonus} 點</small></div>`};
+  if(st.card)ensure();
+  const scratchAt=e=>{const b=cv.getBoundingClientRect();g.globalCompositeOperation='destination-out';g.beginPath();g.arc(e.clientX-b.left,e.clientY-b.top,24,0,Math.PI*2);g.fill();
+    if(++moves%8===0)check()};
+  const check=()=>{if(finished)return;const d=g.getImageData(0,0,cv.width,cv.height).data;let clear=0,n=0;for(let i=3;i<d.length;i+=4*37){n++;if(d[i]===0)clear++}
+    if(clear/n>.5){finished=true;cv.style.transition='opacity .4s';cv.style.opacity='0';st.card.shown=true;saveProg();sfxWin();confetti();
+      setTimeout(()=>{const pc2=passedCount(L.id);drawScratch(L,st,pc2);const f=$app.querySelector('[data-final]');if(f)f.textContent='🪙 '+totalPts()+' 點'},600)}};
+  cv.addEventListener('pointerdown',e=>{down=true;cv.setPointerCapture(e.pointerId);ensure();scratchAt(e)});
+  cv.addEventListener('pointermove',e=>{if(down)scratchAt(e)});
+  cv.addEventListener('pointerup',()=>{down=false;check()});cv.addEventListener('pointercancel',()=>{down=false});
+}
+
+/* ---------- game runner ---------- */
+function game(){
+  const L=lvById(view.id),G=GAMES.find(g=>g.id===view.g);
+  if(!view.qs){view.qs=buildQs(L,G.id);view.qi=0;view.score=0;view.wrongs=[]}
+  const q=view.qs[view.qi];let tok=0;
+  cleanup=()=>{tok++};
+  $app.innerHTML=bar(`${G.ic} ${G.t}`,true)+`
+   <div class="qhead"><span>第 ${view.qi+1} 題 / 10</span><span>答對 ${view.score}</span></div>
+   <div class="prog"><i style="width:${view.qi*10}%"></i></div><div id="q"></div>`;
+  wire(()=>go({name:'level',id:L.id}));
+  const box=document.getElementById('q');
+  const done=(ok,info)=>{ if(ok)view.score++; else view.wrongs.push(info);
+    if(view.qi===9)finishGame(L,G);else{view.qi++;game()} };
+  QV[G.id](L,q,box,done,()=>tok);
+}
+function buildQs(L,gid){
+  const items=shuffle(L.items);
+  if(gid==='judge'){const flags=shuffle([1,1,1,1,1,0,0,0,0,0]);
+    return items.map((it,i)=>{if(flags[i])return{it,rep:it,match:true};const o=shuffle(L.items.filter(x=>x!==it))[0];return{it,rep:o,match:false}})}
+  return items.map(it=>({it,others:shuffle(L.items.filter(x=>x!==it)).slice(0,2)}));
+}
+function finishGame(L,G){
+  const st=lvState(L.id),rec=st.g[G.id]||{best:0,first:null,plays:0};
+  rec.plays++;if(rec.first==null)rec.first=view.score;rec.best=Math.max(rec.best,view.score);st.g[G.id]=rec;saveProg();
+  go({name:'gres',id:L.id,g:G.id,score:view.score,wrongs:view.wrongs});
+}
+function gres(){
+  const L=lvById(view.id),G=GAMES.find(g=>g.id===view.g),s=view.score,pass=s>=PASS,pc=passedCount(L.id);
+  const stars=s===10?3:s>=9?2:s>=PASS?1:0;
+  $app.innerHTML=bar(`${G.ic} ${G.t}`,true)+`<div class="result">
+    <div class="stars">${'⭐'.repeat(stars)}${'☆'.repeat(3-stars)}</div>
+    <div class="score">${s} / 10</div>
+    <p style="font-size:22px;font-weight:800">${pass?(pc===6?'6 個遊戲全部過關！快去刮刮卡！':'過關了！'):'差一點點，再挑戰一次！'}</p>
+    ${view.wrongs.length?`<p class="hint" style="margin-top:0">再練習這幾句：<br>${view.wrongs.map(esc).join('<br>')}</p>`:''}
+    <div class="btnrow"><button class="btn" id="again">再玩一次</button><button class="btn ${pc===6?'gold':'ghost'}" id="back">${pc===6?'🎫 去刮刮卡':'回到這一關'}</button></div></div>`;
+  wire(()=>go({name:'level',id:L.id}));
+  document.getElementById('again').onclick=()=>go({name:'game',id:L.id,g:G.id});
+  document.getElementById('back').onclick=()=>go({name:'level',id:L.id});
+  if(pass){sfxWin();if(s===10)confetti()}
+}
+
+/* ---------- shared pieces ---------- */
+const npcBubble=(it,show)=>`<div class="bubble"><div class="av" title="${esc(it.who)}">${ROLE[it.who]||'🧑'}</div><div class="tx"><span class="who">${esc(it.who)}</span>
+  ${show?`<span class="en">${esc(it.npc)}</span><span class="zh">${esc(it.npczh)}</span>`:`<span class="hide">🎧 仔細聽…</span><button class="pill" data-sub style="min-height:34px;font-size:14px;justify-self:start">看字幕</button>`}</div>
+  <button class="say sm" data-pn aria-label="再聽一次">🔊</button></div>`;
+const meBubble=(en,zh)=>`<div class="bubble me"><div class="av">🙋</div><div class="tx"><span class="who">我</span><span class="en">${en}</span>${zh?`<span class="zh">${esc(zh)}</span>`:''}</div></div>`;
+const sceneRow=it=>`<div class="scene"><span class="se">${it.e}</span><span>${esc(it.scene)}</span></div>`;
+function feedback(box,ok,correctHtml,next){
+  const f=document.createElement('div');f.className='feedback';
+  f.innerHTML=`<div class="msg ${ok?'ok':'no'}">${ok?'答對了！':'正確答案是：'}<small>${correctHtml}</small></div><button class="btn">下一題 ▶</button>`;
+  box.appendChild(f);const b=f.querySelector('button');b.onclick=next;b.focus({preventScroll:true});
+}
+function choice(box,opts,cls,onPick){
+  const wrap=document.createElement('div');wrap.className='opts '+(cls||'');
+  wrap.innerHTML=opts.map((o,k)=>`<button class="opt ${cls==='row'?'chunk':''}" data-k="${k}">${esc(o.label)}</button>`).join('');box.appendChild(wrap);
+  const els=[...wrap.querySelectorAll('.opt')];let used=false;
+  els.forEach(b=>b.onclick=()=>{if(used)return;used=true;const k=+b.dataset.k,ok=opts[k].ok;
+    els.forEach((e,j)=>{e.disabled=true;if(opts[j].ok)e.classList.add('right');else if(j===k)e.classList.add('wrong');else e.classList.add('dim')});
+    ok?sfxOk():sfxNo();onPick(ok)});
+}
+
+/* ---------- the six games ---------- */
+const QV={
+ reply(L,q,box,done){const it=q.it;
+  box.innerHTML=`<div class="stage">${sceneRow(it)}${npcBubble(it,false)}<p class="ask">你要怎麼回答？</p></div>`;
+  const wire2=()=>{box.querySelector('[data-pn]').onclick=()=>play(L.id,it.id+'n');const s=box.querySelector('[data-sub]');if(s)s.onclick=()=>{s.parentElement.innerHTML=`<span class="who">${esc(it.who)}</span><span class="en">${esc(it.npc)}</span><span class="zh">${esc(it.npczh)}</span>`}};wire2();
+  choice(box,shuffle([{label:it.rep,ok:true},...q.others.map(o=>({label:o.rep,ok:false}))]),'',ok=>{
+    play(L.id,it.id+'r');feedback(box,ok,esc(it.rep)+'　'+esc(it.repzh),()=>done(ok,it.rep))});
+  play(L.id,it.id+'n');},
+ say(L,q,box,done){const it=q.it;
+  box.innerHTML=`<div class="stage">${sceneRow(it)}${npcBubble(it,true)}${meBubble('…','你想說：'+it.repzh)}<p class="ask">英文要怎麼說？</p></div>`;
+  box.querySelector('[data-pn]').onclick=()=>play(L.id,it.id+'n');
+  choice(box,shuffle([{label:it.rep,ok:true},...q.others.map(o=>({label:o.rep,ok:false}))]),'',ok=>{
+    play(L.id,it.id+'r');feedback(box,ok,esc(it.rep),()=>done(ok,it.rep))});},
+ train(L,q,box,done,alive){const it=q.it,words=it.rep.split(' ');let order=shuffle(words.map((w,i)=>i)),guard=0;
+  while(words.length>1&&order.every((v,i)=>v===i)&&guard++<8)order=shuffle(order);
+  let picked=[],first=true;
+  box.innerHTML=`<div class="stage">${sceneRow(it)}${npcBubble(it,true)}
+    <p class="ask">聽我的回答，把車廂按順序接到火車後面</p>
+    <div style="display:flex;justify-content:center"><button class="say kid" data-pr aria-label="聽回答">🔊</button></div>
+    <div class="track" id="tr"><span class="loco">🚂</span></div><div class="cars" id="cars"></div></div>`;
+  box.querySelector('[data-pn]').onclick=()=>play(L.id,it.id+'n');
+  box.querySelector('[data-pr]').onclick=()=>play(L.id,it.id+'r');
+  const tr=box.querySelector('#tr'),cars=box.querySelector('#cars');
+  const draw=()=>{tr.innerHTML='<span class="loco">🚂</span>'+picked.map((wi,p)=>`<button class="car" data-p="${p}">${esc(words[wi])}</button>`).join('');
+    cars.innerHTML=order.map(wi=>`<button class="car ${picked.includes(wi)?'used':''}" data-w="${wi}">${esc(words[wi])}</button>`).join('');
+    tr.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{picked.splice(+b.dataset.p,1);draw()});
+    cars.querySelectorAll('[data-w]').forEach(b=>b.onclick=()=>{picked.push(+b.dataset.w);draw();if(picked.length===words.length)check()})};
+  const check=()=>{const ok=picked.every((v,i)=>words[v]===words[i]);
+    if(ok){sfxOk();tr.classList.add('go');cars.innerHTML='';play(L.id,it.id+'r');
+      setTimeout(()=>feedback(box,first,esc(it.rep)+'　'+esc(it.repzh),()=>done(first,it.rep)),700)}
+    else{first=false;sfxNo();tr.classList.add('shake');setTimeout(()=>{tr.classList.remove('shake');picked=[];draw()},700)}};
+  draw();(async()=>{await play(L.id,it.id+'n');await sleep(300);play(L.id,it.id+'r')})();},
+ magic(L,q,box,done){const it=q.it,parts=it.rep.split(it.chunk);
+  const shown=esc(parts[0])+'<span class="blank">？</span>'+esc(parts.slice(1).join(it.chunk));
+  box.innerHTML=`<div class="stage">${sceneRow(it)}${npcBubble(it,true)}${meBubble(shown,it.repzh)}
+    <div style="display:flex;justify-content:center"><button class="say kid" data-pr aria-label="聽回答">🔊</button></div><p class="ask">哪一個才是對的魔法字？</p></div>`;
+  box.querySelector('[data-pn]').onclick=()=>play(L.id,it.id+'n');
+  box.querySelector('[data-pr]').onclick=()=>play(L.id,it.id+'r');
+  choice(box,shuffle([{label:it.chunk,ok:true},...it.wrong.map(w=>({label:w,ok:false}))]),'row',ok=>{
+    play(L.id,it.id+'r');feedback(box,ok,esc(it.rep),()=>done(ok,it.rep))});
+  play(L.id,it.id+'r');},
+ judge(L,q,box,done,alive){const it=q.it,rep=q.rep;const my=alive();let answered=false,timer=null;
+  box.innerHTML=`<div class="stage">${sceneRow(it)}${npcBubble(it,true)}${meBubble(esc(rep.rep),'')}
+    <div class="timer"><i id="tm"></i></div><p class="ask">這樣回答合不合適？</p></div>
+    <div class="judge"><button class="opt" data-a="1" disabled>👍 合適</button><button class="opt" data-a="0" disabled>👎 不合適</button></div>`;
+  box.querySelector('[data-pn]').onclick=()=>play(L.id,it.id+'n');
+  const btns=[...box.querySelectorAll('[data-a]')],tm=box.querySelector('#tm');
+  const answer=a=>{if(answered)return;answered=true;clearTimeout(timer);tm.style.transition='none';
+    const ok=a!==null&&(a===1)===q.match;btns.forEach(b=>{b.disabled=true;const v=+b.dataset.a;if((v===1)===q.match)b.classList.add('right');else if(v===a)b.classList.add('wrong');else b.classList.add('dim')});
+    ok?sfxOk():sfxNo();
+    const info=q.match?'這樣回答很合適。':`不合適，應該說：${it.rep}`;
+    feedback(box,ok,(a===null?'時間到！':'')+esc(info),()=>done(ok,it.npc+' → '+it.rep))};
+  btns.forEach(b=>b.onclick=()=>answer(+b.dataset.a));
+  (async()=>{await play(L.id,it.id+'n');if(my!==alive())return;await sleep(250);await play(L.id,rep.id+'r');if(my!==alive()||answered)return;
+    btns.forEach(b=>b.disabled=false);tm.style.transition='transform 8s linear';requestAnimationFrame(()=>{tm.style.transform='scaleX(0)'});
+    timer=setTimeout(()=>{if(my===alive())answer(null)},8000)})();},
+ dub(L,q,box,done,alive){const it=q.it,my=alive();let best=-1;
+  box.innerHTML=`<div class="stage">${sceneRow(it)}${npcBubble(it,true)}${meBubble(esc(it.rep),it.repzh)}
+    <div class="center"><div style="display:flex;gap:10px;align-items:center"><button class="say kid" data-pr aria-label="聽示範">🔊</button><span class="hint" style="margin:0">先聽示範，再按住紅色按鈕<b>大聲</b>念出整句</span></div>
+    <button class="rec" id="rec">🎙️ 按住大聲說，放開看分數</button>
+    <div id="sc" class="speechscore" hidden></div><p class="hint" id="rm" style="margin:0"></p><div id="help"></div>
+    <button class="btn" id="nx" disabled>下一句 ▶</button></div></div>`;
+  box.querySelector('[data-pn]').onclick=()=>play(L.id,it.id+'n');
+  box.querySelector('[data-pr]').onclick=()=>play(L.id,it.id+'r');
+  const rec=box.querySelector('#rec'),rm=box.querySelector('#rm'),nx=box.querySelector('#nx'),sc=box.querySelector('#sc'),help=box.querySelector('#help');
+  nx.onclick=()=>done(best>=SPEAK_PASS,it.rep+(best>=0?`（${best} 分）`:''));
+  const showHelp=why=>{help.innerHTML=micHelp(why);const r=help.querySelector('[data-retry]');if(r)r.onclick=()=>{help.innerHTML='';micStream=null;micAn=null;rm.textContent='請再按住紅色按鈕試一次。'}};
+  if(!micOK()){rec.disabled=true;showHelp(location.protocol==='file:'?'file':'unsupported');return}
+  attachRec(rec,rm,async r=>{
+    if(r.denied){showHelp('denied');return}
+    help.innerHTML='';
+    if(r.voiced<400&&!(r.recognized&&r.heard)){rm.textContent='好像沒有聽到聲音！靠近 iPad，按住按鈕，大聲念出整句。';sfxNo();return}
+    rm.textContent='評分中…';
+    const res=await scoreSpeech(L,it,r);
+    if(my!==alive())return;
+    best=Math.max(best,res.score);
+    const cls=res.score>=85?'great':res.score>=SPEAK_PASS?'good':'try';
+    sc.hidden=false;sc.className='speechscore '+cls;
+    sc.innerHTML=`<b>${res.score}</b><span>分</span><small>${res.kind}${best>res.score?`・這句最高 ${best} 分`:''}</small>${res.heard?`<em>我聽到：${esc(res.heard)}</em>`:''}`;
+    rm.textContent=res.tip;
+    (res.score>=SPEAK_PASS?sfxOk:sfxNo)();
+    if(res.score>=SPEAK_PASS){nx.disabled=false;nx.textContent='下一句 ▶'}
+    else{nx.disabled=false;nx.textContent='先跳過（這句不算過關）▶'}
+    await play(L.id,it.id+'n');if(my!==alive())return;
+    if(r.url)await new Promise(z=>{const a=new Audio(r.url);a.onended=a.onerror=z;const p=a.play();if(p&&p.catch)p.catch(z)});
+  });
+  (async()=>{await play(L.id,it.id+'n');await sleep(300);play(L.id,it.id+'r')})();}
+};
+
+/* ---------- microphone (recordings stay in memory only, never uploaded) ---------- */
+const SPEAK_PASS=60;
+function micOK(){return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&(location.protocol==='https:'||location.hostname==='localhost'))}
+function micHelp(why){
+  const head={denied:'🎙️ 麥克風被關掉了，跟著下面的步驟打開：',unsupported:'🎙️ 這個瀏覽器不能錄音，請改用 iPad 的 Safari 開啟英語護照網址。',file:'🎙️ 用檔案打開的版本不能錄音，請改用老師給的網址開啟。'}[why];
+  return `<div class="michelp"><b>${head}</b>
+  ${why==='denied'?`<ol><li>點 Safari 網址列左邊的「<b>大小</b>」或「<b>aA</b>」圖示，選「<b>網站設定</b>」→「<b>麥克風</b>」→「<b>允許</b>」。</li>
+  <li>如果是從桌面圖示打開：到 iPad 的「<b>設定</b>」→「<b>App</b>」→「<b>Safari</b>」→「<b>麥克風</b>」，改成「<b>允許</b>」或「<b>詢問</b>」。</li>
+  <li>回到這裡按「再試一次」，iPad 問「要允許使用麥克風嗎？」時按「<b>允許</b>」。</li>
+  <li>還是不行的話，可能是學校的 iPad 管理設定擋住了，請告訴老師。</li></ol>
+  <button class="btn ghost" data-retry>🔄 再試一次</button>`:''}</div>`;
+}
+let micStream=null,micAn=null;
+function attachRec(btn,msg,onDone){
+  let rec=null,chunks=[],holding=false,iv=null,voiced=0,peak=0,an=null,t0=0,sr=null,heard='',srOK=false;
+  const idle=btn.textContent;
+  const begin=async e=>{e.preventDefault();if(holding)return;holding=true;try{btn.setPointerCapture(e.pointerId)}catch(_){}
+    btn.classList.add('on');btn.textContent='🎙️ 錄音中…大聲說！放開看分數';
+    try{if(!micStream)micStream=await navigator.mediaDevices.getUserMedia({audio:true})}
+    catch(err){holding=false;btn.classList.remove('on');btn.textContent=idle;onDone({denied:true});return}
+    if(!holding)return;
+    chunks=[];voiced=0;peak=0;heard='';t0=Date.now();
+    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();
+      if(!micAn){const s0=actx.createMediaStreamSource(micStream);micAn=actx.createAnalyser();micAn.fftSize=1024;s0.connect(micAn);const mute=actx.createGain();mute.gain.value=0;micAn.connect(mute);mute.connect(actx.destination)}
+      an=micAn;const buf=new Uint8Array(an.fftSize);iv=setInterval(()=>{an.getByteTimeDomainData(buf);let s=0;for(const v of buf){const x=(v-128)/128;s+=x*x}const rms=Math.sqrt(s/buf.length);if(rms>peak)peak=rms;if(rms>0.03)voiced+=50},50)}catch(_){voiced=9999;peak=1}
+    let mime;for(const t of['audio/mp4','audio/webm']){if(MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)){mime=t;break}}
+    rec=mime?new MediaRecorder(micStream,{mimeType:mime}):new MediaRecorder(micStream);rec.ondataavailable=ev=>{if(ev.data&&ev.data.size)chunks.push(ev.data)};rec.start();
+    const SR=window.SpeechRecognition||window.webkitSpeechRecognition;srOK=false;
+    if(SR&&navigator.onLine!==false){try{sr=new SR();sr.lang='en-US';sr.interimResults=true;sr.continuous=true;sr.maxAlternatives=1;
+      sr.onresult=ev=>{let t='';for(let i=0;i<ev.results.length;i++)t+=ev.results[i][0].transcript+' ';heard=t.trim()};
+      sr.onerror=()=>{srOK=false};sr.start();srOK=true}catch(_){sr=null;srOK=false}}
+    setTimeout(()=>{if(holding)end()},10000)};
+  const end=()=>{if(!holding)return;holding=false;btn.classList.remove('on');btn.textContent=idle;clearInterval(iv);
+    if(!rec||rec.state==='inactive')return;
+    rec.onstop=async()=>{const blob=new Blob(chunks,{type:rec.mimeType||'audio/mp4'});
+      if(sr){await new Promise(z=>{let f=false;const fin=()=>{if(!f){f=true;z()}};sr.onend=fin;try{sr.stop()}catch(_){fin()}setTimeout(fin,1800)})}
+      if(Date.now()-t0<500||(!blob.size&&!heard)){msg.textContent='太短了，按住按鈕把整句念完再放開。';return}
+      onDone({blob:blob.size?blob:null,url:blob.size?URL.createObjectURL(blob):null,voiced,peak,heard,recognized:srOK,dur:(Date.now()-t0)/1000})};
+    rec.stop()};
+  btn.addEventListener('pointerdown',begin);btn.addEventListener('pointerup',end);btn.addEventListener('pointercancel',end);btn.addEventListener('contextmenu',e=>e.preventDefault());
+}
+/* ---- scoring: (1) word check with on-device/online speech recognition when the iPad offers it,
+        (2) always: MFCC + DTW template matching against the model recordings of ALL sentences in this
+        stage, so a different sentence of similar length cannot score high ---- */
+const ONES=['zero','one','two','three','four','five','six','seven','eight','nine','ten','eleven','twelve','thirteen','fourteen','fifteen','sixteen','seventeen','eighteen','nineteen'];
+const TENS=['','','twenty','thirty','forty','fifty','sixty','seventy','eighty','ninety'];
+function numWords(n){n=+n;if(n<20)return ONES[n];if(n<100)return TENS[Math.floor(n/10)]+(n%10?' '+ONES[n%10]:'');if(n<1000)return ONES[Math.floor(n/100)]+' hundred'+(n%100?' '+numWords(n%100):'');return numWords(Math.floor(n/1000))+' thousand'+(n%1000?' '+numWords(n%1000):'')}
+const ORD={'1st':'first','2nd':'second','3rd':'third','4th':'fourth','5th':'fifth','21st':'twenty first','25th':'twenty fifth'};
+function words(t){t=t.toLowerCase().replace(/[’‘]/g,"'").replace(/\b(\d+(st|nd|rd|th))\b/g,m=>ORD[m]||m).replace(/(\d+):(\d\d)/g,(m,h,mm)=>numWords(h)+' '+(mm==='00'?"o'clock":numWords(mm))).replace(/\d+/g,m=>numWords(m)).replace(/-/g,' ').replace(/\bok\b/g,'okay');
+  return t.replace(/[^a-z' ]/g,' ').split(/\s+/).filter(Boolean)}
+function lcs(a,b){const d=Array.from({length:a.length+1},()=>new Array(b.length+1).fill(0));for(let i=1;i<=a.length;i++)for(let j=1;j<=b.length;j++)d[i][j]=a[i-1]===b[j-1]?d[i-1][j-1]+1:Math.max(d[i-1][j],d[i][j-1]);return d[a.length][b.length]}
+async function decode16k(ab){
+  const au=await new Promise((ok,no)=>{const p=actx.decodeAudioData(ab,ok,no);if(p&&p.then)p.then(ok,no)});
+  const len=Math.max(1,Math.ceil(au.duration*16000));
+  const OC=window.OfflineAudioContext||window.webkitOfflineAudioContext;const oc=new OC(1,len,16000);
+  const src=oc.createBufferSource();src.buffer=au;src.connect(oc.destination);src.start();
+  const out=await new Promise((ok,no)=>{oc.oncomplete=e=>ok(e.renderedBuffer);const p=oc.startRendering();if(p&&p.then)p.then(ok,no)});
+  return out.getChannelData(0);
+}
+const NF=512,NM=26,NC=13;let melBank=null,dctM=null,hamm=null;
+function initMfcc(){if(melBank)return;hamm=new Float32Array(400);for(let i=0;i<400;i++)hamm[i]=0.54-0.46*Math.cos(2*Math.PI*i/399);
+  const mel=f=>2595*Math.log10(1+f/700),inv=m=>700*(Math.pow(10,m/2595)-1);const lo=mel(80),hi=mel(7600);
+  const pts=[];for(let i=0;i<NM+2;i++)pts.push(Math.floor((NF+1)*inv(lo+(hi-lo)*i/(NM+1))/16000));
+  melBank=[];for(let m=1;m<=NM;m++){const f=new Float32Array(NF/2+1);for(let k=pts[m-1];k<pts[m];k++)f[k]=(k-pts[m-1])/Math.max(1,pts[m]-pts[m-1]);for(let k=pts[m];k<=pts[m+1];k++)f[k]=(pts[m+1]-k)/Math.max(1,pts[m+1]-pts[m]);melBank.push(f)}
+  dctM=[];for(let c=1;c<=NC;c++){const r=new Float32Array(NM);for(let m=0;m<NM;m++)r[m]=Math.cos(Math.PI*c*(m+.5)/NM);dctM.push(r)}}
+function fftMag(re){const n=re.length,im=new Float32Array(n);for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){[re[i],re[j]]=[re[j],re[i]]}}
+  for(let len=2;len<=n;len<<=1){const a=-2*Math.PI/len,wr=Math.cos(a),wi=Math.sin(a);for(let i=0;i<n;i+=len){let cr=1,ci=0;for(let j=0;j<len/2;j++){const ur=re[i+j],ui=im[i+j],vr=re[i+j+len/2]*cr-im[i+j+len/2]*ci,vi=re[i+j+len/2]*ci+im[i+j+len/2]*cr;re[i+j]=ur+vr;im[i+j]=ui+vi;re[i+j+len/2]=ur-vr;im[i+j+len/2]=ui-vi;const t=cr*wr-ci*wi;ci=cr*wi+ci*wr;cr=t}}}
+  const p=new Float32Array(n/2+1);for(let k=0;k<=n/2;k++)p[k]=re[k]*re[k]+im[k]*im[k];return p}
+/* power spectrum of every 25 ms frame (done once), then cepstra for any vocal-tract warp factor */
+const bankCache={};
+function bankFor(alpha){if(bankCache[alpha])return bankCache[alpha];initMfcc();if(alpha===1)return bankCache[1]=melBank;
+  const mel=f=>2595*Math.log10(1+f/700),inv=m=>700*(Math.pow(10,m/2595)-1);const lo=mel(80),hi=mel(7600);
+  const pts=[];for(let i=0;i<NM+2;i++)pts.push(Math.min(NF/2,Math.floor((NF+1)*Math.min(7990,inv(lo+(hi-lo)*i/(NM+1))*alpha)/16000)));
+  const bank=[];for(let m=1;m<=NM;m++){const f=new Float32Array(NF/2+1);for(let k=pts[m-1];k<pts[m];k++)f[k]=(k-pts[m-1])/Math.max(1,pts[m]-pts[m-1]);for(let k=pts[m];k<=pts[m+1];k++)f[k]=(pts[m+1]-k)/Math.max(1,pts[m+1]-pts[m]);bank.push(f)}
+  return bankCache[alpha]=bank}
+function spectra(x){initMfcc();const P=[],en=[];
+  for(let s=0;s+400<=x.length;s+=160){const b=new Float32Array(NF);let e=0;for(let i=0;i<400;i++){const v=(x[s+i]-0.97*(s+i>0?x[s+i-1]:0))*hamm[i];b[i]=v;e+=v*v}
+    P.push(fftMag(b));en.push(e)}
+  if(!P.length)return null;let mx=0;for(const e of en)if(e>mx)mx=e;let a=0,b=P.length-1;while(a<b&&en[a]<mx*0.003)a++;while(b>a&&en[b]<mx*0.003)b--;
+  return{P,a,b}}
+function cepstra(S,alpha){const bank=bankFor(alpha),seq=[],mean=new Float32Array(NC),lm=new Float32Array(NM);
+  for(let i=S.a;i<=S.b;i++){const p=S.P[i];for(let m=0;m<NM;m++){let q=1e-10;const f=bank[m];for(let k=0;k<f.length;k++)q+=f[k]*p[k];lm[m]=Math.log(q)}
+    const c=new Float32Array(NC);for(let j=0;j<NC;j++){let q=0;for(let m=0;m<NM;m++)q+=dctM[j][m]*lm[m];c[j]=q;mean[j]+=q}seq.push(c)}
+  for(let j=0;j<NC;j++)mean[j]/=seq.length;
+  const out=[];for(let i=0;i<seq.length;i+=2){const c=seq[i];for(let j=0;j<NC;j++)c[j]-=mean[j];out.push(c)}
+  return{seq:out,dur:(S.b-S.a+1)*0.01}}
+function mfcc(x,keep){const S=spectra(x);if(!S)return null;const f=cepstra(S,1),out=f.seq;
+  /* speech-likeness: speech changes its spectrum all the time; noise, humming, a tone or tapping hardly does */
+  let sv=0,dv=0;for(let i=0;i<out.length;i++){let q=0;for(let j=1;j<NC;j++)q+=out[i][j]*out[i][j];sv+=Math.sqrt(q);
+    if(i){let d=0;for(let j=1;j<NC;j++){const t=out[i][j]-out[i-1][j];d+=t*t}dv+=Math.sqrt(d)}}
+  sv/=Math.max(1,out.length);dv/=Math.max(1,out.length-1);
+  const cl=v=>Math.max(0,Math.min(1,v));
+  f.speechQ=Math.min(cl((sv-13)/4),cl((dv-9.8)/1.2));if(keep)f.S=S;return f}
+function dtwDist(A,B){const n=A.length,m=B.length,band=Math.max(Math.abs(n-m)+8,Math.ceil(Math.max(n,m)*0.35));let prev=new Float64Array(m+1).fill(Infinity);prev[0]=0;
+  for(let i=1;i<=n;i++){const cur=new Float64Array(m+1).fill(Infinity);const c=Math.round(i*m/n),j0=Math.max(1,c-band),j1=Math.min(m,c+band);
+    for(let j=j0;j<=j1;j++){let d=0;const a=A[i-1],b=B[j-1];for(let k=0;k<NC;k++){const t=a[k]-b[k];d+=t*t}d=Math.sqrt(d);cur[j]=d+Math.min(prev[j],cur[j-1],prev[j-1])}prev=cur}
+  return prev[m]/(n+m)}
+const featCache={};
+async function modelFeat(lv,key){const ck=lv+'|'+key;if(ck in featCache)return featCache[ck];const uri=(GAUD[lv]||{})[key];
+  if(!uri)return featCache[ck]=null;try{return featCache[ck]=mfcc(await decode16k(await (await fetch(uri)).arrayBuffer()))}catch(_){return featCache[ck]=null}}
+/* extra comparison voices (features only, no audio): a man, a woman and a British woman reading every reply,
+   so that a child's voice is not compared with one single model voice */
+window.GTPL=window.GTPL||{};
+const tplCache={};
+function hiddenTpls(lv,id){const ck=lv+'|'+id;if(tplCache[ck])return tplCache[ck];const out=[];
+  for(const t of ((GTPL[lv]||{})[id]||[])){try{const bin=atob(t[2]),n=t[1],seq=[];
+    for(let i=0;i<n;i++){const c=new Float32Array(NC);for(let j=0;j<NC;j++){let v=bin.charCodeAt(i*NC+j);if(v>127)v-=256;c[j]=v*t[3]}seq.push(c)}
+    out.push({seq,dur:t[0]})}catch(_){}}
+  return tplCache[ck]=out}
+async function tplsFor(L,o,opt){const out=[];if(!(opt&&opt.noModel)){const m=await modelFeat(L.id,o.id+'r');if(m)out.push(m)}return out.concat(hiddenTpls(L.id,o.id))}
+/* vocal-tract warps tried for the child's recording (children's voices are "shorter" than adults'):
+   the warp that gives the closest match to ANY sentence of the stage is used, so it cannot favour the target */
+const WARPS=[0.82,0.88,0.94,1,1.06,1.12,1.18,1.24,1.3];
+async function scoreSpeech(L,it,r,opt){
+  actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+  const tw=words(it.rep);let me=null;try{me=mfcc(await decode16k(await r.blob.arrayBuffer()),true)}catch(_){}
+  const target=await modelFeat(L.id,it.id+'r');
+  let match=null,rank=0,margin=null,tDurs=target?[target.dur]:[];
+  if(me&&me.seq.length>5){
+    const T=[];for(const o of L.items)T.push(await tplsFor(L,o,opt));
+    const ti=L.items.indexOf(it);
+    if(T[ti].length){let best=null;
+      for(const a of WARPS){const f=a===1?me:cepstra(me.S,a);if(f.seq.length<=5)continue;
+        const d=T.map(ts=>{let m=Infinity;for(const t of ts){const v=dtwDist(f.seq,t.seq);if(v<m)m=v}return m});
+        let m=Infinity;for(const v of d)if(v<m)m=v;if(!best||m<best.m)best={m,d}}
+      if(best){const dT=best.d[ti],others=best.d.filter((v,i)=>i!==ti&&isFinite(v)).sort((a,b)=>a-b);
+        if(others.length){const med=others[Math.floor(others.length/2)];rank=others.filter(d=>d<dT).length;margin=(med-dT)/med;
+          /* to pass, the target must be the closest sentence AND clearly closer than the others (unrelated talk is not) */
+          match=Math.max(0,Math.min(1,0.5+(margin-0.08)*3.2));if(rank>0)match=Math.min(match,0.45-0.08*(rank-1))}}
+      tDurs=T[ti].map(t=>t.dur)}}
+  if(me)me.S=null;
+  /* the recording itself sounds like speech? (if the iPad's recognizer took over the microphone it can be silent) */
+  const recOK=!!(me&&me.speechQ>=0.5);
+  const myDur=recOK?me.dur:Math.max(0.3,r.dur-0.4);if(!tDurs.length)tDurs=[0.4+tw.length*0.3];
+  /* length is compared with the reading (of the model voices) that is closest in length */
+  const expDur=tDurs.reduce((a,b)=>Math.abs(Math.log(myDur/b))<Math.abs(Math.log(myDur/a))?b:a);
+  const sLen=Math.max(0,1-Math.abs(Math.log(myDur/expDur))/Math.log(2.4));
+  let score,kind,tip,heard='';
+  if(r.recognized&&r.heard){heard=r.heard;const hw=words(r.heard);const acc=lcs(tw,hw)/tw.length;
+    score=Math.round(100*(match==null||!recOK?0.85*acc+0.15*sLen:0.65*acc+0.35*match));kind='發音辨識評分';
+    const miss=tw.filter(w=>!hw.includes(w));tip=acc===1?'每個字都念得很清楚！':`再加油：注意「${miss.slice(0,4).join('、')}」`}
+  else if(match!=null){score=Math.round(100*(0.8*match+0.2*sLen));kind='發音比對評分（跟示範錄音比對）';
+    tip=rank>0?'聽起來不像這一句，先聽示範再念一次。':sLen<0.6?(myDur<expDur?'有些字沒念到，把整句慢慢念完。':'中間停太久了，順順地念一次。'):score>=85?'念得很像示範！':'很接近了，再跟著示範念一次！'}
+  else{score=Math.round(100*sLen*0.7);kind='朗讀評分';tip='把整句清楚地念完。'}
+  if(!(r.recognized&&r.heard)&&me&&me.speechQ<1){score=Math.round(score*me.speechQ);if(me.speechQ<0.6)tip='聽不清楚說話的聲音，請對著 iPad 把整句英文大聲念出來。'}
+  /* too quiet -> lower score; skipped when the iPad's speech recognition heard the child
+     (on some iPads the recognizer takes over the microphone, so the level meter then reads silence) */
+  if(r.peak<0.05&&!(r.recognized&&r.heard)){score=Math.round(score*0.85);tip='聲音太小了，再大聲一點！'}
+  return{score:Math.max(0,Math.min(100,score)),kind,tip,heard,margin,rank};
+}
+
+/* ---------- final score + code ---------- */
+const SECRET='tc-2026-sg';
+function scoreCode(){
+  const d=new Date(),ymd=String(d.getFullYear()).slice(2)+pad(d.getMonth()+1,2)+pad(d.getDate(),2);
+  const payload=[prof.cls,pad(prof.seat,2),pad(levelsDone(),2),pad(totalPts(),4),pad(firstTryPct(),3),ymd].join('-');
+  const chk=cyrb53(payload+'|'+SECRET).toString(36).toUpperCase().slice(-5).padStart(5,'0');
+  return payload+'-'+chk;
+}
+function final(){
+  const rows=DATA.map(L=>{const c=(prog[L.id]||{}).card;return `<tr><td>${pad(L.id,2)} ${esc(L.name)}</td><td class="n">${passedCount(L.id)}/6</td><td class="n">${c&&c.shown?c.pts:'－'}</td></tr>`}).join('');
+  $app.innerHTML=bar('🏆 我的成績',true)+`<div class="result">
+    <div class="eyebrow">${esc(prof.cls)} 班 ${prof.seat} 號 ${esc(prof.name||'')}</div>
+    <div class="score">${totalPts()}</div><p style="font-weight:800">總點數（${levelsDone()} / ${DATA.length} 張刮刮卡）</p>
+    <p class="hint" style="margin-top:0">第一次就答對的比例：${firstTryPct()}%（同分時用來比較）</p>
+    <p style="font-weight:800;margin-top:8px">我的成績碼</p><div class="codebox">${scoreCode()}</div>
+    <p class="hint" style="margin-top:0">把這一整串成績碼抄下來或拍照交給老師。成績碼會檢查分數，改過的成績碼老師一看就知道。</p>
+    ${levelsDone()===DATA.length?'<p style="font-size:22px;font-weight:800">🎉 你完成全部 25 關了！</p>':''}
+    <table class="sum"><tr><th>關卡</th><th>過關</th><th>點數</th></tr>${rows}</table></div>`;
+  wire(()=>go({name:'home'}));if(levelsDone()===DATA.length)confetti();
+}
+
+/* ---------- passcode ---------- */
+const LOCK_HASH=8767423805995754;
+let unlocked=false;try{unlocked=sessionStorage.getItem('sg.ok')==='1'}catch(e){}
+function lockScreen(){let code='';const el=document.createElement('div');el.className='lock';
+  el.innerHTML=`<div class="box"><div class="eyebrow">Real-life English Adventure</div><h1>南投土城國小 2026 英語護照 情境大冒險</h1><div class="credit2">Sandra C. 2026 著作</div>
+   <div class="msg" id="lmsg" aria-live="polite">請輸入 4 位數密碼</div><div class="pdots" id="pd"><i></i><i></i><i></i><i></i></div>
+   <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}">${n}</button>`).join('')}<button class="ghost" disabled aria-hidden="true"></button><button data-n="0">0</button><button class="ghost" data-del aria-label="刪除">⌫</button></div></div>`;
+  document.body.appendChild(el);const pd=el.querySelector('#pd'),msg=el.querySelector('#lmsg');
+  const paint=()=>[...pd.children].forEach((d,i)=>d.classList.toggle('on',i<code.length));
+  const press=n=>{if(code.length>=4)return;code+=n;paint();if(code.length===4){
+    if(cyrb53('ep-lock:'+code)===LOCK_HASH){try{sessionStorage.setItem('sg.ok','1')}catch(e){}removeEventListener('keydown',onkey);el.remove();render()}
+    else{msg.textContent='密碼不對，再試一次';msg.classList.add('bad');pd.classList.add('shake');setTimeout(()=>{pd.classList.remove('shake');code='';paint();msg.textContent='請輸入 4 位數密碼';msg.classList.remove('bad')},650)}}};
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>press(b.dataset.n));el.querySelector('[data-del]').onclick=()=>{code=code.slice(0,-1);paint()};
+  const onkey=e=>{if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace'){code=code.slice(0,-1);paint()}};addEventListener('keydown',onkey)}
+
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));
+if(unlocked)render();else lockScreen();
+</script>
+</body>
+</html>

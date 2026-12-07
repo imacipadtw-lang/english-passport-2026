@@ -1,0 +1,32 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>聽力星球大冒險｜老師專用：領獎碼確認</title>
+<style>
+body{font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;margin:0;background:#f3f0ff;color:#1d1a45;font-size:17px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding:20px 16px 60px}h1{font-size:24px;margin:0 0 4px}p{margin:6px 0}
+textarea{width:100%;min-height:150px;border:2px solid #1d1a45;border-radius:12px;padding:10px;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace}
+button{font:inherit;font-weight:800;background:#ffcf33;border:2px solid #1d1a45;border-radius:12px;padding:10px 22px;cursor:pointer;margin-top:8px}
+table{border-collapse:collapse;width:100%;margin-top:10px;background:#fff}th,td{border:1px solid #c9c3ee;padding:6px 10px;text-align:left}th{background:#e6e0ff}
+.bad{color:#c22;font-weight:700}.ok{color:#0b7a3e;font-weight:800}.note{color:#5b5880;font-size:15px}
+</style></head><body><div class="wrap">
+<h1>聽力星球大冒險｜老師專用：領獎碼確認</h1>
+<p class="note">學生每完成一關（3 個聽力遊戲都過關）會出現一張領獎卡和一串領獎碼。把領獎碼貼在下面（一行一個，可以一次貼很多個），按「確認」。<br>領獎碼裡有班級、座號、關卡和日期，學生自己改過或亂編的領獎碼會顯示「無效」。</p>
+<textarea id="in" placeholder="LQ-01-401-07-012-261118-ABCDE"></textarea><br><button id="go">確認</button>
+<div id="out"></div></div>
+<script>
+function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+const NAMES=["動物與交通工具", "家人與代名詞", "身體部位與狀態", "動詞一", "地點・天氣・季節・人物", "動詞二", "數字", "節日", "形容詞一", "形容詞二・感嘆詞", "名詞一", "名詞二", "職業・語言・貨幣・學科・家具", "月份・介系詞", "服裝・活動", "文具・時間・活動", "物品", "生活物品", "運動・顏色・食物", "食物", "食物與飲料", "動詞三", "動詞四", "副詞・助動詞・片語", "疑問句・句型・教室用語"];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parse(raw){const c=raw.trim().toUpperCase().replace(/\s+/g,'');const m=c.match(/^(LQ-(\d\d|ALL)-([1-6]\d\d)-(\d\d)-(\d{3,4})-(\d{6}))-([0-9A-Z]{5})$/);
+  if(!m)return{raw,ok:false,why:'格式不對（可能抄錯或少了字）'};
+  const chk=cyrb53(m[1]+'|tc-2026-lq').toString(36).toUpperCase().slice(-5).padStart(5,'0');
+  if(chk!==m[7])return{raw,ok:false,why:'驗證碼不符（可能被改過或抄錯）'};
+  const all=m[2]==='ALL',lv=all?0:+m[2];if(!all&&!(lv>=1&&lv<=25))return{raw,ok:false,why:'沒有這一關'};
+  return{raw:c,ok:true,all,lv,cls:m[3],seat:+m[4],stars:+m[5],date:'20'+m[6].slice(0,2)+'/'+m[6].slice(2,4)+'/'+m[6].slice(4,6)}}
+document.getElementById('go').onclick=()=>{
+  const rows=document.getElementById('in').value.split(/\n+/).map(s=>s.trim()).filter(Boolean).map(parse),seen=new Set();
+  const good=rows.filter(r=>r.ok).filter(r=>{const k=r.raw;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.cls.localeCompare(b.cls)||a.seat-b.seat||a.lv-b.lv),bad=rows.filter(r=>!r.ok);
+  let h=`<h2>有效的領獎碼（${good.length}）</h2>`;
+  h+=good.length?`<table><tr><th>班級</th><th>座號</th><th>完成</th><th>星星</th><th>日期</th><th>結果</th></tr>${good.map(r=>`<tr><td>${r.cls}</td><td>${r.seat}</td><td>${r.all?'🏆 25 關全部完成':`第 ${r.lv} 關　${esc(NAMES[r.lv-1]||'')}`}</td><td>${r.stars}</td><td>${r.date}</td><td class="ok">✔ 可以領獎</td></tr>`).join('')}</table>`:'<p>（沒有）</p>';
+  if(bad.length)h+=`<h2>無效的領獎碼（${bad.length}）</h2><table><tr><th>輸入的內容</th><th>原因</th></tr>${bad.map(r=>`<tr><td>${esc(r.raw)}</td><td class="bad">${r.why}</td></tr>`).join('')}</table>`;
+  document.getElementById('out').innerHTML=h};
+</script></body></html>

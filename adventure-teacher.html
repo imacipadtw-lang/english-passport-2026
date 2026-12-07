@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive"><meta name="color-scheme" content="light dark">
+<title>老師專用 成績碼驗證與排行</title>
+<style>
+:root{--ink:#14274e;--ink2:#51628a;--paper:#f3f6fb;--card:#fff;--line:#d5deee;--gold:#f5bd3a;--green:#178f72;--red:#d8364a;--cover:#16295a}
+@media (prefers-color-scheme:dark){:root{--ink:#eaf0ff;--ink2:#9fb0d6;--paper:#0d1730;--card:#172647;--line:#2a3b64}}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"PingFang TC","Noto Sans TC","Microsoft JhengHei",system-ui,sans-serif;padding:16px}
+.wrap{max-width:980px;margin:auto}h1{font-size:26px;margin:8px 0}p{color:var(--ink2)}
+textarea{width:100%;min-height:180px;font:16px/1.5 ui-monospace,Menlo,monospace;border-radius:12px;border:2px solid var(--line);padding:12px;box-sizing:border-box;background:var(--card);color:var(--ink)}
+button{font:inherit;font-weight:700;min-height:48px;padding:0 20px;border-radius:12px;border:0;background:var(--cover);color:#fff;margin-top:10px;cursor:pointer}
+table{width:100%;border-collapse:collapse;margin-top:16px;background:var(--card);border-radius:12px;overflow:hidden}
+th,td{padding:10px;border-bottom:1px solid var(--line);text-align:left}td.n{text-align:right;font-variant-numeric:tabular-nums}
+tr.top td{background:color-mix(in srgb,var(--gold) 25%,var(--card));font-weight:700}
+.bad{color:var(--red);font-weight:700}.ok{color:var(--green);font-weight:700}
+</style>
+</head>
+<body><div class="wrap">
+<h1>成績碼驗證與全校排行（老師專用）</h1>
+<p>把學生交來的成績碼貼在下面，一行一個（可以一次貼全校的）。按「驗證並排名」後，被改過或抄錯的成績碼會標成「無效」，有效的會依點數排名；同分時比「第一次就答對的比例」，再相同就比完成日期較早的。</p>
+<textarea id="in" placeholder="401-07-25-2210-087-261216-K3F9Q"></textarea>
+<button id="go">驗證並排名</button>
+<label style="margin-left:12px"><input type="checkbox" id="onlyAll" checked> 只排名完成全部 25 關的同學</label>
+<div id="out"></div>
+<p style="margin-top:24px">成績碼格式：班級-座號-完成關數-總點數-首次答對%-日期(年月日)-驗證碼。驗證碼只能擋住一般的竄改，請搭配學生的 iPad 畫面抽查前幾名。</p>
+</div>
+<script>
+function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+const SECRET='tc-2026-sg';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function parse(line){
+  const t=line.trim().toUpperCase().replace(/\s+/g,'').replace(/[‐–—_]/g,'-');if(!t)return null;
+  const m=t.match(/^([1-6]\d{2})-(\d{2})-(\d{2})-(\d{4})-(\d{3})-(\d{6})-([0-9A-Z]{5})$/);
+  if(!m)return{raw:line,valid:false,why:'格式不對'};
+  const payload=m.slice(1,7).join('-');
+  const chk=cyrb53(payload+'|'+SECRET).toString(36).toUpperCase().slice(-5).padStart(5,'0');
+  const r={raw:line,cls:m[1],seat:+m[2],levels:+m[3],pts:+m[4],ft:+m[5],date:m[6],valid:chk===m[7]};
+  if(!r.valid)r.why='驗證碼不符（可能被改過或抄錯）';
+  else if(r.levels>25||r.pts>r.levels*100||r.ft>100){r.valid=false;r.why='數字不合理'}
+  return r;
+}
+document.getElementById('go').onclick=()=>{
+  const rows=document.getElementById('in').value.split(/\n/).map(parse).filter(Boolean);
+  const onlyAll=document.getElementById('onlyAll').checked;
+  const seen=new Map();
+  for(const r of rows.filter(r=>r.valid)){const k=r.cls+'-'+r.seat,p=seen.get(k);if(!p||r.pts>p.pts||(r.pts===p.pts&&r.ft>p.ft))seen.set(k,r)}
+  let ok=[...seen.values()].filter(r=>!onlyAll||r.levels===25);
+  ok.sort((a,b)=>b.pts-a.pts||b.ft-a.ft||a.date.localeCompare(b.date));
+  const bad=rows.filter(r=>!r.valid);
+  const d=s=>'20'+s.slice(0,2)+'/'+s.slice(2,4)+'/'+s.slice(4);
+  document.getElementById('out').innerHTML=`
+   <h2>排名（${ok.length} 位）</h2>
+   <table><tr><th>名次</th><th>班級</th><th>座號</th><th>完成關數</th><th>總點數</th><th>首次答對</th><th>日期</th></tr>
+   ${ok.map((r,i)=>`<tr class="${i<3?'top':''}"><td>${i<3?['🥇','🥈','🥉'][i]:i+1}</td><td>${r.cls}</td><td>${r.seat}</td><td class="n">${r.levels}</td><td class="n">${r.pts}</td><td class="n">${r.ft}%</td><td>${d(r.date)}</td></tr>`).join('')}</table>
+   ${bad.length?`<h2 class="bad">無效的成績碼（${bad.length}）</h2><table>${bad.map(r=>`<tr><td>${esc(r.raw)}</td><td class="bad">${r.why}</td></tr>`).join('')}</table>`:''}`;
+};
+</script>
+</body></html>

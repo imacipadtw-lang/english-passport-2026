@@ -1,0 +1,1130 @@
+<!doctype html><html lang="zh-Hant"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="英語護照"><meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"><meta name="theme-color" content="#16295a"><meta name="color-scheme" content="light dark"><link rel="manifest" href="manifest.json"><link rel="apple-touch-icon" href="icon-180.png"><link rel="icon" href="icon-192.png"></head><body><title>英語護照</title>
+<style>
+:root{
+  --ink:#14274e; --ink2:#51628a; --paper:#f3f6fb; --card:#ffffff; --line:#d5deee;
+  --cover:#16295a; --cover2:#22397a; --gold:#f5bd3a; --gold-ink:#5b3d00;
+  --red:#d8364a; --green:#178f72; --blue:#2c7be0; --orange:#ee7a2b;
+  --ok:#dcf4ea; --ok-line:#178f72; --bad:#fde4e7; --bad-line:#d8364a;
+  --shadow:0 1px 0 rgba(20,39,78,.06),0 6px 18px rgba(20,39,78,.08);
+  --font:"Fredoka","PingFang TC","Noto Sans TC","Microsoft JhengHei",ui-rounded,system-ui,sans-serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --ink:#eaf0ff; --ink2:#9fb0d6; --paper:#0d1730; --card:#172647; --line:#2a3b64;
+  --cover:#1a2f66; --cover2:#284389; --ok:#0f3a33; --bad:#43202b;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35);
+}}
+:root[data-theme="dark"]{
+  --ink:#eaf0ff; --ink2:#9fb0d6; --paper:#0d1730; --card:#172647; --line:#2a3b64;
+  --cover:#1a2f66; --cover2:#284389; --ok:#0f3a33; --bad:#43202b;
+  --shadow:0 1px 0 rgba(0,0,0,.3),0 6px 18px rgba(0,0,0,.35);
+}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--font);font-size:18px;line-height:1.45;padding-inline:16px;padding-block:0 40px;-webkit-text-size-adjust:100%;touch-action:manipulation}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+button:focus-visible,input:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.wrap{max-width:980px;margin-inline:auto}
+h1,h2,h3,p{margin:0}
+.eyebrow{font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;color:var(--ink2)}
+
+/* top bar */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding-block:12px;background:var(--paper)}
+.bar h2{flex:1;font-size:22px;font-weight:600;text-wrap:balance;min-width:0}
+.pill{display:inline-flex;align-items:center;gap:8px;min-height:48px;padding:0 18px;border-radius:999px;background:var(--card);border:2px solid var(--line);font-weight:600;font-size:17px;box-shadow:var(--shadow);white-space:nowrap}
+.pill[aria-pressed="true"]{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+.pill:active{transform:translateY(1px)}
+
+/* home cover */
+.cover{position:relative;overflow:hidden;background:var(--cover);color:#fff;border-radius:22px;padding:26px 24px 22px;margin-top:14px;display:grid;gap:14px;grid-template-columns:1fr auto;align-items:center}
+.cover:before{content:"";position:absolute;inset:10px;border:2px solid rgba(245,189,58,.55);border-radius:14px;pointer-events:none}
+.cover .eyebrow{color:var(--gold)}
+.cover h1{font-size:clamp(28px,5.6vw,44px);font-weight:700;letter-spacing:.02em;line-height:1.2;text-wrap:balance}
+.cover .credit{margin-top:6px;font-size:17px;font-weight:600;letter-spacing:.08em;color:var(--gold)}
+.cover .who{display:flex;align-items:center;gap:10px;margin-top:12px;flex-wrap:wrap}
+.cover label{font-size:15px;color:#cfd9f5}
+.cover input{font:inherit;font-size:19px;width:min(240px,60vw);min-height:46px;border-radius:12px;border:2px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);color:#fff;padding:0 14px}
+.cover input::placeholder{color:#a9b8e2}
+.globe{width:96px;height:96px;border-radius:50%;border:3px solid var(--gold);display:grid;place-items:center;text-align:center;color:var(--gold);line-height:1.05;flex:none}
+.globe b{font-size:34px;display:block}
+.globe span{font-size:13px;letter-spacing:.08em}
+@media (max-width:520px){.cover{grid-template-columns:1fr}.globe{display:none}}
+
+/* level grid */
+.sec{margin-top:26px;margin-bottom:12px;display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.sec h2{font-size:22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:14px}
+.visa{position:relative;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 14px 12px;display:grid;gap:8px;box-shadow:var(--shadow);min-height:172px;align-content:start}
+.visa:active{transform:translateY(2px)}
+.visa .no{font-size:12px;letter-spacing:.14em;font-weight:600;color:var(--ink2);text-transform:uppercase}
+.visa .emo{width:62px;height:62px;border-radius:50%;display:grid;place-items:center;font-size:34px;background:var(--paper);border:2px dashed var(--line)}
+.visa .nm{font-weight:600;font-size:17px;line-height:1.25;text-wrap:balance}
+.visa .dots{display:flex;gap:6px;margin-top:auto;flex-wrap:wrap}
+.dot{width:14px;height:14px;border-radius:50%;border:2px solid var(--line);background:transparent}
+.dot.on{background:var(--red);border-color:var(--red)}
+.visa.done{border-color:var(--green)}
+.visa .seal{position:absolute;right:10px;top:10px;width:46px;height:46px;border-radius:50%;border:3px solid var(--red);color:var(--red);display:grid;place-items:center;font-size:11px;font-weight:700;letter-spacing:.06em;transform:rotate(-14deg);opacity:.9}
+
+/* level page */
+.lvhead{display:flex;gap:16px;align-items:center;margin-block:6px 18px}
+.lvhead .emo{width:84px;height:84px;font-size:46px;border-radius:50%;display:grid;place-items:center;background:var(--card);border:3px dashed var(--line);flex:none}
+.lvhead h1{font-size:30px;line-height:1.15;text-wrap:balance}
+.lvhead p{color:var(--ink2)}
+.modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.mode{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;min-height:88px;box-shadow:var(--shadow)}
+.mode:active{transform:translateY(2px)}
+.mode .ic{font-size:34px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.mode b{display:block;font-size:20px}
+.mode small{color:var(--ink2);font-size:15px;display:block}
+.mode .stamp{margin-left:auto;flex:none;min-width:62px;text-align:center;font-weight:700;font-size:15px;color:var(--ink2)}
+.mode .stamp.on{color:var(--red);border:3px solid var(--red);border-radius:12px;padding:3px 8px;transform:rotate(-8deg)}
+.c-blue{background:#dbe9fc}.c-green{background:#d6f1e8}.c-gold{background:#fdecc4}.c-red{background:#fbdadf}.c-orange{background:#fde0cc}.c-teal{background:#d3f0f2}.c-violet{background:#e7def8}.c-pink{background:#fbdcec}.c-cyan{background:#d3eef8}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .c-blue{background:#1f3b6b}:root:not([data-theme="light"]) .c-green{background:#134438}:root:not([data-theme="light"]) .c-gold{background:#5a4514}:root:not([data-theme="light"]) .c-red{background:#5a2431}:root:not([data-theme="light"]) .c-orange{background:#5c3416}:root:not([data-theme="light"]) .c-teal{background:#123f47}:root:not([data-theme="light"]) .c-violet{background:#3a2d63}:root:not([data-theme="light"]) .c-pink{background:#5a2440}:root:not([data-theme="light"]) .c-cyan{background:#123a4c}}
+:root[data-theme="dark"] .c-blue{background:#1f3b6b}:root[data-theme="dark"] .c-green{background:#134438}:root[data-theme="dark"] .c-gold{background:#5a4514}:root[data-theme="dark"] .c-red{background:#5a2431}:root[data-theme="dark"] .c-orange{background:#5c3416}:root[data-theme="dark"] .c-teal{background:#123f47}:root[data-theme="dark"] .c-violet{background:#3a2d63}:root[data-theme="dark"] .c-pink{background:#5a2440}:root[data-theme="dark"] .c-cyan{background:#123a4c}
+
+/* accent + games section label */
+.gamesec{margin-top:22px}
+.gamesec h3{font-size:19px;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.gamecard{display:flex;align-items:center;gap:14px;text-align:left;background:var(--card);border:2px dashed var(--line);border-radius:18px;padding:14px 16px;min-height:88px;box-shadow:var(--shadow)}
+.gamecard:active{transform:translateY(2px)}
+.gamecard .ic{font-size:34px;width:56px;height:56px;border-radius:16px;display:grid;place-items:center;flex:none}
+.gamecard b{display:block;font-size:20px}
+.gamecard small{color:var(--ink2);font-size:15px;display:block}
+.gamecard .hi{margin-left:auto;flex:none;text-align:center;font-size:14px;color:var(--ink2);font-weight:700}
+.gamecard .hi b{font-size:20px;color:var(--gold-ink);display:block}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .gamecard .hi b{color:var(--gold)}}
+:root[data-theme="dark"] .gamecard .hi b{color:var(--gold)}
+
+/* accent flag buttons on flashcards */
+.accents{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.accents .say{min-height:52px;padding:0 18px;font-size:17px}
+.accents .say.uk{background:var(--violet,#6a4fb0)}
+
+/* record & compare */
+.recbox{width:100%;border-top:2px dashed var(--line);padding-top:14px;display:grid;gap:10px;justify-items:center}
+.recbtn{display:inline-flex;align-items:center;gap:10px;min-height:58px;padding:0 22px;border-radius:999px;background:var(--red);color:#fff;font-weight:600;font-size:18px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.recbtn:active{transform:translateY(2px)}
+.recbtn.on{animation:pulse 1s infinite}
+.recbtn[disabled]{opacity:.45}
+@keyframes pulse{0%,100%{box-shadow:0 4px 0 rgba(0,0,0,.18),0 0 0 0 rgba(216,54,74,.5)}50%{box-shadow:0 4px 0 rgba(0,0,0,.18),0 0 0 12px rgba(216,54,74,0)}}
+.recmsg{font-size:15px;color:var(--ink2);min-height:20px;text-align:center}
+@media (prefers-reduced-motion:reduce){.recbtn.on{animation:none}}
+
+/* game: listening match grid */
+.lives{display:flex;gap:6px;justify-content:center;font-size:22px}
+.mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:12px;margin-top:14px}
+.mcard{min-height:96px;border-radius:18px;background:var(--card);border:3px solid var(--line);font-size:44px;display:grid;place-items:center;box-shadow:var(--shadow)}
+.mcard:active{transform:translateY(2px)}
+.mcard.found{opacity:.25;border-color:var(--green);pointer-events:none}
+.mcard.wrong{animation:shakex .4s;border-color:var(--red)}
+.mcard.right{border-color:var(--green);background:var(--ok)}
+@keyframes shakex{20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@media (prefers-reduced-motion:reduce){.mcard.wrong{animation:none}}
+
+/* game: bubble pop listening */
+.bubblearea{position:relative;height:min(58vh,480px);background:linear-gradient(180deg,var(--card),var(--paper));border:2px solid var(--line);border-radius:22px;overflow:hidden;margin-top:12px}
+.bubble{position:absolute;min-width:84px;padding:8px 16px;border-radius:999px;background:var(--card);border:3px solid var(--blue);font-weight:700;font-size:clamp(17px,4vw,22px);box-shadow:var(--shadow);transform:translate(-50%,-50%)}
+.bubble:active{transform:translate(-50%,-50%) scale(.94)}
+.bubble.right{border-color:var(--green);background:var(--ok)}
+.bubble.wrong{border-color:var(--red);background:var(--bad);animation:shakex .3s}
+.bubble.pop{animation:popaway .35s forwards}
+@keyframes popaway{to{transform:translate(-50%,-50%) scale(1.6);opacity:0}}
+@media (prefers-reduced-motion:reduce){.bubble.pop{animation:none;opacity:0}.bubble.wrong{animation:none}}
+
+/* game: 動作大冒險 (verb runner, Stage 4 only) */
+.trackwrap{position:relative;height:150px;border-radius:22px;overflow:hidden;margin-top:12px;border:2px solid var(--line);
+  background:linear-gradient(180deg,#bfe3ff 0%,#bfe3ff 56%,#8fd19e 56%,#8fd19e 100%)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .trackwrap{background:linear-gradient(180deg,#16305c 0%,#16305c 56%,#15432f 56%,#15432f 100%)}}
+:root[data-theme="dark"] .trackwrap{background:linear-gradient(180deg,#16305c 0%,#16305c 56%,#15432f 56%,#15432f 100%)}
+.trackpath{position:absolute;left:6%;right:12%;top:60%;height:6px;background:rgba(255,255,255,.6);border-radius:6px}
+.trackflag{position:absolute;top:36%;font-size:26px;transform:translate(-50%,-50%);opacity:.9}
+.trophy{position:absolute;top:32%;font-size:40px;transform:translate(-50%,-50%)}
+.runner{position:absolute;top:44%;font-size:46px;transition:left .6s cubic-bezier(.22,.85,.3,1.25);transform:translate(-50%,-50%)}
+.runner.bump{animation:bump .35s}
+@keyframes bump{20%,60%{transform:translate(-50%,-50%) translateX(-10px) rotate(-10deg)}40%,80%{transform:translate(-50%,-50%) translateX(10px) rotate(10deg)}}
+@media (prefers-reduced-motion:reduce){.runner{transition:none}.runner.bump{animation:none}}
+.signposts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin-top:16px}
+.signpost{min-height:72px;padding:8px 12px;border-radius:16px;background:var(--card);border:3px solid var(--line);font-size:clamp(19px,4.2vw,25px);font-weight:700;box-shadow:var(--shadow)}
+.signpost:active{transform:translateY(2px)}
+.signpost.right{background:var(--ok);border-color:var(--ok-line)}
+.signpost.wrong{background:var(--bad);border-color:var(--bad-line);animation:shakex .3s}
+@media (prefers-reduced-motion:reduce){.signpost.wrong{animation:none}}
+
+/* game: sentence builder */
+.answerrow{min-height:64px;width:100%;border:3px dashed var(--line);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center}
+.tilesrow{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:14px}
+.tile{min-height:52px;padding:0 16px;border-radius:14px;background:var(--card);border:2.5px solid var(--line);font-weight:600;font-size:18px;box-shadow:var(--shadow)}
+.tile:active{transform:translateY(2px)}
+.tile.used{opacity:.3;pointer-events:none}
+.tile.ans{background:var(--gold);border-color:var(--gold);color:var(--gold-ink)}
+
+/* flashcards */
+.fc{background:var(--card);border:2px solid var(--line);border-radius:26px;padding:22px 20px;text-align:center;box-shadow:var(--shadow);display:grid;gap:12px;justify-items:center}
+.fc .big{font-size:clamp(84px,20vw,132px);line-height:1}
+.fc .word{font-size:clamp(40px,10vw,64px);font-weight:600;line-height:1.1;overflow-wrap:anywhere}
+.fc .zh{font-size:30px;color:var(--blue);font-weight:500;min-height:44px}
+.chip{display:inline-block;font-size:14px;padding:2px 12px;border-radius:999px;background:var(--paper);border:1.5px solid var(--line);color:var(--ink2)}
+.say{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:64px;padding:0 26px;border-radius:999px;background:var(--blue);color:#fff;font-weight:600;font-size:20px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.say:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.18)}
+.say.sm{min-height:48px;padding:0 16px;font-size:17px;background:var(--green)}
+.say.round{width:76px;height:76px;padding:0;font-size:34px}
+.sent{width:100%;border-top:2px dashed var(--line);padding-top:14px;display:grid;gap:8px;justify-items:center}
+.sent .en{font-size:clamp(22px,5vw,30px);font-weight:500;text-wrap:balance}
+.sent .zh2{font-size:19px;color:var(--ink2)}
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:16px}
+.nav .btn{min-width:110px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:56px;padding:0 24px;border-radius:16px;background:var(--cover);color:#fff;font-weight:600;font-size:19px;box-shadow:0 4px 0 rgba(0,0,0,.2)}
+.btn:active{transform:translateY(3px);box-shadow:0 1px 0 rgba(0,0,0,.2)}
+.btn.ghost{background:var(--card);color:var(--ink);border:2px solid var(--line);box-shadow:none}
+.btn[disabled]{opacity:.4}
+.count{font-weight:600;color:var(--ink2);font-variant-numeric:tabular-nums}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:14px}
+
+/* quiz */
+.prog{height:14px;border-radius:999px;background:var(--line);overflow:hidden;margin-block:4px 16px}
+.prog i{display:block;height:100%;background:var(--green);border-radius:999px;transition:width .3s}
+.qhead{display:flex;justify-content:space-between;color:var(--ink2);font-weight:600;font-variant-numeric:tabular-nums}
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:20px;text-align:center;display:grid;gap:12px;justify-items:center;box-shadow:var(--shadow)}
+.qcard .ask{font-size:19px;color:var(--ink2)}
+.qcard .qtext{font-size:clamp(26px,6vw,38px);font-weight:600;text-wrap:balance;line-height:1.25}
+.qcard .qzh{font-size:20px;color:var(--ink2)}
+.opts{display:grid;grid-template-columns:repeat(2,1fr);gap:12px;margin-top:14px}
+.opts.one{grid-template-columns:1fr}
+.opt{min-height:78px;padding:10px 14px;border-radius:18px;background:var(--card);border:3px solid var(--line);font-size:clamp(24px,5.4vw,32px);font-weight:600;box-shadow:var(--shadow);text-wrap:balance;overflow-wrap:anywhere}
+.opt.emoji{font-size:58px;min-height:104px}
+.opt.long{font-size:clamp(19px,4vw,24px);font-weight:500;text-align:left;min-height:72px}
+.opt:active{transform:translateY(2px)}
+.opt.right{background:var(--ok);border-color:var(--ok-line)}
+.opt.wrong{background:var(--bad);border-color:var(--bad-line)}
+.opt[disabled]{cursor:default}
+.opt.dim{opacity:.55}
+.reveal{min-height:64px;margin-top:14px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.reveal .msg{font-size:22px;font-weight:600}
+.reveal .msg.ok{color:var(--green)}.reveal .msg.no{color:var(--red)}
+.reveal .msg small{display:block;font-size:17px;color:var(--ink2);font-weight:400}
+
+/* result */
+.result{text-align:center;display:grid;gap:14px;justify-items:center;padding-top:16px}
+.result .score{font-size:64px;font-weight:700;line-height:1}
+.stampbig{width:150px;height:150px;border-radius:50%;border:6px solid var(--red);color:var(--red);display:grid;place-items:center;font-weight:700;letter-spacing:.06em;transform:rotate(-12deg);font-size:22px;animation:thump .5s cubic-bezier(.2,1.6,.4,1) both}
+.stampbig span{font-size:46px;display:block;line-height:1}
+.stampbig.no{border-color:var(--ink2);color:var(--ink2);border-style:dashed;animation:none}
+@keyframes thump{from{transform:rotate(-12deg) scale(2.4);opacity:0}to{transform:rotate(-12deg) scale(1);opacity:1}}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+
+/* radio + story */
+.now{display:grid;gap:8px;justify-items:center}
+.list{display:grid;gap:10px;margin-top:14px}
+.row{display:flex;align-items:center;gap:12px;background:var(--card);border:2px solid var(--line);border-radius:16px;padding:10px 12px}
+.row.cur{border-color:var(--blue);background:color-mix(in srgb,var(--blue) 10%,var(--card))}
+.row .t{flex:1;min-width:0}
+.row .t b{font-size:21px;font-weight:600;display:block;text-wrap:balance}
+.row .t span{color:var(--ink2);font-size:17px}
+.row .say{min-height:52px;padding:0 16px}
+.hint{color:var(--ink2);font-size:15px;text-align:center;margin-top:18px}
+.toast{position:fixed;left:50%;bottom:calc(20px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--cover);color:#fff;padding:10px 18px;border-radius:999px;font-size:16px;box-shadow:var(--shadow);z-index:20}
+.confetti{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:10}
+.confetti i{position:absolute;top:-40px;font-style:normal;font-size:28px;animation:fall 2.4s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.confetti{display:none}.stampbig{animation:none}*{transition:none!important}}
+
+/* lock screen */
+.lock{position:fixed;inset:0;z-index:50;background:var(--cover);color:#fff;display:grid;place-items:center;padding:24px 16px;padding-top:max(24px,env(safe-area-inset-top,0px));padding-bottom:max(24px,env(safe-area-inset-bottom,0px));overflow:auto}
+.lock .box{width:min(360px,100%);text-align:center;display:grid;gap:14px;justify-items:center}
+.lock .eyebrow{color:var(--gold)}
+.lock h1{font-size:clamp(24px,6vw,32px);line-height:1.2;text-wrap:balance;font-weight:700}
+.lock .credit2{color:var(--gold);font-weight:600;letter-spacing:.06em;font-size:16px}
+.lock .msg{min-height:26px;font-size:17px;color:#cfd9f5}
+.lock .msg.bad{color:#ffb3bd}
+.pdots{display:flex;gap:16px;margin-block:4px}
+.pdots i{width:20px;height:20px;border-radius:50%;border:3px solid var(--gold);display:block}
+.pdots i.on{background:var(--gold)}
+.pdots.shake{animation:shake .4s}
+@keyframes shake{20%,60%{transform:translateX(-10px)}40%,80%{transform:translateX(10px)}}
+.pad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:100%}
+.pad button{min-height:68px;border-radius:18px;background:rgba(255,255,255,.12);border:2px solid rgba(255,255,255,.25);color:#fff;font-size:30px;font-weight:600}
+.pad button:active{background:rgba(255,255,255,.28)}
+.pad button.ghost{background:none;border-color:transparent;font-size:20px;color:#cfd9f5}
+@media (prefers-reduced-motion:reduce){.pdots.shake{animation:none}}
+</style>
+
+<div class="wrap" id="app"></div>
+
+<script>
+const LEVELS=[{"id":1,"zh":"動物與交通工具","en":"Animals & Transportation","emoji":"🦁","items":[{"n":1,"e":"🦜","en":"bird","zh":"鳥","pos":"名詞","sen":"The bird is singing.","szh":"鳥在唱歌。"},{"n":2,"e":"🐻","en":"bear","zh":"熊","pos":"名詞","sen":"The bear is big.","szh":"熊很大。"},{"n":3,"e":"🐱","en":"cat","zh":"貓","pos":"名詞","sen":"The cat is cute.","szh":"貓很可愛。"},{"n":4,"e":"🐶","en":"dog","zh":"狗","pos":"名詞","sen":"The dog is barking.","szh":"狗在叫。"},{"n":5,"e":"🦆","en":"duck","zh":"鴨","pos":"名詞","sen":"The duck is swimming.","szh":"鴨子在游泳。"},{"n":6,"e":"🐘","en":"elephant","zh":"大象","pos":"名詞","sen":"The elephant is large.","szh":"大象很大。"},{"n":7,"e":"🐎","en":"horse","zh":"馬","pos":"名詞","sen":"The horse is running.","szh":"馬在跑。"},{"n":8,"e":"🐒","en":"monkey","zh":"猴子","pos":"名詞","sen":"The monkey is eating bananas.","szh":"猴子在吃香蕉。"},{"n":9,"e":"🐷","en":"pig","zh":"豬","pos":"名詞","sen":"The pig is pink.","szh":"豬是粉紅色的。"},{"n":10,"e":"🐰","en":"rabbit","zh":"兔子","pos":"名詞","sen":"The rabbit has long ears.","szh":"兔子有長耳朵。"},{"n":11,"e":"🐯","en":"tiger","zh":"老虎","pos":"名詞","sen":"The tiger is strong.","szh":"老虎很強壯。"},{"n":12,"e":"🐢","en":"turtle","zh":"烏龜","pos":"名詞","sen":"The turtle is slow.","szh":"烏龜很慢。"},{"n":13,"e":"🦓","en":"zebra","zh":"斑馬","pos":"名詞","sen":"The zebra has stripes.","szh":"斑馬有條紋。"},{"n":14,"e":"🦁","en":"lion","zh":"獅子","pos":"名詞","sen":"The lion is the king.","szh":"獅子是國王。"},{"n":15,"e":"🛥️","en":"boat","zh":"船","pos":"名詞","sen":"This is a small boat.","szh":"這是一艘小船。"},{"n":16,"e":"🚲","en":"bike","zh":"腳踏車","pos":"名詞","sen":"I ride my bike to school.","szh":"我騎腳踏車上學。"},{"n":17,"e":"🚂","en":"train","zh":"火車","pos":"名詞","sen":"The train is fast.","szh":"火車很快。"},{"n":18,"e":"🚖","en":"taxi","zh":"計程車","pos":"名詞","sen":"We take a taxi home.","szh":"我們搭計程車回家。"},{"n":19,"e":"✈️","en":"plane","zh":"飛機","pos":"名詞","sen":"The plane is in the sky.","szh":"飛機在天上。"},{"n":20,"e":"🚌","en":"bus","zh":"公車","pos":"名詞","sen":"I wait for the bus every day.","szh":"我每天等公車。"},{"n":21,"e":"🛵","en":"scooter","zh":"摩托車","pos":"名詞","sen":"He rides a scooter.","szh":"他騎機車。"},{"n":22,"e":"🚇","en":"MRT","zh":"捷運","pos":"名詞","sen":"The MRT is very convenient.","szh":"捷運很方便。"},{"n":23,"e":"🚚","en":"truck","zh":"卡車","pos":"名詞","sen":"The truck is big.","szh":"卡車很大。"}],"quiz":[],"cloze":[],"story":[]},{"id":2,"zh":"家人與代名詞","en":"Family & Pronouns","emoji":"👨‍👩‍👧‍👦","items":[{"n":24,"e":"👧","en":"sister","zh":"姐妹","pos":"名詞","sen":"My sister is kind.","szh":"我的姐姐很善良。"},{"n":25,"e":"👦","en":"brother","zh":"兄弟","pos":"名詞","sen":"He has a brother.","szh":"他有一個兄弟。"},{"n":26,"e":"👨","en":"father","zh":"父親","pos":"名詞","sen":"My father is tall.","szh":"我的父親很高。"},{"n":27,"e":"👩","en":"mother","zh":"母親","pos":"名詞","sen":"My mother is beautiful.","szh":"我的母親很美麗。"},{"n":28,"e":"👨‍👩‍👧‍👦","en":"family","zh":"家庭","pos":"名詞","sen":"We are a happy family.","szh":"我們是一個幸福的家庭。"},{"n":29,"e":"👩","en":"mom","zh":"媽媽","pos":"名詞","sen":"My mom is cooking.","szh":"我的媽媽在煮飯。"},{"n":30,"e":"👴","en":"grandpa","zh":"爺爺","pos":"名詞","sen":"Grandpa tells stories.","szh":"爺爺講故事。"},{"n":31,"e":"👨","en":"dad","zh":"爸爸","pos":"名詞","sen":"My dad works hard.","szh":"我的爸爸很努力工作。"},{"n":32,"e":"👵","en":"grandma","zh":"奶奶","pos":"名詞","sen":"Grandma bakes cookies.","szh":"奶奶烤餅乾。"},{"n":33,"e":"👩","en":"she","zh":"她","pos":"代名詞","sen":"She is my sister.","szh":"她是我的姐姐。"},{"n":34,"e":"👉","en":"you","zh":"你","pos":"代名詞","sen":"You are my friend.","szh":"你是我的朋友。"},{"n":35,"e":"🐱","en":"it","zh":"它","pos":"代名詞","sen":"It is a dog.","szh":"它是一隻狗。"},{"n":36,"e":"👦","en":"he","zh":"他","pos":"代名詞","sen":"He is my brother.","szh":"他是我的哥哥。"},{"n":37,"e":"😄","en":"I'm","zh":"我是","pos":"代名詞縮寫","sen":"I'm happy.","szh":"我很開心。"},{"n":38,"e":"👁️","en":"I","zh":"我","pos":"代名詞","sen":"I am a student.","szh":"我是一個學生。"},{"n":39,"e":"📮","en":"your","zh":"你的","pos":"形容詞","sen":"Your hat is nice.","szh":"你的帽子很好看。"},{"n":40,"e":"👥","en":"we","zh":"我們","pos":"代名詞","sen":"We are friends.","szh":"我們是朋友。"},{"n":41,"e":"👥","en":"they","zh":"他們","pos":"代名詞","sen":"They are playing.","szh":"他們在玩。"},{"n":42,"e":"🙋‍♂️","en":"My","zh":"我的","pos":"形容詞","sen":"My bag is blue.","szh":"我的包包是藍色的。"},{"n":43,"e":"📜","en":"the","zh":"這","pos":"冠詞","sen":"The cat is sleeping.","szh":"那隻貓在睡覺。"},{"n":44,"e":"1️⃣","en":"a","zh":"一個","pos":"冠詞","sen":"I have a car.","szh":"我有一輛車。"},{"n":45,"e":"🔠","en":"an","zh":"一個（字首母音時）","pos":"冠詞","sen":"She eats an apple.","szh":"她吃了一個蘋果。"}],"quiz":[],"cloze":[],"story":[]},{"id":3,"zh":"身體部位與狀態","en":"Body Parts & Conditions","emoji":"🧍","items":[{"n":46,"e":"👐","en":"hands","zh":"手","pos":"名詞","sen":"My hands are clean.","szh":"我的手很乾淨。"},{"n":47,"e":"👃","en":"nose","zh":"鼻子","pos":"名詞","sen":"My nose is stuffy.","szh":"我的鼻子塞住了。"},{"n":48,"e":"👄","en":"throat","zh":"喉嚨","pos":"名詞","sen":"My throat hurts.","szh":"我的喉嚨痛。"},{"n":49,"e":"🦶","en":"foot","zh":"腳","pos":"名詞","sen":"My foot is sore.","szh":"我的腳痛。"},{"n":50,"e":"👀","en":"eyes","zh":"眼睛","pos":"名詞","sen":"My eyes are tired.","szh":"我的眼睛累了。"},{"n":51,"e":"🦷","en":"teeth","zh":"牙齒","pos":"名詞","sen":"I brush my teeth.","szh":"我刷牙。"},{"n":52,"e":"👂","en":"ears","zh":"耳朵","pos":"名詞","sen":"My ears are ringing.","szh":"我的耳朵在響。"},{"n":53,"e":"💪","en":"arm","zh":"手臂","pos":"名詞","sen":"My arm is strong.","szh":"我的手臂很強壯。"},{"n":54,"e":"🦵","en":"back","zh":"背部","pos":"名詞","sen":"My back hurts.","szh":"我的背部痛。"},{"n":55,"e":"👣","en":"feet","zh":"腳","pos":"名詞","sen":"My feet are cold.","szh":"我的腳很冷。"},{"n":56,"e":"👂","en":"ear","zh":"耳朵","pos":"名詞","sen":"My ear hurts.","szh":"我的耳朵痛。"},{"n":57,"e":"👁️","en":"eye","zh":"眼睛","pos":"名詞","sen":"My eye is red.","szh":"我的眼睛紅了。"},{"n":58,"e":"🦿","en":"leg","zh":"腿","pos":"名詞","sen":"My leg is tired.","szh":"我的腿累了。"},{"n":59,"e":"🦵","en":"back","zh":"背部","pos":"名詞","sen":"My back hurts.","szh":"我背痛。"},{"n":60,"e":"🚰","en":"thirsty","zh":"渴","pos":"名詞","sen":"I am thirsty.","szh":"我口渴。"},{"n":61,"e":"🤢","en":"stomachache","zh":"胃痛","pos":"形容詞","sen":"I have a stomachache.","szh":"我胃痛。"},{"n":62,"e":"🍽️","en":"hungry","zh":"餓","pos":"名詞","sen":"I am hungry.","szh":"我餓了。"},{"n":63,"e":"🤒","en":"sick","zh":"生病","pos":"形容詞","sen":"I feel sick.","szh":"我感覺不舒服。"},{"n":64,"e":"😣","en":"sore","zh":"痛","pos":"形容詞","sen":"My throat is sore.","szh":"我的喉嚨痛。"},{"n":65,"e":"🤧","en":"runny","zh":"流鼻涕的","pos":"形容詞","sen":"My nose is runny.","szh":"我流鼻涕。"},{"n":66,"e":"🤕","en":"headache","zh":"頭痛","pos":"形容詞","sen":"I have a headache.","szh":"我頭痛。"},{"n":67,"e":"😖","en":"toothache","zh":"牙痛","pos":"名詞","sen":"I have a toothache.","szh":"我牙痛了。"}],"quiz":[],"cloze":[],"story":[]},{"id":4,"zh":"動詞一","en":"Verbs 1","emoji":"🏃","items":[{"n":68,"e":"♻️","en":"reuse","zh":"再利用","pos":"","sen":"We reuse bags.","szh":"我們重複使用袋子。"},{"n":69,"e":"😴","en":"rest","zh":"休息","pos":"","sen":"I rest after lunch.","szh":"我午飯後休息。"},{"n":60,"e":"🔄","en":"repeat","zh":"重複","pos":"","sen":"He repeats the words.","szh":"他重複那些詞。"},{"n":61,"e":"🏃‍♂️","en":"run","zh":"跑","pos":"","sen":"She runs fast.","szh":"她跑得很快。"},{"n":62,"e":"🤲","en":"put","zh":"放","pos":"","sen":"I put it here.","szh":"我把它放在這裡。"},{"n":63,"e":"🍳","en":"prepare","zh":"準備","pos":"","sen":"We prepare food.","szh":"我們準備食物。"},{"n":64,"e":"🧺","en":"pick","zh":"挑選","pos":"","sen":"They pick flowers.","szh":"他們摘花。"},{"n":65,"e":"💸","en":"pay","zh":"付","pos":"","sen":"He pays for the book.","szh":"他付書錢。"},{"n":66,"e":"✍️","en":"write","zh":"寫","pos":"","sen":"I write a story.","szh":"我寫故事。"},{"n":67,"e":"🧽","en":"clean","zh":"清潔","pos":"","sen":"She cleans the room.","szh":"她清潔房間。"},{"n":68,"e":"🔍","en":"find","zh":"找到","pos":"","sen":"We find the key.","szh":"我們找到鑰匙。"},{"n":69,"e":"🤕","en":"hurt","zh":"傷害","pos":"","sen":"Don't hurt yourself.","szh":"不要傷害自己。"},{"n":70,"e":"🆘","en":"help","zh":"幫助","pos":"","sen":"He helps his mom.","szh":"他幫助媽媽。"},{"n":71,"e":"😢","en":"miss","zh":"想念","pos":"","sen":"I miss my friend.","szh":"我想念我的朋友。"},{"n":72,"e":"🤲","en":"need","zh":"需要","pos":"","sen":"She needs a pen.","szh":"她需要一支筆。"},{"n":73,"e":"🤲","en":"want to","zh":"想要","pos":"","sen":"I want to play.","szh":"我想玩。"},{"n":74,"e":"🤞","en":"try","zh":"嘗試","pos":"","sen":"Try again.","szh":"再試一次。"},{"n":75,"e":"✅","en":"have to","zh":"必須","pos":"","sen":"I have to go.","szh":"我必須走了。"},{"n":76,"e":"🧼","en":"wash hands","zh":"洗手","pos":"","sen":"We wash our hands.","szh":"我們洗手。"},{"n":77,"e":"😷","en":"wear a mask","zh":"戴口罩","pos":"","sen":"Wear a mask, please.","szh":"請戴口罩。"}],"quiz":[],"cloze":[{"en":"We ___ bags.","zh":"我們重複使用袋子。","ans":"reuse","wrong":["use","buy","throw"],"full":"We reuse bags."},{"en":"I ___ after lunch.","zh":"我午飯後休息。","ans":"rest","wrong":["run","eat","play"],"full":"I rest after lunch."},{"en":"He ___ the words.","zh":"他重複那些詞。","ans":"repeats","wrong":["reads","writes","hears"],"full":"He repeats the words."},{"en":"She ___ fast.","zh":"她跑得很快。","ans":"runs","wrong":["run","running","ran"],"full":"She runs fast."},{"en":"I ___ it here.","zh":"我把它放在這裡。","ans":"put","wrong":["take","find","bring"],"full":"I put it here."},{"en":"We ___ food.","zh":"我們準備食物。","ans":"prepare","wrong":["eat","buy","cook"],"full":"We prepare food."},{"en":"They ___ flowers.","zh":"他們摘花。","ans":"pick","wrong":["plant","water","draw"],"full":"They pick flowers."},{"en":"He ___ for the book.","zh":"他付書錢。","ans":"pays","wrong":["buys","gives","takes"],"full":"He pays for the book."},{"en":"I ___ a story.","zh":"我寫故事。","ans":"write","wrong":["read","tell","hear"],"full":"I write a story."},{"en":"She ___ the room.","zh":"她清潔房間。","ans":"cleans","wrong":["clean","cleaned","cleaning"],"full":"She cleans the room."},{"en":"We ___ the key.","zh":"我們找到鑰匙。","ans":"find","wrong":["look","lose","see"],"full":"We find the key."}],"story":[]},{"id":5,"zh":"地點・天氣・季節・人物","en":"Places, Weather, Seasons, People","emoji":"🌤️","items":[{"n":78,"e":"✈️","en":"airport","zh":"機場","pos":"名詞","sen":"We go to the airport.","szh":"我們去機場。"},{"n":79,"e":"🏫","en":"classroom","zh":"教室","pos":"名詞","sen":"The students are in the classroom.","szh":"學生們在教室裡。"},{"n":80,"e":"🛣️","en":"street","zh":"街道","pos":"名詞","sen":"We walk on the street.","szh":"我們走在街上。"},{"n":81,"e":"🔥","en":"hot","zh":"熱","pos":"形容詞","sen":"Today is very hot.","szh":"今天很熱。"},{"n":82,"e":"☀️","en":"sunny","zh":"晴朗","pos":"形容詞","sen":"It is sunny outside.","szh":"外面天氣晴朗。"},{"n":83,"e":"🥶","en":"cold","zh":"冷","pos":"形容詞","sen":"It is cold in winter.","szh":"冬天很冷。"},{"n":84,"e":"🌧️","en":"rainy","zh":"下雨","pos":"形容詞","sen":"It is rainy today.","szh":"今天下雨。"},{"n":85,"e":"🌦️","en":"weather","zh":"天氣","pos":"名詞","sen":"The weather is nice.","szh":"天氣很好。"},{"n":86,"e":"☁️","en":"cloudy","zh":"多雲","pos":"形容詞","sen":"It is cloudy today.","szh":"今天多雲。"},{"n":87,"e":"💨","en":"windy","zh":"風","pos":"形容詞","sen":"It is windy at the beach.","szh":"海邊風很大。"},{"n":88,"e":"🌞","en":"warm","zh":"溫暖","pos":"形容詞","sen":"Spring is warm.","szh":"春天很溫暖。"},{"n":89,"e":"❄️","en":"snow","zh":"雪","pos":"名詞","sen":"Snow is white.","szh":"雪是白色的。"},{"n":90,"e":"🌧️","en":"raining","zh":"下雨","pos":"動詞","sen":"It is raining now.","szh":"現在在下雨。"},{"n":91,"e":"☁️","en":"cloud","zh":"雲","pos":"名詞","sen":"The sky has many clouds.","szh":"天空有很多雲。"},{"n":92,"e":"❄️","en":"snowy","zh":"下雪","pos":"形容詞","sen":"It is snowy in the mountains.","szh":"山上有雪。"},{"n":93,"e":"🌸","en":"spring","zh":"春天","pos":"名詞","sen":"Flowers bloom in spring.","szh":"春天花開了。"},{"n":94,"e":"☀️","en":"summer","zh":"夏天","pos":"名詞","sen":"We swim in summer.","szh":"我們夏天游泳。"},{"n":95,"e":"🍂","en":"fall","zh":"秋天","pos":"名詞","sen":"Leaves fall in fall.","szh":"秋天落葉。"},{"n":96,"e":"❄️","en":"winter","zh":"冬天","pos":"名詞","sen":"It snows in winter.","szh":"冬天下雪。"},{"n":97,"e":"🎅","en":"Santa Claus","zh":"聖誕老人","pos":"專有名詞","sen":"Santa Claus brings gifts.","szh":"聖誕老人帶來禮物。"},{"n":98,"e":"👩","en":"lady","zh":"女士","pos":"名詞","sen":"The lady is kind.","szh":"那位女士很善良。"},{"n":99,"e":"👧","en":"girl","zh":"女孩","pos":"名詞","sen":"The girl has a red dress.","szh":"那個女孩穿紅色洋裝。"},{"n":100,"e":"🧒","en":"children","zh":"孩子們","pos":"名詞","sen":"The children are playing.","szh":"孩子們在玩。"},{"n":101,"e":"👦","en":"boy","zh":"男孩","pos":"名詞","sen":"The boy is happy.","szh":"那個男孩很開心。"},{"n":102,"e":"🤝","en":"friend","zh":"朋友","pos":"名詞","sen":"She is my friend.","szh":"她是我的朋友。"},{"n":103,"e":"👩‍🏫","en":"Miss","zh":"小姐","pos":"名詞","sen":"Miss Lin is our teacher.","szh":"林小姐是我們的老師。"},{"n":104,"e":"👨‍🏫","en":"Mr.","zh":"先生","pos":"名詞","sen":"Mr. Chen is very tall.","szh":"陳先生很高。"},{"n":105,"e":"👩‍🏫","en":"Mrs.","zh":"太太","pos":"名詞","sen":"Mrs. Lee is a doctor.","szh":"李太太是一位醫生。"}],"quiz":[],"cloze":[],"story":[]},{"id":6,"zh":"動詞二","en":"Verbs 2","emoji":"🎤","items":[{"n":106,"e":"🎤","en":"sing","zh":"唱","pos":"","sen":"She sings well.","szh":"她唱得很好。"},{"n":107,"e":"💃","en":"dance","zh":"跳舞","pos":"","sen":"We dance together.","szh":"我們一起跳舞。"},{"n":108,"e":"👀","en":"see","zh":"看見","pos":"","sen":"I can see the stars.","szh":"我能看到星星。"},{"n":109,"e":"🚶","en":"go","zh":"去","pos":"","sen":"She goes to school.","szh":"她去學校。"},{"n":110,"e":"🍽️","en":"eat","zh":"吃","pos":"","sen":"He eats an apple.","szh":"他吃了一個蘋果。"},{"n":111,"e":"🏀","en":"play","zh":"玩","pos":"","sen":"They play with toys.","szh":"他們玩玩具。"},{"n":112,"e":"🍹","en":"drink","zh":"喝","pos":"","sen":"We drink water.","szh":"我們喝水。"},{"n":113,"e":"✏️","en":"draw","zh":"畫","pos":"","sen":"I draw a cat.","szh":"我畫一隻貓。"},{"n":114,"e":"📚","en":"read","zh":"讀","pos":"","sen":"She reads a book.","szh":"她讀一本書。"},{"n":115,"e":"✍️","en":"write","zh":"寫","pos":"","sen":"He writes his name.","szh":"他寫下他的名字。"},{"n":116,"e":"🙏","en":"thank","zh":"感謝","pos":"","sen":"They thank the teacher.","szh":"他們感謝老師。"},{"n":117,"e":"🚲","en":"ride","zh":"騎","pos":"","sen":"I ride a bike.","szh":"我騎腳踏車。"},{"n":118,"e":"🙌","en":"welcome","zh":"歡迎","pos":"","sen":"We welcome guests.","szh":"我們歡迎客人。"},{"n":119,"e":"🚶‍♀️","en":"walk","zh":"走","pos":"","sen":"They walk to school.","szh":"他們走路上學。"},{"n":120,"e":"🍳","en":"cook","zh":"煮","pos":"","sen":"She cooks dinner.","szh":"她煮晚餐。"},{"n":121,"e":"📺","en":"watch","zh":"看","pos":"","sen":"He watches TV.","szh":"他看電視。"},{"n":122,"e":"🚪","en":"open","zh":"打開","pos":"","sen":"I open the door.","szh":"我打開門。"},{"n":123,"e":"🔔","en":"answer","zh":"回答","pos":"","sen":"She answers the question.","szh":"她回答問題。"},{"n":124,"e":"🧼","en":"wash","zh":"洗","pos":"","sen":"We wash our hands.","szh":"我們洗手。"},{"n":125,"e":"🏃","en":"run","zh":"跑","pos":"","sen":"They run fast.","szh":"他們跑得很快。"},{"n":126,"e":"🎧","en":"listen","zh":"聽","pos":"","sen":"I listen to music.","szh":"我聽音樂。"},{"n":127,"e":"🙌","en":"can","zh":"可以","pos":"","sen":"I can run fast.","szh":"我可以跑得很快。"},{"n":128,"e":"🚫🙌","en":"can't","zh":"不能","pos":"","sen":"I can't swim.","szh":"我不能游泳。"},{"n":129,"e":"🗓️","en":"will","zh":"將","pos":"","sen":"I will go home.","szh":"我將回家。"},{"n":130,"e":"📋","en":"should","zh":"應該","pos":"","sen":"You should eat your food.","szh":"你應該吃你的食物。"},{"n":131,"e":"🟢","en":"is","zh":"是","pos":"","sen":"This is my book.","szh":"這是我的書。"},{"n":132,"e":"🏃","en":"run","zh":"跑","pos":"","sen":"They run fast.","szh":"他們跑得很快。"},{"n":133,"e":"🎧","en":"listen","zh":"聽","pos":"","sen":"I listen to music.","szh":"我聽音樂。"}],"quiz":[{"zh":"我們在圖書館看書","ans":"We read books at the library.","wrong":["I go to the library.","I buy books at the bookstore.","We visit the museum."]},{"zh":"我們在博物館看書","ans":"We read books at the museum.","wrong":["We visit the museum.","I buy books at the bookstore.","I go to the library."]},{"zh":"我們在動物園看書","ans":"We read books at the zoo.","wrong":["We visit the zoo.","I go to the library.","I buy books at the bookstore."]},{"zh":"我們在街上走路","ans":"We walk on the street.","wrong":["We go to school.","We visit the zoo.","We visit the museum."]},{"zh":"我們去餐廳吃飯","ans":"We eat at the restaurant.","wrong":["We watch a movie at the theater.","We visit the museum.","We go to school."]},{"zh":"我們在戲院看電影","ans":"We watch a movie at the theater.","wrong":["We eat at the restaurant.","We visit the museum.","We go to school."]},{"zh":"我在書店買書","ans":"I buy books at the bookstore.","wrong":["I go to the library.","We visit the museum.","We watch a movie at the theater."]},{"zh":"我去圖書館看書","ans":"I read books at the library.","wrong":["I go to the library.","I buy books at the bookstore.","We visit the museum."]},{"zh":"我們參觀博物館","ans":"We visit the museum.","wrong":["We visit the zoo.","We go to school.","We walk on the street."]},{"zh":"我們參觀動物園","ans":"We visit the zoo.","wrong":["We visit the museum.","We go to school.","We eat at the restaurant."]},{"zh":"爸爸在銀行工作","ans":"Dad works at a bank.","wrong":["Mom works at a bank.","Dad works in an office.","Mom works in an office."]},{"zh":"媽媽在辦公室工作","ans":"Mom works in an office.","wrong":["Dad works in an office.","Mom works at a bank.","Dad works at a bank."]},{"zh":"爸爸在辦公室工作","ans":"Dad works in an office.","wrong":["Mom works in an office.","Dad works at a bank.","Mom works at a bank."]},{"zh":"媽媽在銀行工作","ans":"Mom works at a bank.","wrong":["Dad works at a bank.","Mom works in an office.","Dad works in an office."]},{"zh":"東京是一個大城市","ans":"Tokyo is a big city.","wrong":["Taipei is a big city.","The tower is tall.","The road is long."]},{"zh":"台北是一個大城市","ans":"Taipei is a big city.","wrong":["Tokyo is a big city.","The tower is tall.","The sea is blue."]},{"zh":"大海是藍色的","ans":"The sea is blue.","wrong":["The road is long.","The tower is tall.","Tokyo is a big city."]},{"zh":"道路很長","ans":"The road is long.","wrong":["The tower is tall.","The sea is blue.","Tokyo is a big city."]},{"zh":"塔很高","ans":"The tower is tall.","wrong":["The road is long.","The sea is blue.","Taipei is a big city."]},{"zh":"夏天是炎熱的季節","ans":"Summer is a hot season.","wrong":["The sea is blue.","The road is long.","The tower is tall."]},{"zh":"這是我的房間","ans":"This is my room.","wrong":["She stays at home.","We go to school.","We walk on the street."]},{"zh":"她在家","ans":"She stays at home.","wrong":["This is my room.","We go to school.","We walk on the street."]},{"zh":"我們去學校","ans":"We go to school.","wrong":["We visit the museum.","We visit the zoo.","We walk on the street."]},{"zh":"我們在街上走","ans":"We walk on the street.","wrong":["We go to school.","We visit the zoo.","We eat at the restaurant."]},{"zh":"我們看電視","ans":"We watch TV.","wrong":["We see the stars.","We read a book.","We drink water."]},{"zh":"老師回答問題","ans":"The teacher answers the question.","wrong":["The teacher reads a book.","The teacher writes his name.","The teacher opens the door."]},{"zh":"我們喝水跑很快","ans":"We drink water and run fast.","wrong":["We drink water.","We run fast.","We walk to school."]},{"zh":"老師寫名字","ans":"The teacher writes his name.","wrong":["The teacher reads a book.","The teacher answers the question.","The teacher opens the door."]},{"zh":"我們看貓","ans":"We see a cat.","wrong":["We draw a cat.","We drink water.","We read a book."]},{"zh":"老師看星星","ans":"The teacher sees the stars.","wrong":["The teacher reads a book.","The teacher watches TV.","The teacher opens the door."]},{"zh":"我們看問題","ans":"We see the question.","wrong":["We answer the question.","We read a book.","We wash our hands."]},{"zh":"他寫書","ans":"He writes a book.","wrong":["He reads a book.","He watches TV.","He eats an apple."]},{"zh":"老師看書","ans":"The teacher reads a book.","wrong":["The teacher writes his name.","The teacher watches TV.","The teacher opens the door."]},{"zh":"我們跑很快","ans":"We run fast.","wrong":["We walk fast.","We drink water.","We ride a bike."]}],"cloze":[{"en":"She ___ well.","zh":"她＿＿很好。","ans":"sings","wrong":["runs","eats","jumps"],"hints":["唱","跑","吃","跳"],"full":"She sings well."},{"en":"We ___ together.","zh":"我們一起＿＿。","ans":"dance","wrong":["read","sit","sleep"],"hints":["跳舞","閱讀","坐","睡覺"],"full":"We dance together."},{"en":"I can see the ___.","zh":"我能看到＿＿。","ans":"stars","wrong":["dogs","cars","apples"],"hints":["星星","狗","車","蘋果"],"full":"I can see the stars."},{"en":"She goes to ___.","zh":"她去＿＿。","ans":"school","wrong":["park","store","zoo"],"hints":["學校","公園","商店","動物園"],"full":"She goes to school."},{"en":"He eats an ___.","zh":"他吃了一個＿＿。","ans":"apple","wrong":["banana","egg","orange"],"hints":["蘋果","香蕉","蛋","柳橙"],"full":"He eats an apple."},{"en":"They play with ___.","zh":"他們玩＿＿。","ans":"toys","wrong":["books","balls","pencils"],"hints":["玩具","書","球","鉛筆"],"full":"They play with toys."},{"en":"We ___ water.","zh":"我們＿＿水。","ans":"drink","wrong":["wash","see","open"],"hints":["喝","洗","看","打開"],"full":"We drink water."},{"en":"I draw a ___.","zh":"我畫一隻＿＿。","ans":"cat","wrong":["dog","bird","fish"],"hints":["貓","狗","鳥","魚"],"full":"I draw a cat."},{"en":"She reads a ___.","zh":"她讀一本＿＿。","ans":"book","wrong":["pen","desk","chair"],"hints":["書","筆","桌子","椅子"],"full":"She reads a book."},{"en":"He writes his ___.","zh":"他寫下他的＿＿。","ans":"name","wrong":["class","number","lesson"],"hints":["名字","班級","數字","課程"],"full":"He writes his name."},{"en":"They ___ the teacher.","zh":"他們＿＿老師。","ans":"thank","wrong":["call","watch","meet"],"hints":["感謝","打電話","看","遇見"],"full":"They thank the teacher."},{"en":"I ride a ___.","zh":"我騎＿＿。","ans":"bike","wrong":["car","bus","train"],"hints":["腳踏車","車","公車","火車"],"full":"I ride a bike."},{"en":"We ___ guests.","zh":"我們＿＿客人。","ans":"welcome","wrong":["see","help","know"],"hints":["歡迎","看","幫助","認識"],"full":"We welcome guests."},{"en":"They walk to ___.","zh":"他們走路去＿＿。","ans":"school","wrong":["zoo","store","park"],"hints":["學校","動物園","商店","公園"],"full":"They walk to school."},{"en":"She cooks ___.","zh":"她煮＿＿。","ans":"dinner","wrong":["breakfast","lunch","soup"],"hints":["晚餐","早餐","午餐","湯"],"full":"She cooks dinner."},{"en":"He watches ___.","zh":"他看＿＿。","ans":"TV","wrong":["books","games","music"],"hints":["電視","書","遊戲","音樂"],"full":"He watches TV."},{"en":"I open the ___.","zh":"我打開＿＿。","ans":"door","wrong":["window","box","bag"],"hints":["門","窗戶","盒子","書包"],"full":"I open the door."},{"en":"She answers the ___.","zh":"她回答＿＿。","ans":"question","wrong":["book","test","homework"],"hints":["問題","書","測驗","作業"],"full":"She answers the question."},{"en":"We wash our ___.","zh":"我們洗＿＿。","ans":"hands","wrong":["feet","face","hair"],"hints":["手","腳","臉","頭髮"],"full":"We wash our hands."},{"en":"They run ___.","zh":"他們跑得很＿＿。","ans":"fast","wrong":["slow","late","high"],"hints":["很快","慢","晚","高"],"full":"They run fast."},{"en":"I listen to ___.","zh":"我聽＿＿。","ans":"music","wrong":["radio","story","TV"],"hints":["音樂","收音機","故事","電視"],"full":"I listen to music."},{"en":"I can run ___.","zh":"我可以跑得很＿＿。","ans":"fast","wrong":["high","long","slow"],"hints":["很快","高","長","慢"],"full":"I can run fast."},{"en":"I can't ___.","zh":"我不能＿＿。","ans":"swim","wrong":["jump","walk","read"],"hints":["游泳","跳","走","讀"],"full":"I can't swim."},{"en":"I will go ___.","zh":"我將＿＿。","ans":"home","wrong":["school","park","store"],"hints":["回家","上學","去公園","去商店"],"full":"I will go home."},{"en":"You should eat your ___.","zh":"你應該吃你的＿＿。","ans":"food","wrong":["toy","book","pencil"],"hints":["食物","玩具","書","鉛筆"],"full":"You should eat your food."},{"en":"This is my ___.","zh":"這是我的＿＿。","ans":"book","wrong":["bag","pen","ruler"],"hints":["書","包包","筆","尺"],"full":"This is my book."}],"story":[]},{"id":7,"zh":"數字","en":"Numbers","emoji":"🔢","items":[{"n":134,"e":"0️⃣","en":"zero","zh":"0","pos":"數詞","sen":"It is zero.","szh":"這是零。"},{"n":135,"e":"1️⃣","en":"one","zh":"1","pos":"數詞","sen":"I see one dog.","szh":"我看到一隻狗。"},{"n":136,"e":"2️⃣","en":"two","zh":"2","pos":"數詞","sen":"I have two brothers.","szh":"我有兩個哥哥。"},{"n":137,"e":"3️⃣","en":"three","zh":"3","pos":"數詞","sen":"I see three cats.","szh":"我看到三隻貓。"},{"n":138,"e":"4️⃣","en":"four","zh":"4","pos":"數詞","sen":"I have four candies.","szh":"我有四顆糖果。"},{"n":139,"e":"5️⃣","en":"five","zh":"5","pos":"數詞","sen":"I have five books.","szh":"我有五本書。"},{"n":140,"e":"6️⃣","en":"six","zh":"6","pos":"數詞","sen":"I see six balls.","szh":"我看到六顆球。"},{"n":141,"e":"7️⃣","en":"seven","zh":"7","pos":"數詞","sen":"I am seven years old.","szh":"我七歲了。"},{"n":142,"e":"8️⃣","en":"eight","zh":"8","pos":"數詞","sen":"I have eight pencils.","szh":"我有八支鉛筆。"},{"n":143,"e":"9️⃣","en":"nine","zh":"9","pos":"數詞","sen":"It is nine o'clock.","szh":"現在是九點鐘。"},{"n":144,"e":"🔟","en":"ten","zh":"10","pos":"數詞","sen":"I have ten friends.","szh":"我有十個朋友。"},{"n":145,"e":"1️⃣1️⃣","en":"eleven","zh":"11","pos":"數詞","sen":"It is eleven o'clock.","szh":"現在是十一點鐘。"},{"n":146,"e":"1️⃣2️⃣","en":"twelve","zh":"12","pos":"數詞","sen":"There are twelve months.","szh":"一年有十二個月。"},{"n":147,"e":"1️⃣3️⃣","en":"thirteen","zh":"13","pos":"數詞","sen":"I see thirteen stars.","szh":"我看到十三顆星星。"},{"n":148,"e":"1️⃣4️⃣","en":"fourteen","zh":"14","pos":"數詞","sen":"There are fourteen apples.","szh":"有十四顆蘋果。"},{"n":149,"e":"1️⃣5️⃣","en":"fifteen","zh":"15","pos":"數詞","sen":"We wait fifteen minutes.","szh":"我們等了十五分鐘。"},{"n":150,"e":"1️⃣6️⃣","en":"sixteen","zh":"16","pos":"數詞","sen":"She has sixteen stickers.","szh":"她有十六張貼紙。"},{"n":151,"e":"1️⃣7️⃣","en":"seventeen","zh":"17","pos":"數詞","sen":"He sees seventeen birds.","szh":"他看到十七隻鳥。"},{"n":152,"e":"1️⃣8️⃣","en":"eighteen","zh":"18","pos":"數詞","sen":"I have eighteen candies.","szh":"我有十八顆糖果。"},{"n":153,"e":"1️⃣9️⃣","en":"nineteen","zh":"19","pos":"數詞","sen":"She has nineteen balloons.","szh":"她有十九顆氣球。"},{"n":154,"e":"2️⃣0️⃣","en":"twenty","zh":"20","pos":"數詞","sen":"We play with twenty toys.","szh":"我們玩二十個玩具。"},{"n":155,"e":"3️⃣0️⃣","en":"thirty","zh":"30","pos":"數詞","sen":"We have thirty books.","szh":"我們有三十本書。"},{"n":156,"e":"4️⃣0️⃣","en":"forty","zh":"40","pos":"數詞","sen":"He is forty years old.","szh":"他四十歲了。"},{"n":157,"e":"5️⃣0️⃣","en":"fifty","zh":"50","pos":"數詞","sen":"She is fifty years old.","szh":"她五十歲了。"},{"n":158,"e":"7️⃣0️⃣","en":"seventy","zh":"70","pos":"數詞","sen":"My grandfather is seventy.","szh":"我的爺爺七十歲。"},{"n":159,"e":"8️⃣0️⃣","en":"eighty","zh":"80","pos":"數詞","sen":"There are eighty students.","szh":"有八十個學生。"},{"n":160,"e":"💯","en":"hundred","zh":"100","pos":"數詞","sen":"There are a hundred people.","szh":"有一百個人。"},{"n":161,"e":"1️⃣0️⃣0️⃣0️⃣","en":"thousand","zh":"1000","pos":"數詞","sen":"There are a thousand stars.","szh":"有一千顆星星。"},{"n":162,"e":"1️⃣","en":"first","zh":"第一","pos":"序數","sen":"She is the first student.","szh":"她是第一個學生。"},{"n":163,"e":"2️⃣","en":"second","zh":"第二","pos":"序數","sen":"He is the second runner.","szh":"他是第二名跑者。"},{"n":164,"e":"3️⃣","en":"third","zh":"第三","pos":"序數","sen":"The third book is mine.","szh":"第三本書是我的。"},{"n":165,"e":"🔢","en":"number","zh":"數字","pos":"名詞","sen":"What is your favorite number?","szh":"你最喜歡的數字是什麼？"}],"quiz":[{"zh":"我看到兩隻狗","ans":"I see two dogs.","wrong":["I see three dogs.","I see one dog.","I see four dogs."]},{"zh":"我看到三顆球","ans":"I see three balls.","wrong":["I see six balls.","I see three cats.","I see four balls."]},{"zh":"我有十個朋友","ans":"I have ten friends.","wrong":["I have five friends.","I have twenty friends.","I have eight friends."]},{"zh":"我有八支鉛筆","ans":"I have eight pencils.","wrong":["I have five pencils.","I have ten pencils.","I have four pencils."]},{"zh":"我有四顆糖果","ans":"I have four candies.","wrong":["I have five candies.","I have eighteen candies.","I have three candies."]},{"zh":"我有五本書","ans":"I have five books.","wrong":["I have thirty books.","I have four books.","I have ten books."]},{"zh":"現在是十一點","ans":"It is eleven o'clock.","wrong":["It is nine o'clock.","It is ten o'clock.","It is twelve o'clock."]},{"zh":"現在是九點","ans":"It is nine o'clock.","wrong":["It is eleven o'clock.","It is eight o'clock.","It is ten o'clock."]},{"zh":"一年有十二個月","ans":"There are twelve months.","wrong":["There are ten months.","There are fourteen months.","There are twenty months."]},{"zh":"有十四顆蘋果","ans":"There are fourteen apples.","wrong":["There are thirteen apples.","There are twelve apples.","There are twenty apples."]},{"zh":"我看到十三顆星星","ans":"I see thirteen stars.","wrong":["I see three stars.","I see fourteen stars.","I see twenty stars."]},{"zh":"我們等十五分鐘","ans":"We wait fifteen minutes.","wrong":["We wait ten minutes.","We wait twenty minutes.","We wait five minutes."]},{"zh":"她有十六張貼紙","ans":"She has sixteen stickers.","wrong":["She has fifteen stickers.","She has nineteen stickers.","She has ten stickers."]},{"zh":"他看到十七隻鳥","ans":"He sees seventeen birds.","wrong":["He sees sixteen birds.","He sees thirteen birds.","He sees twenty birds."]},{"zh":"我有十八顆糖果","ans":"I have eighteen candies.","wrong":["I have fifteen candies.","I have nineteen candies.","I have ten candies."]},{"zh":"她有十九顆氣球","ans":"She has nineteen balloons.","wrong":["She has eighteen balloons.","She has sixteen balloons.","She has twenty balloons."]},{"zh":"我們玩二十個玩具","ans":"We play with twenty toys.","wrong":["We play with ten toys.","We play with thirty toys.","We play with eight toys."]},{"zh":"我們有三十本書","ans":"We have thirty books.","wrong":["We have twenty books.","We have ten books.","We have five books."]},{"zh":"他四十歲了","ans":"He is forty years old.","wrong":["He is fifty years old.","He is thirty years old.","He is twenty years old."]},{"zh":"她五十歲了","ans":"She is fifty years old.","wrong":["She is forty years old.","She is sixty years old.","She is thirty years old."]},{"zh":"我的爺爺七十歲","ans":"My grandfather is seventy.","wrong":["My grandfather is sixty.","My grandfather is eighty.","My grandfather is fifty."]},{"zh":"有八十個學生","ans":"There are eighty students.","wrong":["There are seventy students.","There are ninety students.","There are sixty students."]},{"zh":"有一百個人","ans":"There are a hundred people.","wrong":["There are eighty people.","There are fifty people.","There are a thousand people."]},{"zh":"有一千顆星星","ans":"There are a thousand stars.","wrong":["There are a hundred stars.","There are eighty stars.","There are fifty stars."]},{"zh":"她是第一個學生","ans":"She is the first student.","wrong":["She is the second student.","She is the third student.","She is the fourth student."]},{"zh":"他是第二名跑者","ans":"He is the second runner.","wrong":["He is the first runner.","He is the third runner.","He is the fourth runner."]},{"zh":"第三本書是我的","ans":"The third book is mine.","wrong":["The second book is mine.","The first book is mine.","The fourth book is mine."]}],"cloze":[],"story":[]},{"id":8,"zh":"節日","en":"Holidays","emoji":"🎉","items":[{"n":166,"e":"🎉","en":"festival","zh":"節日","pos":"名詞","sen":"The festival is fun.","szh":"節日很好玩。"},{"n":167,"e":"🎄","en":"Christmas","zh":"聖誕節","pos":"名詞","sen":"Christmas is in December.","szh":"聖誕節在十二月。"},{"n":168,"e":"🌕","en":"moon","zh":"月亮","pos":"名詞","sen":"The moon is bright.","szh":"月亮很亮。"},{"n":169,"e":"📅","en":"day","zh":"日","pos":"名詞","sen":"Today is a sunny day.","szh":"今天是晴天。"},{"n":170,"e":"🎃","en":"Halloween","zh":"萬聖節","pos":"名詞","sen":"Halloween is in October.","szh":"萬聖節在十月。"},{"n":171,"e":"🐰","en":"Easter","zh":"復活節","pos":"名詞","sen":"We celebrate Easter.","szh":"我們慶祝復活節。"},{"n":172,"e":"🐉","en":"dragon","zh":"龍","pos":"名詞","sen":"The dragon is big.","szh":"龍很大。"},{"n":173,"e":"🎩","en":"trick","zh":"惡作劇","pos":"名詞","sen":"He plays a trick.","szh":"他玩了一個惡作劇。"},{"n":174,"e":"🎂","en":"birthday","zh":"生日","pos":"名詞","sen":"Today is my birthday.","szh":"今天是我的生日。"},{"n":175,"e":"🦃","en":"turkey","zh":"火雞","pos":"名詞","sen":"We eat turkey on Thanksgiving.","szh":"感恩節我們吃火雞。"},{"n":176,"e":"🎃","en":"pumpkin","zh":"南瓜","pos":"名詞","sen":"The pumpkin is orange.","szh":"南瓜是橙色的。"},{"n":177,"e":"👩‍👧","en":"Mother's day","zh":"母親節","pos":"名詞","sen":"We love Mother's day.","szh":"我們喜歡母親節。"},{"n":178,"e":"🍂","en":"Thanksgiving","zh":"感恩節","pos":"名詞","sen":"Thanksgiving is in November.","szh":"感恩節在十一月。"},{"n":179,"e":"🏮","en":"lantern","zh":"燈籠","pos":"名詞","sen":"The lantern is red.","szh":"燈籠是紅色的。"},{"n":180,"e":"👨‍👦","en":"Father's day","zh":"父親節","pos":"名詞","sen":"Father's day is in June.","szh":"父親節在六月。"},{"n":181,"e":"🌙","en":"eve","zh":"前夕","pos":"名詞","sen":"Christmas Eve is exciting.","szh":"聖誕前夕很令人興奮。"},{"n":182,"e":"👗","en":"costume","zh":"服裝","pos":"名詞","sen":"I wear a costume.","szh":"我穿著服裝。"},{"n":183,"e":"🎆","en":"New Year's","zh":"新年","pos":"名詞","sen":"We celebrate New Year's.","szh":"我們慶祝新年。"},{"n":184,"e":"🍬","en":"treat","zh":"招待","pos":"名詞","sen":"She gives me a treat.","szh":"她給我一個招待。"},{"n":185,"e":"🎉","en":"party","zh":"派對","pos":"句型","sen":"The party is fun.","szh":"派對很好玩。"},{"n":186,"e":"🧧","en":"Chinese New Year","zh":"春節","pos":"名詞","sen":"Chinese New Year is important.","szh":"春節很重要。"},{"n":187,"e":"🚣","en":"Dragon Boat Festival","zh":"端午節","pos":"名詞","sen":"We watch the Dragon Boat races.","szh":"我們看龍舟賽。"},{"n":188,"e":"🏮","en":"Lantern Festival","zh":"元宵節","pos":"名詞","sen":"Lantern Festival is colorful.","szh":"元宵節很繽紛。"},{"n":189,"e":"🌕","en":"Moon Festival","zh":"中秋節","pos":"名詞","sen":"Moon Festival is in autumn.","szh":"中秋節在秋天。"},{"n":190,"e":"🥮","en":"mooncake","zh":"月餅","pos":"名詞","sen":"We eat mooncakes.","szh":"我們吃月餅。"},{"n":191,"e":"🎉","en":"New Year's Eve","zh":"跨年夜","pos":"名詞","sen":"We watch fireworks on New Year's Eve.","szh":"跨年夜，我們看煙火。"},{"n":192,"e":"👨‍🏫","en":"Teacher's Day","zh":"教師節","pos":"名詞","sen":"I thank my teacher on Teacher's Day.","szh":"教師節，我感謝我的老師。"},{"n":193,"e":"🎄","en":"Christmas Eve","zh":"聖誕夜","pos":"名詞","sen":"I hang my stocking on Christmas Eve.","szh":"平安夜，我掛上聖誕襪。"},{"n":194,"e":"🤪","en":"April Fool's Day","zh":"愚人節","pos":"名詞","sen":"We play jokes on April Fool's Day.","szh":"愚人節，我們開玩笑。"},{"n":195,"e":"🧧","en":"red envelope","zh":"紅包","pos":"名詞","sen":"I get a red envelope.","szh":"我收到一個紅包。"},{"n":196,"e":"🦁","en":"lion dance","zh":"醒獅","pos":"名詞","sen":"The lion dance is fun to watch.","szh":"看舞獅很好玩。"},{"n":197,"e":"🎆","en":"firecracker","zh":"鞭炮","pos":"名詞","sen":"The firecracker is loud.","szh":"鞭炮聲很大。"},{"n":198,"e":"🚣","en":"dragon boat","zh":"龍舟","pos":"名詞","sen":"The dragon boat is fast.","szh":"龍舟很快。"},{"n":199,"e":"🎃","en":"trick-or-treat","zh":"不給糖就搗蛋","pos":"名詞","sen":"I say \"trick-or-treat\" on Halloween.","szh":"萬聖節，我說“不給糖就搗蛋”。"},{"n":200,"e":"🍽️","en":"reunion dinner","zh":"團圓飯","pos":"名詞","sen":"We eat a big meal at the reunion dinner.","szh":"年夜飯時，我們吃大餐。"},{"n":201,"e":"🎇","en":"firework","zh":"煙花","pos":"名詞","sen":"The firework lights up the sky.","szh":"煙火照亮了天空。"},{"n":202,"e":"🎄","en":"Christmas tree","zh":"聖誕樹","pos":"名詞","sen":"I decorate the Christmas tree.","szh":"我裝飾聖誕樹。"}],"quiz":[{"zh":"龍舟比賽很好玩","ans":"The Dragon Boat races are fun.","wrong":["The lion dance is fun to watch.","The party is fun.","The festival is fun."]},{"zh":"紅燈籠很亮","ans":"The lantern is bright.","wrong":["The moon is bright.","The lantern is red.","The pumpkin is orange."]},{"zh":"龍舟很大","ans":"The dragon boat is big.","wrong":["The dragon is big.","The firecracker is loud.","The lantern is red."]},{"zh":"新年煙火很亮","ans":"The firework lights up the sky.","wrong":["The moon is bright.","The lantern is red.","The firecracker is loud."]},{"zh":"中國新年很好玩","ans":"Chinese New Year is fun.","wrong":["Lantern Festival is colorful.","Moon Festival is in autumn.","The festival is fun."]},{"zh":"萬聖節派對很好玩","ans":"The Halloween party is fun.","wrong":["The festival is fun.","The party is fun.","Christmas Eve is exciting."]},{"zh":"燈籠節很好玩","ans":"Lantern Festival is fun.","wrong":["The festival is fun.","The party is fun.","The lantern is red."]},{"zh":"中秋節月亮很亮","ans":"The moon is bright on Moon Festival.","wrong":["The lantern is red on Lantern Festival.","The firework lights up the sky.","The pumpkin is orange."]},{"zh":"龍舞很好看","ans":"The dragon dance is fun to watch.","wrong":["The lion dance is fun to watch.","The dragon boat is fast.","The dragon is big."]},{"zh":"龍舟比賽很快","ans":"The Dragon Boat races are fast.","wrong":["The dragon boat is fast.","The dragon is big.","The festival is fun."]},{"zh":"聖誕節派對很好玩","ans":"The Christmas party is fun.","wrong":["The festival is fun.","The party is fun.","Christmas Eve is exciting."]},{"zh":"聖誕夜派對很好玩","ans":"The Christmas Eve party is fun.","wrong":["The party is fun.","The festival is fun.","The moon is bright."]},{"zh":"感恩節大餐很好吃","ans":"The big meal on Thanksgiving is fun.","wrong":["We eat turkey on Thanksgiving.","The party is fun.","The festival is fun."]},{"zh":"萬聖節服裝派對很好玩","ans":"The costume party on Halloween is fun.","wrong":["The party is fun.","The festival is fun.","Christmas Eve is exciting."]},{"zh":"新年煙火派對很好玩","ans":"The fireworks party on New Year's Eve is fun.","wrong":["The party is fun.","The festival is fun.","The moon is bright."]},{"zh":"中秋節月餅很好吃","ans":"The mooncakes on Moon Festival are good.","wrong":["We eat mooncakes.","The pumpkin is orange.","The lantern is red."]},{"zh":"新年煙火很漂亮","ans":"The fireworks on New Year's Eve are bright.","wrong":["The firecracker is loud.","The moon is bright.","The lantern is red."]},{"zh":"中國新年紅包很好玩","ans":"The red envelope on Chinese New Year is fun.","wrong":["I get a red envelope.","The festival is fun.","The party is fun."]},{"zh":"教師節老師很好","ans":"The teacher on Teacher's Day is important.","wrong":["I thank my teacher on Teacher's Day.","The festival is fun.","The party is fun."]},{"zh":"聖誕節聖誕樹很漂亮","ans":"The Christmas tree is bright.","wrong":["I decorate the Christmas tree.","The lantern is red.","The moon is bright."]}],"cloze":[],"story":[]},{"id":9,"zh":"形容詞一","en":"Adjectives 1","emoji":"🌟","items":[{"n":203,"e":"🆕","en":"new","zh":"新的","pos":"","sen":"I have a new book.","szh":"我有一本新書。"},{"n":204,"e":"🕰️","en":"old","zh":"舊的","pos":"","sen":"The house is old.","szh":"房子很舊。"},{"n":205,"e":"👍","en":"good","zh":"好的","pos":"","sen":"The food is good.","szh":"食物很好吃。"},{"n":206,"e":"🌸","en":"beautiful","zh":"美麗的","pos":"","sen":"The flowers are beautiful.","szh":"花很美麗。"},{"n":207,"e":"👇","en":"short","zh":"短的","pos":"","sen":"He is short.","szh":"他很矮。"},{"n":208,"e":"⚖️","en":"heavy","zh":"重的","pos":"","sen":"The box is heavy.","szh":"這箱子很重。"},{"n":209,"e":"😎","en":"cool","zh":"涼的","pos":"","sen":"The weather is cool.","szh":"天氣很涼爽。"},{"n":210,"e":"⬆️","en":"tall","zh":"高的","pos":"","sen":"The tree is tall.","szh":"樹很高。"},{"n":211,"e":"🍀","en":"lucky","zh":"幸運的","pos":"","sen":"I feel lucky.","szh":"我感覺很幸運。"},{"n":212,"e":"📦","en":"big","zh":"大的","pos":"","sen":"The elephant is big.","szh":"大象很大。"},{"n":213,"e":"🧍‍♂️","en":"thin","zh":"瘦的","pos":"","sen":"The book is thin.","szh":"這本書很薄。"},{"n":214,"e":"🍬","en":"sweet","zh":"甜的","pos":"","sen":"The candy is sweet.","szh":"糖果很甜。"},{"n":215,"e":"🍋","en":"sour","zh":"酸的","pos":"","sen":"The lemon is sour.","szh":"檸檬很酸。"},{"n":216,"e":"🔹","en":"small","zh":"小的","pos":"","sen":"The cat is small.","szh":"這隻貓很小。"},{"n":217,"e":"😊","en":"nice","zh":"好的","pos":"","sen":"She is a nice girl.","szh":"她是一個好女孩。"},{"n":218,"e":"🪨","en":"hard","zh":"硬的","pos":"","sen":"The rock is hard.","szh":"石頭很硬。"},{"n":219,"e":"🍰","en":"delicious","zh":"美味的","pos":"","sen":"The cake is delicious.","szh":"蛋糕很美味。"},{"n":220,"e":"👎","en":"bad","zh":"壞的","pos":"","sen":"He feels bad.","szh":"他感覺不好。"},{"n":221,"e":"👶","en":"young","zh":"年輕的","pos":"","sen":"The puppy is young.","szh":"小狗很年輕。"},{"n":222,"e":"💪","en":"strong","zh":"強壯的","pos":"","sen":"He is strong.","szh":"他很強壯。"},{"n":223,"e":"🛏️","en":"soft","zh":"柔軟的","pos":"","sen":"The pillow is soft.","szh":"枕頭很軟。"},{"n":224,"e":"🛡️","en":"safe","zh":"安全的","pos":"","sen":"The park is safe.","szh":"公園很安全。"},{"n":225,"e":"💰","en":"rich","zh":"富有的","pos":"","sen":"He is rich.","szh":"他很富有。"},{"n":226,"e":"📏","en":"long","zh":"長的","pos":"","sen":"The river is long.","szh":"河很長。"},{"n":227,"e":"⭐","en":"great","zh":"偉大的","pos":"","sen":"You did a great job!","szh":"你做得很好！"},{"n":228,"e":"🍟","en":"fried","zh":"油炸的","pos":"","sen":"I like fried chicken.","szh":"我喜歡炸雞。"},{"n":229,"e":"🆓","en":"free","zh":"自由的","pos":"","sen":"The tickets are free.","szh":"門票是免費的。"},{"n":230,"e":"🐾","en":"cute","zh":"可愛的","pos":"","sen":"The baby is cute.","szh":"寶寶很可愛。"},{"n":231,"e":"🌟","en":"amazing","zh":"驚人的","pos":"","sen":"The view is amazing.","szh":"景色很驚人。"}],"quiz":[{"zh":"新書很好","ans":"The new book is good.","wrong":["The book is thin.","The book is old.","The candy is sweet."]},{"zh":"這本書很重","ans":"The book is heavy.","wrong":["The box is heavy.","The book is thin.","The house is old."]},{"zh":"花很美麗","ans":"The flowers are beautiful.","wrong":["The baby is cute.","The view is amazing.","The cake is delicious."]},{"zh":"天氣很好","ans":"The weather is good.","wrong":["The weather is cool.","The view is amazing.","The park is safe."]},{"zh":"小貓很可愛","ans":"The cat is cute.","wrong":["The baby is cute.","The puppy is young.","The cat is small."]},{"zh":"蛋糕很甜","ans":"The cake is sweet.","wrong":["The candy is sweet.","The cake is delicious.","The lemon is sour."]},{"zh":"檸檬很酸","ans":"The lemon is sour.","wrong":["The candy is sweet.","The cake is delicious.","The food is good."]},{"zh":"小狗很小","ans":"The puppy is small.","wrong":["The cat is small.","The baby is cute.","The puppy is young."]},{"zh":"河很長","ans":"The river is long.","wrong":["The tree is tall.","The elephant is big.","The rock is hard."]},{"zh":"大象很強壯","ans":"The elephant is strong.","wrong":["The elephant is big.","The rock is hard.","The tree is tall."]},{"zh":"石頭很硬","ans":"The rock is hard.","wrong":["The box is heavy.","The elephant is big.","The tree is tall."]},{"zh":"枕頭很軟","ans":"The pillow is soft.","wrong":["The puppy is young.","The baby is cute.","The candy is sweet."]},{"zh":"公園很好","ans":"The park is good.","wrong":["The park is safe.","The view is amazing.","The weather is cool."]},{"zh":"景色很好","ans":"The view is good.","wrong":["The view is amazing.","The flowers are beautiful.","The park is safe."]},{"zh":"食物很美味","ans":"The food is delicious.","wrong":["The cake is delicious.","The candy is sweet.","The food is good."]},{"zh":"炸雞很好吃","ans":"The fried chicken is good.","wrong":["I like fried chicken.","The cake is delicious.","The food is good."]},{"zh":"寶寶很小","ans":"The baby is small.","wrong":["The baby is cute.","The puppy is young.","The cat is small."]},{"zh":"房子很大","ans":"The house is big.","wrong":["The elephant is big.","The tree is tall.","The river is long."]},{"zh":"樹很高","ans":"The tree is tall.","wrong":["The river is long.","The elephant is big.","The rock is hard."]},{"zh":"箱子很重","ans":"The box is heavy.","wrong":["The rock is hard.","The book is thin.","The pillow is soft."]}],"cloze":[],"story":[]},{"id":10,"zh":"形容詞二・感嘆詞","en":"Adjectives 2 & Interjections","emoji":"😃","items":[{"n":232,"e":"❌","en":"wrong","zh":"錯的","pos":"形容詞","sen":"That answer is wrong.","szh":"那個答案是錯的。"},{"n":233,"e":"💧","en":"wet","zh":"濕的","pos":"形容詞","sen":"The ground is wet.","szh":"地面很濕。"},{"n":234,"e":"🔅","en":"warmer","zh":"更溫暖的","pos":"形容詞","sen":"The weather is getting warmer.","szh":"天氣變得更溫暖了。"},{"n":235,"e":"📚","en":"thick","zh":"厚的","pos":"形容詞","sen":"The book is thick.","szh":"這本書很厚。"},{"n":236,"e":"💀","en":"terrible","zh":"可怕的","pos":"形容詞","sen":"The movie was terrible.","szh":"電影很糟糕。"},{"n":237,"e":"🌟","en":"super","zh":"超級的","pos":"形容詞","sen":"The party was super fun.","szh":"派對超級有趣。"},{"n":238,"e":"🌶️","en":"spicy","zh":"辣的","pos":"形容詞","sen":"The food is spicy.","szh":"食物很辣。"},{"n":239,"e":"🛤️","en":"smooth","zh":"光滑的","pos":"形容詞","sen":"The surface is smooth.","szh":"表面很光滑。"},{"n":240,"e":"🤓","en":"smart","zh":"聰明的","pos":"形容詞","sen":"She is smart.","szh":"她很聰明。"},{"n":241,"e":"🐢","en":"slow","zh":"慢的","pos":"形容詞","sen":"The turtle is slow.","szh":"烏龜很慢。"},{"n":242,"e":"🥩","en":"raw","zh":"生的","pos":"形容詞","sen":"The fish is raw.","szh":"魚是生的。"},{"n":243,"e":"🤫","en":"quiet","zh":"安靜的","pos":"形容詞","sen":"The library is quiet.","szh":"圖書館很安靜。"},{"n":244,"e":"🌷","en":"pretty","zh":"漂亮的","pos":"形容詞","sen":"The flowers are pretty.","szh":"花很漂亮。"},{"n":245,"e":"🌟","en":"popular","zh":"受歡迎的","pos":"形容詞","sen":"The song is popular.","szh":"這首歌很受歡迎。"},{"n":246,"e":"🪙","en":"poor","zh":"貧窮的","pos":"形容詞","sen":"The family is poor.","szh":"這個家庭很貧窮。"},{"n":247,"e":"✌️","en":"peaceful","zh":"和平的","pos":"形容詞","sen":"The garden is peaceful.","szh":"花園很和平。"},{"n":248,"e":"😃","en":"happy","zh":"快樂的","pos":"形容詞","sen":"She is happy.","szh":"她很快樂。"},{"n":249,"e":"😡","en":"angry","zh":"生氣的","pos":"形容詞","sen":"He is angry.","szh":"他很生氣。"},{"n":250,"e":"😢","en":"sad","zh":"傷心的","pos":"形容詞","sen":"The story is sad.","szh":"故事很悲傷。"},{"n":251,"e":"😊","en":"fine","zh":"好的","pos":"形容詞","sen":"Everything is fine.","szh":"一切都好。"},{"n":252,"e":"😆","en":"excited","zh":"興奮的","pos":"形容詞","sen":"The kids are excited.","szh":"孩子們很興奮。"},{"n":253,"e":"😴","en":"tired","zh":"累的","pos":"形容詞","sen":"I am tired.","szh":"我很累。"},{"n":254,"e":"😱","en":"scared","zh":"害怕的","pos":"形容詞","sen":"She is scared.","szh":"她很害怕。"},{"n":255,"e":"↘️","en":"short","zh":"短","pos":"形容詞/特質","sen":"The pencil is short.","szh":"鉛筆很短。"},{"n":256,"e":"↔️","en":"tall","zh":"高","pos":"形容詞/特質","sen":"He is tall.","szh":"他很高。"},{"n":257,"e":"📏","en":"thin","zh":"瘦","pos":"形容詞/特質","sen":"The cat is thin.","szh":"這隻貓很瘦。"},{"n":258,"e":"🕗","en":"early","zh":"早","pos":"形容詞/特質","sen":"We wake up early.","szh":"我們早起。"},{"n":259,"e":"🌙","en":"late","zh":"晚","pos":"形容詞/特質","sen":"She is late.","szh":"她遲到了。"},{"n":260,"e":"👍","en":"OK","zh":"好的","pos":"感嘆詞","sen":"Are you OK?","szh":"你還好嗎？"},{"n":261,"e":"🌟","en":"Great!","zh":"太棒了！","pos":"感嘆詞","sen":"Great! Let's go!","szh":"太棒了！我們走吧！"}],"quiz":[{"zh":"那個故事很糟糕","ans":"The story was terrible.","wrong":["The movie was terrible.","The story is sad.","Everything is fine."]},{"zh":"地面很光滑","ans":"The ground is smooth.","wrong":["The surface is smooth.","The ground is wet.","The garden is peaceful."]},{"zh":"天氣很好","ans":"The weather is fine.","wrong":["The weather is getting warmer.","Everything is fine.","The garden is peaceful."]},{"zh":"這本書很短","ans":"The book is short.","wrong":["The pencil is short.","The book is thick.","That answer is wrong."]},{"zh":"這本書很糟糕","ans":"The book was terrible.","wrong":["The movie was terrible.","The book is thick.","That answer is wrong."]},{"zh":"派對很棒","ans":"The party is great.","wrong":["The party was super fun.","Everything is fine.","The kids are excited."]},{"zh":"食物是生的","ans":"The food is raw.","wrong":["The fish is raw.","The food is spicy.","The movie was terrible."]},{"zh":"食物很好","ans":"The food is fine.","wrong":["Everything is fine.","The food is spicy.","The fish is raw."]},{"zh":"表面很濕","ans":"The surface is wet.","wrong":["The ground is wet.","The surface is smooth.","The garden is peaceful."]},{"zh":"她很興奮","ans":"She is excited.","wrong":["She is happy.","She is scared.","She is smart."]},{"zh":"她很安靜","ans":"She is quiet.","wrong":["The library is quiet.","She is happy.","She is late."]},{"zh":"烏龜很可愛","ans":"The turtle is pretty.","wrong":["The flowers are pretty.","The turtle is slow.","The cat is thin."]},{"zh":"這首歌很棒","ans":"The song is great.","wrong":["The song is popular.","The party is great.","The movie was terrible."]},{"zh":"這個家庭很好","ans":"The family is fine.","wrong":["Everything is fine.","The family is poor.","The garden is peaceful."]},{"zh":"花園很安靜","ans":"The garden is quiet.","wrong":["The library is quiet.","The garden is peaceful.","The flowers are pretty."]},{"zh":"她很晚了","ans":"She is late.","wrong":["She is happy.","She is scared.","She is smart."]},{"zh":"他很傷心","ans":"He is sad.","wrong":["He is angry.","I am tired.","Everything is fine."]},{"zh":"故事很受歡迎","ans":"The story is popular.","wrong":["The song is popular.","The story is sad.","The movie was terrible."]},{"zh":"孩子們很快樂","ans":"The kids are happy.","wrong":["The kids are excited.","Everything is fine.","We wake up early."]},{"zh":"我很好","ans":"I am fine.","wrong":["Are you OK?","I am tired.","Everything is fine."]},{"zh":"她很生氣","ans":"She is angry.","wrong":["He is angry.","She is scared.","She is happy."]},{"zh":"鉛筆很薄","ans":"The pencil is thin.","wrong":["The cat is thin.","The pencil is short.","The book is thick."]},{"zh":"他很聰明","ans":"He is smart.","wrong":["She is smart.","He is tall.","He is angry."]},{"zh":"貓很慢","ans":"The cat is slow.","wrong":["The turtle is slow.","The cat is thin.","The fish is raw."]},{"zh":"我們很早","ans":"We are early.","wrong":["We wake up early.","She is late.","The kids are excited."]},{"zh":"你還好嗎","ans":"Are you fine?","wrong":["Are you OK?","Everything is fine.","Great! Let's go!"]},{"zh":"太棒了 我們早起","ans":"Great! We wake up early!","wrong":["Great! Let's go!","We wake up early.","The kids are excited."]},{"zh":"天氣變得很好","ans":"The weather is getting fine.","wrong":["The weather is getting warmer.","Everything is fine.","The ground is wet."]},{"zh":"圖書館很平靜","ans":"The library is peaceful.","wrong":["The library is quiet.","The garden is peaceful.","Everything is fine."]},{"zh":"魚很辣","ans":"The fish is spicy.","wrong":["The food is spicy.","The fish is raw.","The movie was terrible."]}],"cloze":[],"story":[]},{"id":11,"zh":"名詞一","en":"Nouns 1","emoji":"📦","items":[{"n":262,"e":"❓","en":"question","zh":"問題","pos":"名詞","sen":"I have a question.","szh":"我有個問題。"},{"n":263,"e":"📝","en":"test","zh":"測驗","pos":"名詞","sen":"We have a test.","szh":"我們有考試。"},{"n":264,"e":"🗣️","en":"social","zh":"社會","pos":"形容詞","sen":"We have social studies.","szh":"我們有社會課。"},{"n":265,"e":"🍂","en":"season","zh":"季節","pos":"名詞","sen":"Summer is a hot season.","szh":"夏天是一個炎熱的季節。"},{"n":266,"e":"🌊","en":"sea","zh":"海","pos":"名詞","sen":"The sea is blue.","szh":"海是藍色的。"},{"n":267,"e":"🛣️","en":"road","zh":"道路","pos":"名詞","sen":"The road is long.","szh":"路很長。"},{"n":268,"e":"🗼","en":"tower","zh":"塔","pos":"名詞","sen":"The tower is tall.","szh":"塔很高。"},{"n":269,"e":"🗼","en":"Tokyo","zh":"東京","pos":"專有名詞","sen":"Tokyo is a big city.","szh":"東京是個大城市。"},{"n":270,"e":"🏫","en":"school","zh":"學校","pos":"名詞","sen":"We go to school.","szh":"我們上學。"},{"n":271,"e":"🛏️","en":"room","zh":"房間","pos":"名詞","sen":"This is my room.","szh":"這是我的房間。"},{"n":272,"e":"🏛️","en":"museum","zh":"博物館","pos":"名詞","sen":"We visit the museum.","szh":"我們參觀博物館。"},{"n":273,"e":"🛒","en":"supermarket","zh":"超市","pos":"名詞","sen":"Let's go to the supermarket.","szh":"我們去超市吧。"},{"n":274,"e":"📚","en":"library","zh":"圖書館","pos":"名詞","sen":"I go to the library.","szh":"我去圖書館。"},{"n":275,"e":"🛣️","en":"street","zh":"街道","pos":"名詞","sen":"We walk on the street.","szh":"我們走在街上。"},{"n":276,"e":"🏠","en":"home","zh":"家","pos":"名詞","sen":"She stays at home.","szh":"她待在家裡。"},{"n":277,"e":"🦁","en":"zoo","zh":"動物園","pos":"名詞","sen":"We visit the zoo.","szh":"我們參觀動物園。"},{"n":278,"e":"📬","en":"post office","zh":"郵局","pos":"名詞","sen":"He goes to the post office.","szh":"他去郵局。"},{"n":279,"e":"🌆","en":"city","zh":"城市","pos":"名詞","sen":"Taipei is a big city.","szh":"台北是一個大城市。"},{"n":280,"e":"🍴","en":"restaurant","zh":"餐廳","pos":"名詞","sen":"We eat at the restaurant.","szh":"我們在餐廳吃飯。"},{"n":281,"e":"🏢","en":"office","zh":"辦公室","pos":"名詞","sen":"Dad works in an office.","szh":"爸爸在辦公室工作。"},{"n":282,"e":"📚","en":"bookstore","zh":"書店","pos":"名詞","sen":"I buy books at the bookstore.","szh":"我在書店買書。"},{"n":283,"e":"🏥","en":"hospital","zh":"醫院","pos":"名詞","sen":"She visits the hospital.","szh":"她去醫院。"},{"n":284,"e":"🏦","en":"bank","zh":"銀行","pos":"名詞","sen":"Mom works at a bank.","szh":"媽媽在銀行工作。"},{"n":285,"e":"🎭","en":"theater","zh":"劇院","pos":"名詞","sen":"We watch a movie at the theater.","szh":"我們在劇院看電影。"}],"quiz":[],"cloze":[],"story":[]},{"id":12,"zh":"名詞二","en":"Nouns 2","emoji":"🏬","items":[{"n":286,"e":"🛍️","en":"shop","zh":"商店","pos":"","sen":"He goes shopping at the shop.","szh":"他去商店購物。"},{"n":287,"e":"🌳","en":"park","zh":"公園","pos":"","sen":"They play in the park.","szh":"他們在公園玩。"},{"n":288,"e":"🏬","en":"mart","zh":"市場","pos":"","sen":"We buy groceries at the mart.","szh":"我們在市場買菜。"},{"n":289,"e":"🏢","en":"mall","zh":"購物中心","pos":"","sen":"The mall is big.","szh":"購物中心很大。"},{"n":290,"e":"🏫","en":"classroom","zh":"教室","pos":"","sen":"The students are in the classroom.","szh":"學生們在教室裡。"},{"n":291,"e":"⛪","en":"church","zh":"教堂","pos":"","sen":"They go to church on Sunday.","szh":"他們星期天去教堂。"},{"n":292,"e":"🏖️","en":"beach","zh":"海灘","pos":"","sen":"We play on the beach.","szh":"我們在海灘上玩。"},{"n":293,"e":"⚰️","en":"tomb","zh":"墓","pos":"","sen":"The tomb is old.","szh":"墓是古老的。"},{"n":294,"e":"🏪","en":"store","zh":"商店","pos":"","sen":"I buy snacks at the store.","szh":"我在商店買零食。"},{"n":295,"e":"🚉","en":"station","zh":"車站","pos":"","sen":"We wait at the bus station.","szh":"我們在車站等公車。"},{"n":296,"e":"🚻","en":"restroom","zh":"廁所","pos":"","sen":"He goes to the restroom.","szh":"他去廁所。"},{"n":297,"e":"🏊","en":"pool","zh":"泳池","pos":"","sen":"They swim in the pool.","szh":"他們在泳池裡游泳。"},{"n":298,"e":"🌆","en":"evening","zh":"晚上","pos":"","sen":"Good evening!","szh":"晚上好！"},{"n":299,"e":"⏰","en":"o'clock","zh":"點鐘","pos":"","sen":"It is five o'clock.","szh":"現在是五點鐘。"},{"n":300,"e":"📅","en":"month","zh":"月","pos":"","sen":"January is the first month.","szh":"一月是第一個月。"},{"n":301,"e":"🌧️","en":"rain","zh":"雨","pos":"","sen":"The rain is heavy.","szh":"雨很大。"},{"n":302,"e":"🎉","en":"fun","zh":"樂趣","pos":"","sen":"We have fun at the park.","szh":"我們在公園玩得很開心。"},{"n":303,"e":"🛒","en":"sale","zh":"出售","pos":"","sen":"The sale is on now.","szh":"現在在打折。"},{"n":304,"e":"📦","en":"thing","zh":"物品","pos":"","sen":"This is my favorite thing.","szh":"這是我最喜歡的東西。"},{"n":305,"e":"🗑️","en":"trash","zh":"垃圾","pos":"","sen":"Throw the trash away.","szh":"把垃圾丟掉。"},{"n":306,"e":"➡️","en":"way","zh":"方式","pos":"","sen":"This is the way home.","szh":"這是回家的路。"},{"n":307,"e":"🏃","en":"sport","zh":"運動","pos":"","sen":"My favorite sport is soccer.","szh":"我最喜歡的運動是足球。"},{"n":308,"e":"🏪","en":"shop","zh":"商店","pos":"","sen":"She shops at the shop.","szh":"她在商店購物。"},{"n":309,"e":"🕰️","en":"time","zh":"時間","pos":"","sen":"It is time to go.","szh":"該走了。"},{"n":310,"e":"🤒","en":"fever","zh":"發燒","pos":"","sen":"He has a fever.","szh":"他發燒了。"},{"n":311,"e":"🤧","en":"cough","zh":"咳嗽","pos":"","sen":"She has a cough.","szh":"她咳嗽了。"},{"n":312,"e":"🤧","en":"runny nose","zh":"流鼻涕","pos":"","sen":"I have a runny nose.","szh":"我流鼻涕。"},{"n":313,"e":"🤒","en":"sore throat","zh":"喉嚨痛","pos":"","sen":"He has a sore throat.","szh":"他喉嚨痛。"},{"n":314,"e":"🐇","en":"bunny","zh":"小兔子","pos":"","sen":"The bunny is cute.","szh":"小兔子很可愛。"},{"n":315,"e":"🧺","en":"basket","zh":"籃子","pos":"","sen":"She carries a basket.","szh":"她提著籃子。"}],"quiz":[],"cloze":[],"story":[{"en":"One morning, Bunny woke up at 7 o'clock.","zh":"一天早晨，小兔子在七點鐘醒來。","vocab":"Bunny - 小兔子, o’clock - 點鐘"},{"en":"\"Today will be so much fun!\" Bunny said excitedly.","zh":"「今天一定超有樂趣！」小兔子興奮地說。","vocab":"fun - 樂趣"},{"en":"Bunny grabbed a basket and ran to the shop.","zh":"小兔子拿起籃子，衝向商店。","vocab":"basket - 籃子, shop - 商店"},{"en":"\"I need some things for my adventure!\"","zh":"「我要買些物品來展開大冒險！」","vocab":"thing - 物品"},{"en":"At the mart, Bunny saw a big sale.","zh":"在市場裡，小兔子看到大特賣。","vocab":"mart - 市場, sale - 出售"},{"en":"\"Wow! Everything is so cheap!\" Bunny cheered.","zh":"「哇！東西都好便宜！」小兔子歡呼。","vocab":"sale - 出售"},{"en":"Bunny bought snacks, juice, and a small toy.","zh":"小兔子買了零食、果汁和一個小玩具。","vocab":"thing - 物品"},{"en":"\"Time to go to the park!\" Bunny said happily.","zh":"「該去公園玩了！」小兔子開心地說。","vocab":"time - 時間, park - 公園"},{"en":"At the park, Bunny played sports with friends.","zh":"在公園裡，小兔子和朋友們玩運動。","vocab":"sport - 運動"},{"en":"They ran, jumped, and laughed together.","zh":"他們一起跑來跑去、跳上跳下，笑聲不斷。","vocab":"fun - 樂趣"},{"en":"In the evening, dark clouds appeared.","zh":"到了晚上，烏雲出現了。","vocab":"evening - 晚上"},{"en":"Suddenly, it started to rain.","zh":"突然，開始下起了雨。","vocab":"rain - 雨"},{"en":"\"Oh no! I need to find a way to stay dry!\" Bunny shouted.","zh":"「糟了！我要找方式躲雨！」小兔子大喊。","vocab":"way - 方式"},{"en":"Bunny ran as fast as possible and found a mall.","zh":"小兔子飛快地跑，終於找到一間購物中心。","vocab":"mall - 購物中心"},{"en":"Inside, Bunny saw a toy store.","zh":"進去後，小兔子看到了一家玩具商店。","vocab":"store - 商店"},{"en":"\"I will wait here until the rain stops,\" Bunny said.","zh":"「我就在這裡等雨停吧！」小兔子說。","vocab":"rain - 雨"},{"en":"After some time, Bunny started to cough.","zh":"過了一段時間，小兔子開始咳嗽。","vocab":"time - 時間, cough - 咳嗽"},{"en":"\"My nose is running… I think I have a runny nose,\" Bunny sighed.","zh":"「我的鼻子開始流鼻涕了…」小兔子嘆氣。","vocab":"runny nose - 流鼻涕"},{"en":"The next morning, Bunny had a fever and a sore throat.","zh":"第二天，小兔子發燒了，還喉嚨痛。","vocab":"fever - 發燒, sore throat - 喉嚨痛"},{"en":"\"Oh no! Now I have to stay in the classroom for a whole month!\" Bunny groaned.","zh":"「不～～！現在我要在教室待整整一個月！」小兔子哀嚎。","vocab":"classroom - 教室, month - 月"},{"en":"\"Next time, I will check the weather before I go out! And I will bring an umbrella!\"","zh":"「下次我要出門前先看天氣！還要帶雨傘！」","vocab":"time - 時間"}]},{"id":13,"zh":"職業・語言・貨幣・學科・家具","en":"Jobs, Languages, Money, Subjects, Furniture","emoji":"🧑‍⚕️","items":[{"n":316,"e":"🩺","en":"doctor","zh":"醫生","pos":"名詞","sen":"The doctor is kind.","szh":"醫生很親切。"},{"n":317,"e":"🚓","en":"police","zh":"警察","pos":"名詞","sen":"The police are strong.","szh":"警察很強壯。"},{"n":318,"e":"👮","en":"officer","zh":"官員","pos":"名詞","sen":"The officer says hello.","szh":"警官說你好。"},{"n":319,"e":"💉","en":"nurse","zh":"護士","pos":"名詞","sen":"The nurse smiles.","szh":"護士微笑。"},{"n":320,"e":"💼","en":"job","zh":"工作","pos":"名詞","sen":"My job is fun.","szh":"我的工作很有趣。"},{"n":321,"e":"👨‍🏫","en":"teacher","zh":"老師","pos":"名詞","sen":"The teacher reads a book.","szh":"老師在讀書。"},{"n":322,"e":"👨‍🎓","en":"student","zh":"學生","pos":"名詞","sen":"I am a student.","szh":"我是一名學生。"},{"n":323,"e":"🈴","en":"Chinese","zh":"中文","pos":"名詞","sen":"We learn Chinese.","szh":"我們學中文。"},{"n":324,"e":"🇹🇼","en":"Taiwanese","zh":"台語","pos":"名詞","sen":"I am Taiwanese.","szh":"我是台灣人。"},{"n":325,"e":"💵","en":"dollars","zh":"美元","pos":"名詞","sen":"I have dollars.","szh":"我有美元。"},{"n":326,"e":"💰","en":"money","zh":"錢","pos":"名詞","sen":"I have some money.","szh":"我有一些錢。"},{"n":327,"e":"💲","en":"dollar","zh":"美元","pos":"名詞","sen":"One dollar is shiny.","szh":"一美元很亮。"},{"n":328,"e":"💵","en":"TWD","zh":"新台幣","pos":"名詞","sen":"I have TWD.","szh":"我有台幣。"},{"n":329,"e":"📚","en":"homework","zh":"作業","pos":"名詞","sen":"I do my homework.","szh":"我做我的作業。"},{"n":330,"e":"🎨","en":"art","zh":"藝術","pos":"名詞","sen":"I draw in art class.","szh":"我在美術課畫畫。"},{"n":331,"e":"➗","en":"math","zh":"數學","pos":"名詞","sen":"Math is easy.","szh":"數學很簡單。"},{"n":332,"e":"🎶","en":"music","zh":"音樂","pos":"名詞","sen":"I sing in music class.","szh":"我在音樂課唱歌。"},{"n":333,"e":"🔬","en":"science","zh":"科學","pos":"名詞","sen":"We look at bugs in science.","szh":"我們在科學課看蟲子。"},{"n":334,"e":"🇬🇧","en":"English","zh":"英文","pos":"名詞","sen":"English is fun.","szh":"英文很好玩。"},{"n":335,"e":"📚","en":"subject","zh":"科目","pos":"名詞","sen":"I like every subject.","szh":"我喜歡每一個科目。"},{"n":336,"e":"🤸‍♂️","en":"PE","zh":"體育","pos":"名詞","sen":"We play in PE class.","szh":"我們在體育課玩耍。"},{"n":337,"e":"⏰","en":"clock","zh":"時鐘","pos":"名詞","sen":"The clock ticks.","szh":"鐘在滴答作響。"},{"n":338,"e":"🚻","en":"bathroom","zh":"浴室","pos":"名詞","sen":"The bathroom is clean.","szh":"浴室很乾淨。"},{"n":339,"e":"🛋️","en":"living room","zh":"客廳","pos":"名詞","sen":"The living room is big.","szh":"客廳很大。"},{"n":340,"e":"🛏️","en":"bedroom","zh":"臥室","pos":"名詞","sen":"My bedroom is cozy.","szh":"我的臥室很舒適。"},{"n":341,"e":"🍳","en":"kitchen","zh":"廚房","pos":"名詞","sen":"The kitchen smells good.","szh":"廚房聞起來很好。"},{"n":342,"e":"🛏️","en":"bed","zh":"床","pos":"名詞","sen":"My bed is soft.","szh":"我的床很柔軟。"},{"n":343,"e":"🍽️","en":"dining room","zh":"餐廳","pos":"名詞","sen":"We eat in the dining room.","szh":"我們在餐廳吃飯。"},{"n":344,"e":"🪑","en":"table","zh":"桌子","pos":"名詞","sen":"The table is round.","szh":"這張桌子是圓形的。"},{"n":345,"e":"🪑","en":"chair","zh":"椅子","pos":"名詞","sen":"I sit on a chair.","szh":"我坐在椅子上。"}],"quiz":[],"cloze":[],"story":[]},{"id":14,"zh":"月份・介系詞","en":"Months & Prepositions","emoji":"📅","items":[{"n":346,"e":"📅","en":"January","zh":"1月","pos":"名詞","sen":"January is the first month.","szh":"一月是第一個月。"},{"n":347,"e":"📅","en":"February","zh":"2月","pos":"名詞","sen":"February is the shortest month.","szh":"二月是最短的月份。"},{"n":348,"e":"📅","en":"March","zh":"3月","pos":"名詞","sen":"March comes after February.","szh":"三月在二月之後。"},{"n":349,"e":"📅","en":"April","zh":"4月","pos":"名詞","sen":"April is a spring month.","szh":"四月是春天的月份。"},{"n":350,"e":"📅","en":"May","zh":"5月","pos":"名詞","sen":"May is my favorite month.","szh":"五月是我最喜歡的月份。"},{"n":351,"e":"📅","en":"June","zh":"6月","pos":"名詞","sen":"June is the start of summer.","szh":"六月是夏天的開始。"},{"n":352,"e":"📅","en":"July","zh":"7月","pos":"名詞","sen":"July is hot.","szh":"七月很熱。"},{"n":353,"e":"📅","en":"August","zh":"8月","pos":"名詞","sen":"August is the eighth month.","szh":"八月是第八個月。"},{"n":354,"e":"📅","en":"September","zh":"9月","pos":"名詞","sen":"School starts in September.","szh":"九月開學。"},{"n":355,"e":"📅","en":"October","zh":"10月","pos":"名詞","sen":"October has Halloween.","szh":"十月有萬聖節。"},{"n":356,"e":"📅","en":"November","zh":"11月","pos":"名詞","sen":"November is cool.","szh":"十一月天氣涼爽。"},{"n":357,"e":"📅","en":"December","zh":"12月","pos":"名詞","sen":"December is the last month.","szh":"十二月是最後一個月。"},{"n":358,"e":"🔤","en":"of","zh":"的","pos":"介系詞","sen":"I drink a cup of water.","szh":"我喝一杯水。"},{"n":359,"e":"➡️","en":"to","zh":"到","pos":"介系詞","sen":"I go to school.","szh":"我去上學。"},{"n":360,"e":"🔤","en":"in","zh":"在","pos":"介系詞","sen":"The cat is in the box.","szh":"貓在盒子裡。"},{"n":361,"e":"👍","en":"yes","zh":"是","pos":"副詞","sen":"Yes, I like it.","szh":"是的，我喜歡它。"},{"n":362,"e":"📍","en":"at","zh":"在","pos":"介系詞","sen":"I am at home.","szh":"我在家裡。"},{"n":363,"e":"⬇️","en":"under","zh":"在...下面","pos":"介系詞","sen":"The ball is under the table.","szh":"球在桌子下面。"},{"n":364,"e":"🤝","en":"with","zh":"和","pos":"介系詞","sen":"I am with my friend.","szh":"我和我的朋友在一起。"},{"n":365,"e":"👆","en":"these","zh":"這些","pos":"代名詞","sen":"These are my toys.","szh":"這些是我的玩具。"},{"n":366,"e":"🍪","en":"some","zh":"一些","pos":"代名詞","sen":"Some are red.","szh":"有些是紅色的。"},{"n":367,"e":"🌟","en":"every","zh":"每個","pos":"形容詞","sen":"Every child likes candy.","szh":"每個小孩都喜歡糖果。"},{"n":368,"e":"📦","en":"those","zh":"那些","pos":"代名詞","sen":"Those are my shoes.","szh":"那些是我的鞋子。"},{"n":369,"e":"📌","en":"this","zh":"這","pos":"代名詞","sen":"This is my book.","szh":"這是我的書。"},{"n":370,"e":"👉","en":"that","zh":"那","pos":"代名詞","sen":"That is a cat.","szh":"那是一隻貓。"},{"n":371,"e":"🔛","en":"on","zh":"在...上","pos":"介系詞","sen":"The book is on the shelf.","szh":"書在書架上。"},{"n":372,"e":"🤝","en":"with","zh":"與...","pos":"介系詞","sen":"I play with my friends.","szh":"我和我的朋友一起玩。"}],"quiz":[],"cloze":[],"story":[]},{"id":15,"zh":"服裝・活動","en":"Clothing & Activities","emoji":"👗","items":[{"n":373,"e":"🧥","en":"jacket","zh":"夾克","pos":"名詞","sen":"I wear my jacket.","szh":"我穿我的外套。"},{"n":374,"e":"🦺","en":"vest","zh":"背心","pos":"名詞","sen":"This is my vest.","szh":"這是我的背心。"},{"n":375,"e":"👗","en":"dress","zh":"洋裝","pos":"名詞","sen":"She likes her dress.","szh":"她喜歡她的洋裝。"},{"n":376,"e":"🧣","en":"scarf","zh":"圍巾","pos":"名詞","sen":"I have a red scarf.","szh":"我有一條紅圍巾。"},{"n":377,"e":"🎩","en":"hat","zh":"帽子","pos":"名詞","sen":"He puts on his hat.","szh":"他戴上帽子。"},{"n":378,"e":"🧢","en":"cap","zh":"帽子","pos":"名詞","sen":"I pick a blue cap.","szh":"我選一頂藍帽子。"},{"n":379,"e":"🧦","en":"socks","zh":"長襪","pos":"名詞","sen":"My socks are warm.","szh":"我的襪子很暖和。"},{"n":380,"e":"👕","en":"shirt","zh":"襯衫","pos":"名詞","sen":"I wear a shirt today.","szh":"我今天穿襯衫。"},{"n":381,"e":"🧥","en":"sweater","zh":"毛衣","pos":"名詞","sen":"My sweater is soft.","szh":"我的毛衣很柔軟。"},{"n":382,"e":"🧦","en":"sock","zh":"襪子","pos":"名詞","sen":"I like my white socks.","szh":"我喜歡我的白襪子。"},{"n":383,"e":"👟","en":"sneakers","zh":"運動鞋","pos":"名詞","sen":"I jump in my sneakers.","szh":"我穿著運動鞋跳躍。"},{"n":384,"e":"👗","en":"skirt","zh":"裙子","pos":"名詞","sen":"She spins in her skirt.","szh":"她在裙子裡轉圈。"},{"n":385,"e":"🩳","en":"raincoat","zh":"雨衣","pos":"名詞","sen":"Take your raincoat with you.","szh":"帶上你的雨衣。"},{"n":386,"e":"👞","en":"shoes","zh":"鞋","pos":"名詞","sen":"My shoes are new.","szh":"我的鞋子是新的。"},{"n":387,"e":"🛍️","en":"shopping","zh":"購物","pos":"名詞","sen":"We buy toys.","szh":"我們買玩具。"},{"n":388,"e":"🏊","en":"swimming","zh":"游泳","pos":"名詞","sen":"I swim in the pool.","szh":"我在游泳池游泳。"},{"n":389,"e":"🏕️","en":"camping","zh":"露營","pos":"名詞","sen":"We camp in a tent.","szh":"我們住在帳篷裡露營。"},{"n":390,"e":"🎣","en":"fishing","zh":"釣魚","pos":"名詞","sen":"He fishes with a rod.","szh":"他用魚竿釣魚。"},{"n":391,"e":"🏊","en":"swim","zh":"游泳","pos":"名詞","sen":"I can swim fast.","szh":"我游得很快。"},{"n":392,"e":"🏹","en":"hunting","zh":"狩獵","pos":"名詞","sen":"They hunt in the forest.","szh":"他們在森林裡打獵。"},{"n":393,"e":"🏁","en":"race","zh":"比賽","pos":"名詞","sen":"I run in a race.","szh":"我參加跑步比賽。"},{"n":394,"e":"🏃","en":"jogging","zh":"慢跑","pos":"名詞","sen":"She jogs around the park.","szh":"她在公園裡慢跑。"},{"n":395,"e":"🍖","en":"BBQ","zh":"烤肉","pos":"名詞","sen":"We cook at the BBQ.","szh":"我們在烤肉時煮東西。"},{"n":396,"e":"🏖️","en":"vacation","zh":"假期","pos":"名詞","sen":"We go on a vacation.","szh":"我們去度假。"},{"n":397,"e":"🧳","en":"trip","zh":"旅行","pos":"名詞","sen":"We take a fun trip.","szh":"我們去一個有趣的旅行。"},{"n":398,"e":"⛸️","en":"skating","zh":"溜冰","pos":"名詞","sen":"He skates on ice.","szh":"他在冰上滑冰。"},{"n":399,"e":"🃏","en":"card","zh":"卡片","pos":"名詞","sen":"I send a card to mom.","szh":"我寄卡片給媽媽。"},{"n":400,"e":"📚","en":"book","zh":"書","pos":"名詞","sen":"I read a big book.","szh":"我讀一本大書。"},{"n":401,"e":"🎫","en":"ticket","zh":"票","pos":"名詞","sen":"I get a bus ticket.","szh":"我買一張公車票。"},{"n":402,"e":"🏷️","en":"name","zh":"名字","pos":"名詞","sen":"My name is Tim.","szh":"我的名字是提姆。"},{"n":403,"e":"📝","en":"list","zh":"清單","pos":"名詞","sen":"I write a list.","szh":"我寫了一張清單。"},{"n":404,"e":"📇","en":"contact","zh":"聯絡","pos":"名詞","sen":"I call my friend.","szh":"我打電話給朋友。"}],"quiz":[],"cloze":[],"story":[]},{"id":16,"zh":"文具・時間・活動","en":"Stationery, Time & Activities","emoji":"✏️","items":[{"n":405,"e":"✏️","en":"pencil","zh":"鉛筆","pos":"名詞","sen":"I use a pencil.","szh":"我用鉛筆。"},{"n":406,"e":"🖊️","en":"pen","zh":"筆","pos":"名詞","sen":"I write with a pen.","szh":"我用筆寫字。"},{"n":407,"e":"🧽","en":"eraser","zh":"橡皮擦","pos":"名詞","sen":"I have an eraser.","szh":"我有一個橡皮擦。"},{"n":408,"e":"🥄","en":"spoon","zh":"湯匙","pos":"名詞","sen":"I eat with a spoon.","szh":"我用湯匙吃飯。"},{"n":409,"e":"✂️","en":"scissors","zh":"剪刀","pos":"名詞","sen":"I cut paper with scissors.","szh":"我用剪刀剪紙。"},{"n":410,"e":"📏","en":"ruler","zh":"尺","pos":"名詞","sen":"I measure with a ruler.","szh":"我用尺量。"},{"n":411,"e":"📅","en":"year","zh":"年","pos":"名詞","sen":"I am 5 years old.","szh":"我五歲了。"},{"n":412,"e":"📅","en":"years","zh":"年","pos":"名詞","sen":"It is a new year.","szh":"這是一個新的一年。"},{"n":413,"e":"📅","en":"Monday","zh":"星期一","pos":"名詞","sen":"Yesterday was Monday.","szh":"昨天是星期一。"},{"n":414,"e":"📅","en":"Tuesday","zh":"星期二","pos":"名詞","sen":"Today is Tuesday.","szh":"今天是星期二。"},{"n":415,"e":"📅","en":"Wednesday","zh":"星期三","pos":"名詞","sen":"We go to school on Wednesday.","szh":"我們星期三上學。"},{"n":416,"e":"📅","en":"Thursday","zh":"星期四","pos":"名詞","sen":"Tomorrow is Thursday.","szh":"明天是星期四。"},{"n":417,"e":"📅","en":"Friday","zh":"星期五","pos":"名詞","sen":"Friday is fun day!","szh":"星期五是好玩的一天！"},{"n":418,"e":"📅","en":"Saturday","zh":"星期六","pos":"名詞","sen":"We play on Saturday.","szh":"我們星期六玩耍。"},{"n":419,"e":"📅","en":"Sunday","zh":"星期日","pos":"名詞","sen":"Sunday is a rest day.","szh":"星期天是休息日。"},{"n":420,"e":"🎉","en":"weekend","zh":"週末","pos":"名詞","sen":"The weekend is here!","szh":"週末來了！"},{"n":421,"e":"🌅","en":"morning","zh":"早晨","pos":"名詞","sen":"I wake up in the morning.","szh":"我早上起床。"},{"n":422,"e":"📆","en":"today","zh":"今天","pos":"名詞","sen":"Today is a good day.","szh":"今天是好日子。"},{"n":423,"e":"📆","en":"tomorrow","zh":"明天","pos":"名詞","sen":"I will go tomorrow.","szh":"我明天會去。"},{"n":424,"e":"🕰️","en":"yesterday","zh":"昨天","pos":"名詞","sen":"Yesterday was fun.","szh":"昨天很好玩。"},{"n":425,"e":"🌙","en":"night","zh":"夜晚","pos":"名詞","sen":"We sleep at night.","szh":"我們晚上睡覺。"},{"n":426,"e":"☀️","en":"afternoon","zh":"下午","pos":"名詞","sen":"I eat lunch in the afternoon.","szh":"我下午吃午餐。"},{"n":427,"e":"📅","en":"week","zh":"週","pos":"名詞","sen":"I go to school this week.","szh":"這週我去上學。"}],"quiz":[],"cloze":[],"story":[]},{"id":17,"zh":"物品","en":"Objects","emoji":"🎒","items":[{"n":428,"e":"🌳","en":"tree","zh":"樹","pos":"名詞","sen":"There is a tree.","szh":"那裡有一棵樹。"},{"n":429,"e":"💲","en":"price","zh":"價格","pos":"名詞","sen":"What is the price?","szh":"價格是多少？"},{"n":430,"e":"📱","en":"phone","zh":"電話","pos":"名詞","sen":"She uses the phone.","szh":"她用電話。"},{"n":431,"e":"🔤","en":"word","zh":"字","pos":"名詞","sen":"Can you spell this word?","szh":"你能拼出這個字嗎？"},{"n":432,"e":"👕","en":"T-shirt","zh":"T恤","pos":"名詞","sen":"I wear a T-shirt.","szh":"我穿T恤。"},{"n":433,"e":"🎹","en":"piano","zh":"鋼琴","pos":"名詞","sen":"He plays the piano.","szh":"他彈鋼琴。"},{"n":434,"e":"🎥","en":"movie","zh":"電影","pos":"名詞","sen":"We watch a movie.","szh":"我們看電影。"},{"n":435,"e":"👓","en":"glasses","zh":"眼鏡","pos":"名詞","sen":"She wears glasses.","szh":"她戴眼鏡。"},{"n":436,"e":"⭐","en":"favorite","zh":"最喜愛的","pos":"形容詞","sen":"Blue is my favorite color.","szh":"藍色是我最喜歡的顏色。"},{"n":437,"e":"🎨","en":"color","zh":"顏色","pos":"名詞","sen":"What color do you like?","szh":"你喜歡什麼顏色？"},{"n":438,"e":"🔵","en":"circle","zh":"圓形","pos":"名詞","sen":"Draw a big circle.","szh":"畫一個大圓。"},{"n":439,"e":"👜","en":"bag","zh":"袋子","pos":"名詞","sen":"She has a bag.","szh":"她有一個袋子。"},{"n":440,"e":"🪟","en":"window","zh":"窗戶","pos":"名詞","sen":"Open the window.","szh":"打開窗戶。"},{"n":441,"e":"☂️","en":"umbrella","zh":"雨傘","pos":"名詞","sen":"Take an umbrella.","szh":"帶上雨傘。"},{"n":442,"e":"📺","en":"TV","zh":"電視","pos":"名詞","sen":"We watch TV.","szh":"我們看電視。"},{"n":443,"e":"🌳","en":"Tree","zh":"樹","pos":"名詞","sen":"There are many trees.","szh":"那裡有很多樹。"},{"n":444,"e":"🕶️","en":"sunglasses","zh":"太陽眼鏡","pos":"名詞","sen":"She wears sunglasses.","szh":"她戴太陽眼鏡。"},{"n":445,"e":"🌞","en":"sun","zh":"太陽","pos":"名詞","sen":"The sun is bright.","szh":"太陽很亮。"},{"n":446,"e":"📼","en":"recorder","zh":"錄音機","pos":"名詞","sen":"He has a recorder.","szh":"他有一個錄音機。"},{"n":447,"e":"🍲","en":"pot","zh":"鍋","pos":"名詞","sen":"The soup is in the pot.","szh":"湯在鍋裡。"},{"n":448,"e":"📄","en":"paper","zh":"紙","pos":"名詞","sen":"Write on the paper.","szh":"在紙上寫字。"},{"n":449,"e":"😷","en":"mask","zh":"口罩","pos":"名詞","sen":"Wear a mask.","szh":"戴口罩。"},{"n":450,"e":"💡","en":"light","zh":"燈","pos":"名詞","sen":"Turn off the light.","szh":"關燈。"},{"n":451,"e":"✉️","en":"letter","zh":"信","pos":"名詞","sen":"I write a letter.","szh":"我寫一封信。"},{"n":452,"e":"🪁","en":"kite","zh":"風箏","pos":"名詞","sen":"Let's fly a kite.","szh":"讓我們放風箏吧。"},{"n":453,"e":"🧤","en":"gloves","zh":"手套","pos":"名詞","sen":"Wear gloves.","szh":"戴手套。"},{"n":454,"e":"🎁","en":"gift","zh":"禮物","pos":"名詞","sen":"She gives me a gift.","szh":"她給我一份禮物。"},{"n":455,"e":"🎶","en":"flute","zh":"長笛","pos":"名詞","sen":"He plays the flute.","szh":"他吹長笛。"},{"n":456,"e":"🚩","en":"flag","zh":"旗幟","pos":"名詞","sen":"The flag is red.","szh":"旗子是紅色的。"},{"n":457,"e":"❤️","en":"feelings","zh":"感情","pos":"名詞","sen":"She talks about her feelings.","szh":"她談論她的感情。"},{"n":458,"e":"✉️","en":"envelope","zh":"信封","pos":"名詞","sen":"Put the letter in the envelope.","szh":"把信放進信封。"},{"n":459,"e":"🚪","en":"door","zh":"門","pos":"名詞","sen":"Close the door.","szh":"關門。"},{"n":460,"e":"🪆","en":"doll","zh":"玩偶","pos":"名詞","sen":"She has a doll.","szh":"她有一個玩偶。"}],"quiz":[],"cloze":[],"story":[]},{"id":18,"zh":"生活物品","en":"Things Around Us","emoji":"🖥️","items":[{"n":461,"e":"🖥️","en":"desk","zh":"書桌","pos":"名詞","sen":"He sits at his desk.","szh":"他坐在書桌前。"},{"n":462,"e":"🦠","en":"COVID-19","zh":"新冠肺炎","pos":"名詞","sen":"COVID-19 is a virus.","szh":"新冠肺炎是一種病毒。"},{"n":463,"e":"🏫","en":"class","zh":"班級","pos":"名詞","sen":"We are in class.","szh":"我們在上課。"},{"n":464,"e":"📦","en":"box","zh":"盒子","pos":"名詞","sen":"The box is on the table.","szh":"盒子在桌上。"},{"n":465,"e":"🍼","en":"bottle","zh":"瓶子","pos":"名詞","sen":"This is a water bottle.","szh":"這是一個水瓶。"},{"n":466,"e":"🔔","en":"bell","zh":"鈴","pos":"名詞","sen":"The bell rings.","szh":"鈴響了。"},{"n":467,"e":"⚽","en":"ball","zh":"球","pos":"名詞","sen":"They play with the ball.","szh":"他們玩球。"},{"n":468,"e":"🧱","en":"wall","zh":"牆","pos":"名詞","sen":"The wall is white.","szh":"牆是白色的。"},{"n":469,"e":"🎻","en":"violin","zh":"小提琴","pos":"名詞","sen":"She plays the violin.","szh":"她拉小提琴。"},{"n":470,"e":"🧸","en":"toy","zh":"玩具","pos":"名詞","sen":"He has a new toy.","szh":"他有一個新玩具。"},{"n":471,"e":"🧻","en":"towel","zh":"毛巾","pos":"名詞","sen":"Use a towel to dry your hands.","szh":"用毛巾擦手。"},{"n":472,"e":"🚰","en":"tap","zh":"水龍頭","pos":"名詞","sen":"Turn off the tap.","szh":"關掉水龍頭。"},{"n":473,"e":"🪜","en":"step","zh":"步驟","pos":"名詞","sen":"Take one step.","szh":"邁一步。"},{"n":474,"e":"⛄","en":"snowman","zh":"雪人","pos":"名詞","sen":"We make a snowman.","szh":"我們做一個雪人。"},{"n":475,"e":"🌊","en":"seawater","zh":"海水","pos":"名詞","sen":"Seawater is salty.","szh":"海水是鹹的。"},{"n":476,"e":"💺","en":"seat","zh":"座位","pos":"名詞","sen":"This is your seat.","szh":"這是你的座位。"},{"n":477,"e":"☔","en":"raincoat","zh":"雨衣","pos":"名詞","sen":"Wear a raincoat.","szh":"穿雨衣。"},{"n":478,"e":"🖼️","en":"picture","zh":"圖片","pos":"名詞","sen":"I draw a picture.","szh":"我畫了一幅畫。"},{"n":479,"e":"👥","en":"people","zh":"人們","pos":"名詞","sen":"Many people are here.","szh":"這裡有很多人。"},{"n":480,"e":"🌿","en":"pea","zh":"豌豆","pos":"名詞","sen":"I like peas.","szh":"我喜歡豌豆。"},{"n":481,"e":"⚪","en":"pearl","zh":"珍珠","pos":"名詞","sen":"The necklace has a pearl.","szh":"項鍊上有一顆珍珠。"},{"n":482,"e":"🚗","en":"car","zh":"汽車","pos":"名詞","sen":"My dad drives a car.","szh":"我爸爸開車。"},{"n":483,"e":"🖊️","en":"marker","zh":"標記筆","pos":"名詞","sen":"She has a marker.","szh":"她有一支標記筆。"},{"n":484,"e":"🔑","en":"key","zh":"鑰匙","pos":"名詞","sen":"I have a key.","szh":"我有一把鑰匙。"},{"n":485,"e":"🧥","en":"coat","zh":"外套","pos":"名詞","sen":"She wears a coat.","szh":"她穿著外套。"},{"n":486,"e":"👖","en":"pants","zh":"褲子","pos":"名詞","sen":"He wears pants.","szh":"他穿著褲子。"},{"n":487,"e":"🧦","en":"socks","zh":"襪子","pos":"名詞","sen":"I put on socks.","szh":"我穿上襪子。"},{"n":488,"e":"🤖","en":"robot","zh":"機器人","pos":"名詞","sen":"The robot is small.","szh":"這個機器人很小。"},{"n":489,"e":"📧","en":"mail","zh":"郵件","pos":"名詞","sen":"I get mail.","szh":"我收到郵件。"},{"n":490,"e":"📸","en":"photo","zh":"照片","pos":"名詞","sen":"This is a photo of my family.","szh":"這是我的家庭照片。"},{"n":491,"e":"🪟","en":"window","zh":"窗戶","pos":"名詞","sen":"Open the window.","szh":"打開窗戶。"},{"n":492,"e":"📺","en":"television","zh":"電視","pos":"名詞","sen":"We watch television.","szh":"我們看電視。"},{"n":493,"e":"💻","en":"computer","zh":"電腦","pos":"名詞","sen":"I use a computer.","szh":"我使用電腦。"},{"n":494,"e":"🖱️","en":"mouse","zh":"滑鼠","pos":"名詞","sen":"The mouse is on the desk.","szh":"滑鼠在桌子上。"},{"n":495,"e":"🌐","en":"internet","zh":"網際網路","pos":"名詞","sen":"We use the internet.","szh":"我們使用網際網路。"},{"n":496,"e":"📱","en":"cellphone","zh":"手機","pos":"名詞","sen":"She has a cellphone.","szh":"她有一部手機。"},{"n":497,"e":"🏠","en":"house","zh":"房子","pos":"名詞","sen":"This is my house.","szh":"這是我的房子。"}],"quiz":[],"cloze":[],"story":[]},{"id":19,"zh":"運動・顏色・食物","en":"Sports, Colors & Food","emoji":"⚽","items":[{"n":498,"e":"➕","en":"and","zh":"和","pos":"名詞","sen":"I like apples and oranges.","szh":"我喜歡蘋果和橙子。"},{"n":499,"e":"🔄","en":"or","zh":"或","pos":"連接詞","sen":"Do you want tea or juice?","szh":"你想要茶還是果汁？"},{"n":500,"e":"🏀","en":"basketball","zh":"籃球","pos":"連接詞","sen":"We play basketball.","szh":"我們打籃球。"},{"n":501,"e":"⚾","en":"baseball","zh":"棒球","pos":"名詞","sen":"They play baseball.","szh":"他們打棒球。"},{"n":502,"e":"🎾","en":"tennis","zh":"網球","pos":"名詞","sen":"She plays tennis.","szh":"她打網球。"},{"n":503,"e":"🎶","en":"songs","zh":"歌曲","pos":"名詞","sen":"We sing songs.","szh":"我們唱歌。"},{"n":504,"e":"🎵","en":"song","zh":"歌曲","pos":"名詞","sen":"This is my favorite song.","szh":"這是我最喜歡的歌。"},{"n":505,"e":"🔴","en":"red","zh":"紅色","pos":"名詞","sen":"The apple is red.","szh":"蘋果是紅色的。"},{"n":506,"e":"🟢","en":"green","zh":"綠色","pos":"形容詞","sen":"","szh":""},{"n":507,"e":"🔵","en":"blue","zh":"藍色","pos":"形容詞","sen":"The sky is blue.","szh":"天空是藍色的。"},{"n":508,"e":"🟡","en":"yellow","zh":"黃色","pos":"形容詞","sen":"The sun is yellow.","szh":"太陽是黃色的。"},{"n":509,"e":"⚪","en":"white","zh":"白色","pos":"形容詞","sen":"The snow is white.","szh":"雪是白色的。"},{"n":510,"e":"🎀","en":"pink","zh":"粉色","pos":"形容詞","sen":"The flower is pink.","szh":"花是粉色的。"},{"n":511,"e":"⚫","en":"black","zh":"黑色","pos":"形容詞","sen":"The cat is black.","szh":"貓是黑色的。"},{"n":512,"e":"🟣","en":"purple","zh":"紫色","pos":"形容詞","sen":"The grape is purple.","szh":"葡萄是紫色的。"},{"n":513,"e":"🍚","en":"rice","zh":"米","pos":"名詞","sen":"I eat rice.","szh":"我吃米飯。"},{"n":514,"e":"🍦","en":"cream","zh":"奶油","pos":"名詞","sen":"I like cream on my cake.","szh":"我喜歡蛋糕上的奶油。"},{"n":515,"e":"🥚","en":"egg","zh":"蛋","pos":"名詞","sen":"She cooks an egg.","szh":"她煮了一個蛋。"},{"n":516,"e":"🍔","en":"hamburger","zh":"漢堡","pos":"名詞","sen":"He eats a hamburger.","szh":"他吃漢堡。"},{"n":517,"e":"🎂","en":"cake","zh":"蛋糕","pos":"名詞","sen":"We have cake for dessert.","szh":"我們有蛋糕作為甜點。"},{"n":518,"e":"🍎","en":"apple","zh":"蘋果","pos":"名詞","sen":"An apple a day keeps the doctor away.","szh":"一天一蘋果，醫生遠離我。"},{"n":519,"e":"🍜","en":"noodles","zh":"麵條","pos":"名詞","sen":"She likes noodles.","szh":"她喜歡麵條。"},{"n":520,"e":"🐟","en":"fish","zh":"魚","pos":"名詞","sen":"We eat fish for dinner.","szh":"我們晚餐吃魚。"},{"n":521,"e":"🥟","en":"dumplings","zh":"餃子","pos":"名詞","sen":"I love dumplings.","szh":"我喜歡餃子。"},{"n":522,"e":"🍗","en":"chicken","zh":"雞肉","pos":"名詞","sen":"He eats chicken.","szh":"他吃雞肉。"}],"quiz":[],"cloze":[],"story":[]},{"id":20,"zh":"食物","en":"Food","emoji":"🍕","items":[{"n":523,"e":"🥗","en":"salad","zh":"沙拉","pos":"名詞","sen":"She makes a salad.","szh":"她做沙拉。"},{"n":524,"e":"🍊","en":"orange","zh":"橘子","pos":"名詞","sen":"The orange is sweet.","szh":"橘子是甜的。"},{"n":525,"e":"🍋","en":"lemon","zh":"檸檬","pos":"名詞","sen":"Lemons are sour.","szh":"檸檬是酸的。"},{"n":526,"e":"🍈","en":"pomelo","zh":"柚子","pos":"名詞","sen":"We eat pomelos during Moon Festival.","szh":"我們在中秋節吃柚子。"},{"n":527,"e":"🥧","en":"pie","zh":"派","pos":"名詞","sen":"Apple pie is delicious.","szh":"蘋果派很好吃。"},{"n":528,"e":"🍪","en":"cookie","zh":"餅乾","pos":"名詞","sen":"I bake cookies.","szh":"我烤餅乾。"},{"n":529,"e":"🍲","en":"soup","zh":"湯","pos":"名詞","sen":"We have soup for lunch.","szh":"我們午餐吃湯。"},{"n":530,"e":"🥔","en":"potato","zh":"馬鈴薯","pos":"名詞","sen":"Potatoes are tasty.","szh":"馬鈴薯很好吃。"},{"n":531,"e":"🍕","en":"pizza","zh":"披薩","pos":"名詞","sen":"Pizza is my favorite food.","szh":"披薩是我最喜歡的食物。"},{"n":532,"e":"🍈","en":"papaya","zh":"木瓜","pos":"名詞","sen":"Papaya is a tropical fruit.","szh":"木瓜是一種熱帶水果。"},{"n":533,"e":"🍐","en":"guava","zh":"番石榴","pos":"名詞","sen":"Guava is rich in vitamin C.","szh":"番石榴富含維生素C。"},{"n":534,"e":"🍇","en":"grape","zh":"葡萄","pos":"名詞","sen":"Grapes can be green or purple.","szh":"葡萄可以是綠色或紫色的。"},{"n":535,"e":"🍽️","en":"food","zh":"食物","pos":"名詞","sen":"We need food to live.","szh":"我們需要食物來生存。"},{"n":536,"e":"🌸","en":"flower","zh":"花","pos":"名詞","sen":"The flower smells nice.","szh":"花聞起來很香。"},{"n":537,"e":"🍫","en":"chocolate","zh":"巧克力","pos":"名詞","sen":"I love chocolate.","szh":"我愛巧克力。"},{"n":538,"e":"🧀","en":"cheese","zh":"乳酪","pos":"名詞","sen":"Cheese is made from milk.","szh":"乳酪是用牛奶製成的。"},{"n":539,"e":"🍬","en":"candy","zh":"糖果","pos":"名詞","sen":"Kids like candy.","szh":"孩子們喜歡糖果。"},{"n":540,"e":"🍞","en":"bread","zh":"麵包","pos":"名詞","sen":"I eat bread for breakfast.","szh":"我早餐吃麵包。"},{"n":541,"e":"🍌","en":"banana","zh":"香蕉","pos":"名詞","sen":"Bananas are yellow.","szh":"香蕉是黃色的。"},{"n":542,"e":"🍙","en":"zongzi","zh":"粽子","pos":"名詞","sen":"We eat zongzi during Dragon Boat Festival.","szh":"我們在端午節吃粽子。"},{"n":543,"e":"🍉","en":"watermelon","zh":"西瓜","pos":"名詞","sen":"Watermelon is refreshing.","szh":"西瓜很解渴。"},{"n":544,"e":"🍅","en":"tomato","zh":"番茄","pos":"名詞","sen":"Tomatoes are red.","szh":"番茄是紅色的。"},{"n":545,"e":"🍓","en":"strawberry","zh":"草莓","pos":"名詞","sen":"Strawberries are sweet.","szh":"草莓是甜的。"},{"n":546,"e":"🍍","en":"pineapple","zh":"鳳梨","pos":"名詞","sen":"Pineapple is juicy.","szh":"鳳梨很多汁。"},{"n":547,"e":"🌶️","en":"pepper","zh":"辣椒","pos":"名詞","sen":"Peppers can be spicy.","szh":"辣椒可以很辣。"},{"n":548,"e":"🍐","en":"pear","zh":"梨","pos":"名詞","sen":"Pears are juicy and sweet.","szh":"梨多汁且甜。"},{"n":549,"e":"🍑","en":"peach","zh":"桃","pos":"名詞","sen":"Peaches are soft.","szh":"桃子很軟。"},{"n":550,"e":"🍉","en":"fruit","zh":"水果","pos":"名詞","sen":"I eat fruit every day.","szh":"我每天吃水果。"},{"n":551,"e":"🥕","en":"carrot","zh":"胡蘿蔔","pos":"名詞","sen":"Carrots are good for your eyes.","szh":"胡蘿蔔對眼睛有好處。"},{"n":552,"e":"🌹","en":"carnation","zh":"康乃馨","pos":"名詞","sen":"We give carnations on Mother's Day.","szh":"我們在母親節送康乃馨。"},{"n":553,"e":"🥩","en":"beef","zh":"牛肉","pos":"名詞","sen":"Beef is rich in protein.","szh":"牛肉富含蛋白質。"},{"n":554,"e":"🥦","en":"vegetable","zh":"蔬菜","pos":"名詞","sen":"Eat your vegetables.","szh":"吃你的蔬菜。"},{"n":555,"e":"🦃","en":"turkey","zh":"火雞","pos":"名詞","sen":"We eat turkey on Thanksgiving.","szh":"我們在感恩節吃火雞。"},{"n":556,"e":"🍣","en":"sushi","zh":"壽司","pos":"名詞","sen":"Sushi is a Japanese dish.","szh":"壽司是日本料理。"},{"n":557,"e":"🥩","en":"steak","zh":"牛排","pos":"名詞","sen":"I like my steak well-done.","szh":"我喜歡全熟的牛排。"},{"n":558,"e":"🌱","en":"soy","zh":"黃豆","pos":"名詞","sen":"Soy is used to make tofu.","szh":"黃豆用來做豆腐。"},{"n":559,"e":"🍤","en":"shrimp","zh":"蝦","pos":"名詞","sen":"Shrimp is a type of seafood.","szh":"蝦是一種海鮮。"},{"n":560,"e":"🥪","en":"sandwich","zh":"三明治","pos":"名詞","sen":"I have a sandwich for lunch.","szh":"我午餐吃三明治。"}],"quiz":[],"cloze":[],"story":[]},{"id":21,"zh":"食物與飲料","en":"Food & Drinks","emoji":"🧃","items":[{"n":561,"e":"🧂","en":"salty","zh":"鹹的","pos":"形容詞","sen":"The chips are salty.","szh":"薯片是鹹的。"},{"n":562,"e":"🍖","en":"roast","zh":"烤的","pos":"形容詞","sen":"We eat roast chicken.","szh":"我們吃烤雞。"},{"n":563,"e":"🍮","en":"pudding","zh":"布丁","pos":"名詞","sen":"Pudding is a soft dessert.","szh":"布丁是一種軟甜點。"},{"n":564,"e":"🍖","en":"pork","zh":"豬肉","pos":"名詞","sen":"Pork comes from pigs.","szh":"豬肉來自豬。"},{"n":565,"e":"🍦","en":"ice cream","zh":"冰淇淋","pos":"名詞","sen":"I love ice cream.","szh":"我愛冰淇淋。"},{"n":566,"e":"🍲","en":"hot pot","zh":"火鍋","pos":"名詞","sen":"We eat hot pot in winter.","szh":"我們在冬天吃火鍋。"},{"n":567,"e":"🎋","en":"rice dumpling","zh":"粽子","pos":"名詞","sen":"Rice dumplings are for Dragon Boat Festival.","szh":"粽子是端午節吃的。"},{"n":568,"e":"🍡","en":"sweet dumpling","zh":"湯圓","pos":"名詞","sen":"We eat sweet dumplings on Lantern Festival.","szh":"我們在元宵節吃湯圓。"},{"n":569,"e":"🥮","en":"mooncake","zh":"月餅","pos":"名詞","sen":"We eat mooncakes during Moon Festival.","szh":"我們在中秋節吃月餅。"},{"n":570,"e":"🍚","en":"rice cake","zh":"年糕","pos":"名詞","sen":"Rice cake is a traditional food.","szh":"年糕是一種傳統食物。"},{"n":571,"e":"🥤","en":"juice","zh":"果汁","pos":"名詞","sen":"I drink orange juice.","szh":"我喝橙汁。"},{"n":572,"e":"🧊","en":"ice","zh":"冰","pos":"名詞","sen":"The drink has ice.","szh":"飲料裡有冰。"},{"n":573,"e":"💧","en":"water","zh":"水","pos":"名詞","sen":"Water is important for life.","szh":"水對生命很重要。"},{"n":574,"e":"🥛","en":"milk","zh":"牛奶","pos":"名詞","sen":"I drink milk every morning.","szh":"我每天早上喝牛奶。"},{"n":575,"e":"🥤","en":"soda","zh":"汽水","pos":"名詞","sen":"She likes soda.","szh":"她喜歡汽水。"},{"n":576,"e":"🍵","en":"tea","zh":"茶","pos":"名詞","sen":"Tea is a popular drink.","szh":"茶是一種流行的飲品。"},{"n":577,"e":"☕","en":"coffee","zh":"咖啡","pos":"名詞","sen":"Adults drink coffee.","szh":"大人喝咖啡。"},{"n":578,"e":"🍽️","en":"dinner","zh":"晚餐","pos":"名詞","sen":"We eat dinner at six.","szh":"我們六點吃晚餐。"},{"n":579,"e":"🍱","en":"lunch","zh":"午餐","pos":"名詞","sen":"What do you have for lunch?","szh":"你午餐吃什麼？"},{"n":580,"e":"🥐","en":"breakfast","zh":"早餐","pos":"名詞","sen":"I eat cereal for breakfast.","szh":"我早餐吃麥片。"}],"quiz":[],"cloze":[],"story":[]},{"id":22,"zh":"動詞三","en":"Verbs 3","emoji":"✍️","items":[{"n":581,"e":"🏠","en":"have","zh":"有","pos":"","sen":"She has a dog.","szh":"她有一隻狗。"},{"n":582,"e":"📋","en":"do","zh":"做","pos":"","sen":"He does his homework.","szh":"他做功課。"},{"n":583,"e":"📞","en":"call","zh":"打電話","pos":"","sen":"They call a friend.","szh":"他們打電話給朋友。"},{"n":584,"e":"🔵","en":"are","zh":"是","pos":"","sen":"We are happy.","szh":"我們很快樂。"},{"n":585,"e":"❤️","en":"want","zh":"想要","pos":"","sen":"I want a toy.","szh":"我想要一個玩具。"},{"n":586,"e":"🤲","en":"take","zh":"拿","pos":"","sen":"She takes a book.","szh":"她拿一本書。"},{"n":587,"e":"🎨","en":"paint","zh":"畫","pos":"","sen":"He paints a picture.","szh":"他畫一幅畫。"},{"n":588,"e":"🛠️","en":"make","zh":"做","pos":"","sen":"They make a cake.","szh":"他們做蛋糕。"},{"n":589,"e":"🎁","en":"give","zh":"給","pos":"","sen":"We give a gift.","szh":"我們送禮物。"},{"n":590,"e":"🎄","en":"decorate","zh":"裝飾","pos":"","sen":"I decorate the room.","szh":"我裝飾房間。"},{"n":591,"e":"🛠️","en":"works","zh":"工作","pos":"","sen":"Dad works at a bank.","szh":"爸爸在銀行工作。"},{"n":592,"e":"📚","en":"study","zh":"學習","pos":"","sen":"They study English.","szh":"他們學習英語。"},{"n":593,"e":"🚀","en":"start","zh":"開始","pos":"","sen":"We start the game.","szh":"我們開始遊戲。"},{"n":594,"e":"🛌","en":"sleep","zh":"睡覺","pos":"","sen":"He sleeps at 9 PM.","szh":"他晚上9點睡覺。"},{"n":595,"e":"🪑","en":"sit","zh":"坐","pos":"","sen":"Please sit here.","szh":"請坐這裡。"},{"n":596,"e":"📤","en":"send","zh":"送","pos":"","sen":"I send a letter.","szh":"我寄信。"},{"n":597,"e":"🗣️","en":"say","zh":"說","pos":"","sen":"She says hello.","szh":"她說你好。"},{"n":598,"e":"🏋️","en":"raise","zh":"舉","pos":"","sen":"He raises his hand.","szh":"他舉手。"},{"n":599,"e":"🙏","en":"please","zh":"請","pos":"","sen":"Please help me.","szh":"請幫我。"},{"n":600,"e":"🗓️","en":"plan","zh":"計劃","pos":"","sen":"We plan a trip.","szh":"我們計劃旅行。"},{"n":601,"e":"😴","en":"nap","zh":"小睡","pos":"","sen":"The baby naps in the afternoon.","szh":"嬰兒下午小睡。"},{"n":602,"e":"🔄","en":"mix","zh":"混合","pos":"","sen":"She mixes colors.","szh":"她混合顏色。"},{"n":603,"e":"👀","en":"look","zh":"看","pos":"","sen":"They look at the sky.","szh":"他們看天空。"},{"n":604,"e":"❤️","en":"like","zh":"喜歡","pos":"","sen":"I like apples.","szh":"我喜歡蘋果。"},{"n":605,"e":"🧠","en":"know","zh":"知道","pos":"","sen":"He knows the answer.","szh":"他知道答案。"},{"n":606,"e":"🔒","en":"keep","zh":"保持","pos":"","sen":"We keep the room clean.","szh":"我們保持房間整潔。"},{"n":607,"e":"🤸‍♂️","en":"jump","zh":"跳","pos":"","sen":"She jumps high.","szh":"她跳得很高。"},{"n":608,"e":"🏹","en":"hunt","zh":"狩獵","pos":"","sen":"They hunt in the woods.","szh":"他們在森林裡狩獵。"},{"n":609,"e":"🚶‍♂️","en":"going","zh":"去","pos":"","sen":"I am going home.","szh":"我要回家。"},{"n":610,"e":"😊","en":"feel","zh":"感覺","pos":"","sen":"She feels happy.","szh":"她感到快樂。"}],"quiz":[],"cloze":[],"story":[]},{"id":23,"zh":"動詞四","en":"Verbs 4","emoji":"🛍️","items":[{"n":611,"e":"🎨","en":"dye","zh":"染","pos":"","sen":"He dyes his hair.","szh":"他染頭髮。"},{"n":612,"e":"😢","en":"cry","zh":"哭","pos":"","sen":"The baby cries.","szh":"嬰兒哭泣。"},{"n":613,"e":"🛍️","en":"buy","zh":"買","pos":"","sen":"We buy toys.","szh":"我們買玩具。"},{"n":614,"e":"🤝","en":"borrow","zh":"借","pos":"","sen":"I borrow a book.","szh":"我借一本書。"},{"n":615,"e":"👗","en":"wear","zh":"穿","pos":"","sen":"She wears a hat.","szh":"她戴帽子。"},{"n":616,"e":"🔄","en":"turn","zh":"轉","pos":"","sen":"He turns left.","szh":"他向左轉。"},{"n":617,"e":"🗑️","en":"throw","zh":"丟","pos":"","sen":"They throw the ball.","szh":"他們丟球。"},{"n":618,"e":"💭","en":"thought","zh":"想","pos":"","sen":"I thought about it.","szh":"我想過了。"},{"n":619,"e":"🗣️","en":"tell","zh":"告訴","pos":"","sen":"He tells a story.","szh":"他講故事。"},{"n":620,"e":"🍰","en":"taste","zh":"嘗","pos":"","sen":"She tastes the soup.","szh":"她嘗湯。"},{"n":621,"e":"🗣️","en":"talk","zh":"說話","pos":"","sen":"We talk to friends.","szh":"我們和朋友說話。"},{"n":622,"e":"🧍‍♂️","en":"stand","zh":"站","pos":"","sen":"They stand up.","szh":"他們站起來。"},{"n":623,"e":"🔠","en":"spell","zh":"拼","pos":"","sen":"I spell my name.","szh":"我拼寫我的名字。"},{"n":624,"e":"🗣️","en":"speak","zh":"說","pos":"","sen":"She speaks English.","szh":"她說英語。"},{"n":625,"e":"👃","en":"smell","zh":"聞","pos":"","sen":"He smells the flower.","szh":"他聞花。"},{"n":626,"e":"👁️","en":"show","zh":"展示","pos":"","sen":"They show their art.","szh":"他們展示藝術品。"},{"n":627,"e":"🏪","en":"sell","zh":"賣","pos":"","sen":"We sell fruit.","szh":"我們賣水果。"},{"n":628,"e":"🔍","en":"seek","zh":"尋找","pos":"","sen":"He seeks help.","szh":"他尋求幫助。"},{"n":629,"e":"🚣","en":"row","zh":"划船","pos":"","sen":"They row a boat.","szh":"他們划船。"}],"quiz":[],"cloze":[],"story":[]},{"id":24,"zh":"副詞・助動詞・片語","en":"Adverbs, Auxiliary Verbs & Phrases","emoji":"🚀","items":[{"n":630,"e":"🚫","en":"not","zh":"不","pos":"副詞","sen":"I am not happy.","szh":"我不開心。"},{"n":631,"e":"✅","en":"true","zh":"真實的","pos":"形容詞","sen":"That is true.","szh":"那是真的。"},{"n":632,"e":"❌","en":"no","zh":"不是","pos":"副詞","sen":"No, I don't like it.","szh":"不，我不喜歡。"},{"n":633,"e":"⬆️","en":"up","zh":"向上","pos":"副詞","sen":"The sun is up.","szh":"太陽在上面。"},{"n":634,"e":"➕","en":"too","zh":"太","pos":"副詞","sen":"It is too hot.","szh":"天氣太熱了。"},{"n":635,"e":"⏭️","en":"next","zh":"下一個","pos":"形容詞","sen":"Next week is my birthday.","szh":"下週是我的生日。"},{"n":636,"e":"📏","en":"much","zh":"多","pos":"形容詞","sen":"I have too much homework.","szh":"我有太多功課。"},{"n":637,"e":"🏠","en":"here","zh":"這裡","pos":"副詞","sen":"I am here.","szh":"我在這裡。"},{"n":638,"e":"📅","en":"weekly","zh":"每週","pos":"副詞","sen":"We have a weekly meeting.","szh":"我們有每週的會議。"},{"n":639,"e":"🔄","en":"usually","zh":"通常","pos":"副詞","sen":"I usually eat breakfast.","szh":"我通常吃早餐。"},{"n":640,"e":"➕","en":"total","zh":"總共","pos":"名詞","sen":"The total is ten dollars.","szh":"總共是十元。"},{"n":641,"e":"✅","en":"right","zh":"右邊","pos":"形容詞","sen":"You are right.","szh":"你是對的。"},{"n":642,"e":"👍","en":"okay","zh":"好的","pos":"形容詞","sen":"It's okay to go.","szh":"可以去。"},{"n":643,"e":"⬇️","en":"down","zh":"向下","pos":"副詞","sen":"The ball falls down.","szh":"球掉下來了。"},{"n":644,"e":"👍","en":"well","zh":"好的","pos":"副詞","sen":"I am feeling well.","szh":"我感覺很好。"},{"n":645,"e":"🔥","en":"very","zh":"非常","pos":"副詞","sen":"I am very tired.","szh":"我很累。"},{"n":646,"e":"🔝","en":"top","zh":"頂部","pos":"名詞","sen":"The top of the mountain.","szh":"山頂。"},{"n":647,"e":"🤝","en":"together","zh":"一起","pos":"副詞","sen":"We work together.","szh":"我們一起工作。"},{"n":648,"e":"📍","en":"there","zh":"那裡","pos":"副詞","sen":"There is a cat.","szh":"那裡有一隻貓。"},{"n":649,"e":"⏩","en":"then","zh":"然後","pos":"副詞","sen":"First read, then write.","szh":"先讀書，然後寫字。"},{"n":650,"e":"✔️","en":"sure","zh":"確定","pos":"形容詞","sen":"Are you sure?","szh":"你確定嗎？"},{"n":651,"e":"🙏","en":"sorry","zh":"抱歉","pos":"形容詞","sen":"I am sorry.","szh":"對不起。"},{"n":652,"e":"🔜","en":"soon","zh":"很快","pos":"副詞","sen":"I will come soon.","szh":"我很快就來。"},{"n":653,"e":"⏱️","en":"sometimes","zh":"有時候","pos":"副詞","sen":"I sometimes play games.","szh":"我有時候玩遊戲。"},{"n":654,"e":"🔲","en":"quite","zh":"相當","pos":"副詞","sen":"It is quite cold.","szh":"天氣很冷。"},{"n":655,"e":"⏰","en":"now","zh":"現在","pos":"副詞","sen":"I am eating now.","szh":"我現在在吃東西。"},{"n":656,"e":"❓","en":"Maybe","zh":"也許","pos":"副詞","sen":"Maybe we can go.","szh":"也許我們可以去。"},{"n":657,"e":"1️⃣","en":"only","zh":"只有","pos":"副詞","sen":"I only have one.","szh":"我只有一個。"},{"n":658,"e":"📅","en":"every day","zh":"每天","pos":"副詞","sen":"I exercise every day.","szh":"我每天運動。"},{"n":659,"e":"🏡","en":"at home","zh":"在家","pos":"片語","sen":"I am at home.","szh":"我在家。"},{"n":660,"e":"🔁","en":"again","zh":"再次","pos":"副詞","sen":"Try again.","szh":"再試一次。"},{"n":661,"e":"🔤","en":"am","zh":"是","pos":"動詞","sen":"I am a student.","szh":"我是一個學生。"}],"quiz":[],"cloze":[],"story":[]},{"id":25,"zh":"疑問句・句型・教室用語","en":"Questions, Sentences & Classroom Phrases","emoji":"❓","items":[{"n":662,"e":"❓","en":"what","zh":"什麼","pos":"疑問詞","sen":"What is your name?","szh":"你的名字是什麼？"},{"n":663,"e":"❓","en":"who","zh":"誰","pos":"疑問詞","sen":"Who is she?","szh":"她是誰？"},{"n":664,"e":"📍","en":"where","zh":"哪裡","pos":"疑問詞","sen":"Where is the book?","szh":"書在哪裡？"},{"n":665,"e":"❓","en":"how","zh":"如何","pos":"疑問詞","sen":"How do you do that?","szh":"你怎麼做那件事？"},{"n":666,"e":"❓","en":"why","zh":"為什麼","pos":"疑問詞","sen":"Why is the sky blue?","szh":"為什麼天空是藍色的？"},{"n":667,"e":"❓","en":"which","zh":"哪一個","pos":"疑問詞","sen":"Which one do you like?","szh":"你喜歡哪一個？"},{"n":668,"e":"📅","en":"when","zh":"何時","pos":"疑問詞","sen":"When is your birthday?","szh":"你的生日是什麼時候？"},{"n":669,"e":"👏","en":"stand up.","zh":"站起來","pos":"句型","sen":"Please stand up.","szh":"請站起來。"},{"n":670,"e":"👏","en":"sit down.","zh":"坐下","pos":"句型","sen":"Please sit down.","szh":"請坐下。"},{"n":671,"e":"👋","en":"Raise your hand.","zh":"舉手","pos":"句型","sen":"Raise your hand if you know.","szh":"如果你知道答案，請舉手。"},{"n":672,"e":"👋","en":"Listen carefully.","zh":"仔細聽","pos":"句型","sen":"Listen carefully to the teacher.","szh":"仔細聽老師說。"},{"n":673,"e":"🚶","en":"Line up.","zh":"排隊","pos":"句型","sen":"Let's line up quietly.","szh":"我們安靜排隊。"},{"n":674,"e":"👀","en":"Look at the board.","zh":"看黑板","pos":"句型","sen":"Look at the board, please.","szh":"請看黑板。"},{"n":675,"e":"📚","en":"Open your book.","zh":"打開書","pos":"句型","sen":"Open your book to page 5.","szh":"打開書的第五頁。"},{"n":676,"e":"📚","en":"Close your book.","zh":"合上書","pos":"句型","sen":"Close your book now.","szh":"現在合上書。"},{"n":677,"e":"🤫","en":"Be quiet.","zh":"安靜","pos":"句型","sen":"Be quiet, please.","szh":"請安靜。"},{"n":678,"e":"🚶","en":"Come here.","zh":"過來","pos":"句型","sen":"Come here, please.","szh":"請過來。"},{"n":679,"e":"📅","en":"Today is...","zh":"今天是...","pos":"句型","sen":"Today is Monday.","szh":"今天是星期一。"},{"n":680,"e":"👏","en":"Clap your hands.","zh":"拍手","pos":"句型","sen":"Clap your hands with me.","szh":"跟我一起拍手。"},{"n":681,"e":"🖍️","en":"Color the picture.","zh":"塗顏色","pos":"句型","sen":"Color the picture with your crayons.","szh":"用蠟筆給圖片上色。"},{"n":682,"e":"✏️","en":"Write your name.","zh":"寫下你的名字","pos":"句型","sen":"Write your name on the paper.","szh":"在紙上寫下你的名字。"},{"n":683,"e":"🌞","en":"Good morning!","zh":"早安","pos":"感嘆詞","sen":"Good morning, everyone!","szh":"大家早安！"},{"n":684,"e":"🌛","en":"Good night!","zh":"晚安","pos":"感嘆詞","sen":"Good night, sleep tight!","szh":"晚安，好好睡覺！"},{"n":685,"e":"🕒","en":"What time is it?","zh":"幾點了？","pos":"疑問詞","sen":"What time is the game?","szh":"比賽幾點開始？"},{"n":686,"e":"🚪","en":"Open the door.","zh":"打開門","pos":"句型","sen":"Open the door slowly.","szh":"慢慢打開門。"},{"n":687,"e":"🚪","en":"Close the door.","zh":"關上門","pos":"句型","sen":"Please close the door quietly.","szh":"請安靜關上門。"},{"n":688,"e":"🎨","en":"Draw a picture.","zh":"畫一幅畫","pos":"句型","sen":"Draw a picture of your family.","szh":"畫一幅你的家庭畫。"},{"n":689,"e":"🍎","en":"Who wants...?","zh":"誰想要...?","pos":"疑問詞","sen":"Who wants an apple?","szh":"誰想要蘋果？"},{"n":690,"e":"📦","en":"Put it away.","zh":"收好","pos":"句型","sen":"Put your toys away.","szh":"把玩具收好。"},{"n":691,"e":"💧","en":"Wash your hands.","zh":"洗手","pos":"句型","sen":"Wash your hands before eating.","szh":"吃飯前洗手。"},{"n":692,"e":"📖","en":"Read a book.","zh":"讀書","pos":"句型","sen":"Let's read a storybook.","szh":"我們來讀一本故事書。"},{"n":693,"e":"🌟","en":"good job!","zh":"做得好！","pos":"感嘆詞","sen":"You did a good job!","szh":"你做得很好！"},{"n":694,"e":"💡","en":"turn on the light.","zh":"開燈","pos":"句型","sen":"Please turn on the light.","szh":"請開燈。"},{"n":695,"e":"🌙","en":"Turn off the light.","zh":"關燈","pos":"句型","sen":"Turn off the light, please.","szh":"請關燈。"},{"n":696,"e":"🔄","en":"Try again.","zh":"再試一次","pos":"句型","sen":"Let's try that again.","szh":"我們再試一次吧。"},{"n":697,"e":"📷","en":"say cheese!","zh":"說\"茄子\"","pos":"句型","sen":"Smile and say cheese!","szh":"微笑並說\"茄子\"！"},{"n":698,"e":"🕶️","en":"wear your glasses.","zh":"戴上眼鏡","pos":"句型","sen":"Please wear your glasses.","szh":"請戴上你的眼鏡。"},{"n":699,"e":"🌈","en":"Look at the rainbow.","zh":"看彩虹","pos":"句型","sen":"Look, there's a rainbow!","szh":"看，那裡有一道彩虹！"},{"n":700,"e":"🎨","en":"Draw a sun.","zh":"畫一個太陽","pos":"句型","sen":"Draw a big yellow sun.","szh":"畫一個大大的黃色太陽。"}],"quiz":[],"cloze":[],"story":[]}];
+/* ========== helpers ========== */
+const $app=document.getElementById('app');
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.random()*(i+1)|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+const NOEMO='🔤';
+/* ---- storage (per-device convenience; safe if blocked) ---- */
+let mem={};
+const store={
+  get(k,d){try{const v=localStorage.getItem(k);return v==null?(k in mem?mem[k]:d):JSON.parse(v)}catch(e){return k in mem?mem[k]:d}},
+  set(k,v){mem[k]=v;try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+};
+let progress=store.get('ep.progress',{});   // {levelId:{mode:bestPct}}
+let prefs=store.get('ep.prefs',{name:'',slow:false,zh:true,accent:'us'});
+if(!prefs.accent)prefs.accent='us';
+const savePrefs=()=>store.set('ep.prefs',prefs);
+let gameBest=store.get('ep.gamebest',{});   // {levelId:{gameId:bestScore}}
+const saveGameBest=()=>store.set('ep.gamebest',gameBest);
+const PASS=80;
+
+/* ========== audio (two accents: US = window.AUD_US, UK = window.AUD_UK) ========== */
+window.AUD_US=window.AUD_US||{};
+window.AUD_UK=window.AUD_UK||{};
+const packState={};   // "levelId|accent" -> 'loading'|'ok'|'fail'
+function packMap(accent){return accent==='uk'?AUD_UK:AUD_US}
+function ensurePack(id,accent){
+  accent=accent||prefs.accent;
+  const map=packMap(accent),key=id+'|'+accent;
+  if(map[id]&&packState[key]!=='ok'){packState[key]='ok'}
+  if(packState[key]==='ok'||packState[key]==='fail')return Promise.resolve();
+  if(packState[key] instanceof Promise)return packState[key];
+  const p=new Promise(res=>{
+    const s=document.createElement('script');
+    s.src='pL'+String(id).padStart(2,'0')+'_'+accent+'.js';
+    s.onload=()=>{packState[key]=map[id]?'ok':'fail';res()};
+    s.onerror=()=>{packState[key]='fail';res()};
+    document.head.appendChild(s);
+  });
+  packState[key]=p; return p;
+}
+const player=new Audio(); player.preload='auto';
+try{player.preservesPitch=true;player.webkitPreservesPitch=true}catch(e){}
+let playTok=0;
+function stopAudio(){playTok++;try{player.pause()}catch(e){}try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}}
+/* speak(text,levelId,accentOverride): plays the recorded clip (US or UK voice); falls back to the device voice */
+async function speak(text,levelId,accentOverride){
+  const tok=++playTok;
+  try{player.pause()}catch(e){}
+  try{window.speechSynthesis&&speechSynthesis.cancel()}catch(e){}
+  const accent=accentOverride||prefs.accent;
+  await ensurePack(levelId,accent);
+  if(tok!==playTok)return;
+  const uri=(packMap(accent)[levelId]||{})[text];
+  return new Promise(resolve=>{
+    let done=false;const fin=()=>{if(!done){done=true;resolve()}};
+    if(uri){
+      player.onended=fin;player.onerror=()=>{deviceVoice(text,fin,accent)};
+      player.src=uri;player.playbackRate=prefs.slow?0.72:1;
+      const pr=player.play();
+      if(pr&&pr.catch)pr.catch(()=>deviceVoice(text,fin,accent));
+    }else deviceVoice(text,fin,accent);
+  });
+}
+function deviceVoice(text,fin,accent){
+  try{
+    if(!window.speechSynthesis){fin();return}
+    const u=new SpeechSynthesisUtterance(text);u.lang=accent==='uk'?'en-GB':'en-US';u.rate=prefs.slow?0.6:0.85;
+    u.onend=fin;u.onerror=fin;speechSynthesis.speak(u);
+  }catch(e){fin()}
+}
+
+/* iPad/Safari only lets a page play sound after a touch: unlock the player on the first tap */
+(function(){
+  let done=false;
+  function silentWav(){const n=800,b=new Uint8Array(44+n*2),dv=new DataView(b.buffer);
+    const w=(o,s)=>{for(let i=0;i<s.length;i++)b[o+i]=s.charCodeAt(i)};
+    w(0,'RIFF');dv.setUint32(4,36+n*2,true);w(8,'WAVEfmt ');dv.setUint32(16,16,true);dv.setUint16(20,1,true);dv.setUint16(22,1,true);
+    dv.setUint32(24,8000,true);dv.setUint32(28,16000,true);dv.setUint16(32,2,true);dv.setUint16(34,16,true);w(36,'data');dv.setUint32(40,n*2,true);
+    let s='';for(let i=0;i<b.length;i++)s+=String.fromCharCode(b[i]);return 'data:audio/wav;base64,'+btoa(s)}
+  addEventListener('pointerdown',()=>{
+    if(done)return;done=true;
+    try{player.src=silentWav();const p=player.play();if(p&&p.then)p.then(()=>player.pause()).catch(()=>{});}catch(e){}
+    try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();actx.resume&&actx.resume()}catch(e){}
+  },{capture:true});
+})();
+/* tiny feedback sounds (WebAudio, no files) */
+let actx=null;
+function tone(seq){
+  try{
+    actx=actx||new (window.AudioContext||window.webkitAudioContext)();
+    if(actx.state==='suspended')actx.resume();
+    let t=actx.currentTime;
+    seq.forEach(([f,d,type])=>{
+      const o=actx.createOscillator(),g=actx.createGain();
+      o.type=type||'sine';o.frequency.value=f;o.connect(g);g.connect(actx.destination);
+      g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(0.18,t+0.02);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+      o.start(t);o.stop(t+d+0.02);t+=d*0.85;
+    });
+  }catch(e){}
+}
+const sfxOk=()=>tone([[660,.12],[880,.12],[1175,.22]]);
+const sfxNo=()=>tone([[300,.18,'triangle'],[220,.28,'triangle']]);
+function confetti(){
+  if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+  const d=document.createElement('div');d.className='confetti';
+  const em=['⭐','🎉','✨','🌟','🎈'];
+  for(let i=0;i<26;i++){const e=document.createElement('i');e.textContent=em[i%em.length];e.style.left=(Math.random()*100)+'%';e.style.animationDelay=(Math.random()*.8)+'s';e.style.fontSize=(20+Math.random()*20)+'px';d.appendChild(e)}
+  document.body.appendChild(d);setTimeout(()=>d.remove(),3600);
+}
+
+/* ========== record & compare (speaking practice) ==========
+   Nothing recorded here is ever saved to disk or sent anywhere — it only
+   lives in the browser's memory for instant playback, then is discarded. */
+let micStream=null,recorder=null,recChunks=[],recBlobUrl=null;
+const recPlayer=new Audio();
+function micSupported(){
+  return !!(navigator.mediaDevices&&navigator.mediaDevices.getUserMedia&&window.MediaRecorder&&(location.protocol==='https:'||location.hostname==='localhost'));
+}
+function pickMime(){
+  const cands=['audio/mp4','audio/webm','audio/aac',''];
+  for(const t of cands){ if(!t) return undefined; if(window.MediaRecorder.isTypeSupported&&MediaRecorder.isTypeSupported(t)) return t; }
+  return undefined;
+}
+async function recStart(){
+  if(!micStream) micStream=await navigator.mediaDevices.getUserMedia({audio:true});
+  recChunks=[];
+  const mime=pickMime();
+  recorder=mime?new MediaRecorder(micStream,{mimeType:mime}):new MediaRecorder(micStream);
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)recChunks.push(e.data)};
+  recorder.start();
+}
+function recStop(){
+  return new Promise(resolve=>{
+    if(!recorder||recorder.state==='inactive'){resolve(null);return}
+    recorder.onstop=()=>{
+      const blob=new Blob(recChunks,{type:recorder.mimeType||'audio/mp4'});
+      if(recBlobUrl)URL.revokeObjectURL(recBlobUrl);
+      recBlobUrl=blob.size?URL.createObjectURL(blob):null;
+      resolve(recBlobUrl);
+    };
+    try{recorder.stop()}catch(e){resolve(null)}
+  });
+}
+function recRelease(){
+  try{if(recorder&&recorder.state!=='inactive')recorder.stop()}catch(e){}
+  try{if(micStream)micStream.getTracks().forEach(t=>t.stop())}catch(e){}
+  micStream=null;
+  if(recBlobUrl){try{URL.revokeObjectURL(recBlobUrl)}catch(e){}recBlobUrl=null}
+}
+/* press-and-hold: hold the button to record, release to hear yourself right away */
+function attachRecorder(btn,msgEl){
+  if(!btn||btn.disabled)return;
+  let holding=false,startT=0,guard=null;
+  const idle='🎙️ 按住錄音、放開就播放',idleMsg='錄下你念的，馬上聽聽看跟老師像不像';
+  const begin=async(e)=>{
+    e.preventDefault(); if(holding)return; holding=true; startT=Date.now();
+    try{btn.setPointerCapture(e.pointerId)}catch(err){}
+    btn.classList.add('on'); btn.textContent='🎙️ 錄音中…放開就播放';
+    try{ await recStart(); }
+    catch(err){ holding=false; btn.classList.remove('on'); btn.textContent=idle; if(msgEl)msgEl.textContent='沒有取得麥克風權限，請到 iPad 設定允許使用麥克風'; return; }
+    guard=setTimeout(end,6000);
+  };
+  const end=async()=>{
+    if(!holding)return; holding=false; clearTimeout(guard);
+    btn.classList.remove('on'); btn.textContent=idle;
+    const dur=Date.now()-startT;
+    const url=await recStop();
+    if(!url||dur<300){ if(msgEl)msgEl.textContent='錄音太短了，按住久一點再試試看'; return; }
+    if(msgEl)msgEl.textContent='▶ 播放你的錄音…';
+    try{recPlayer.pause()}catch(e){}
+    recPlayer.src=url; const p=recPlayer.play(); if(p&&p.catch)p.catch(()=>{});
+    recPlayer.onended=()=>{if(msgEl)msgEl.textContent=idleMsg};
+  };
+  btn.addEventListener('pointerdown',begin);
+  btn.addEventListener('pointerup',end);
+  btn.addEventListener('pointercancel',end);
+}
+
+/* ========== data helpers ========== */
+const lvById=id=>LEVELS.find(l=>l.id===id);
+function picEligible(L){
+  const cnt={};L.items.forEach(i=>cnt[i.e]=(cnt[i.e]||0)+1);
+  return L.items.filter(i=>i.e&&i.e!==NOEMO&&cnt[i.e]===1);
+}
+function clozeAuto(L){
+  const out=[];
+  L.items.forEach(it=>{
+    if(!it.sen)return;
+    const re=new RegExp('(^|[^A-Za-z])('+it.en.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+')(?![A-Za-z])','i');
+    const m=re.exec(it.sen); if(!m)return;
+    const start=m.index+m[1].length, end=start+m[2].length;
+    out.push({en:it.sen.slice(0,start)+'___'+it.sen.slice(end),zh:it.szh||'',ans:m[2],full:it.sen,item:it,atStart:start===0});
+  });
+  return out;
+}
+function modesFor(L){
+  const m=[];
+  m.push({id:'flash',ic:'🃏',c:'c-blue',t:'單字卡',d:'看圖片、聽美式／英式發音，還能錄音跟讀',quiz:false});
+  m.push({id:'radio',ic:'📻',c:'c-teal',t:'連續聽',d:'自動播放單字和句子，像聽廣播',quiz:false});
+  if(L.items.length>=4)m.push({id:'word',ic:'👂',c:'c-green',t:'聽音選字',d:'聽單字，選出正確的英文',quiz:true});
+  if(picEligible(L).length>=6)m.push({id:'pic',ic:'🖼️',c:'c-gold',t:'聽音選圖',d:'聽單字，選出正確的圖片',quiz:true});
+  if(L.items.filter(i=>i.sen&&i.szh).length>=5)m.push({id:'sense',ic:'🗣️',c:'c-orange',t:'聽句選意思',d:'聽句子，選出正確的中文',quiz:true});
+  if(clozeAuto(L).length+L.cloze.length>=5)m.push({id:'cloze',ic:'✏️',c:'c-red',t:'聽句填空',d:'聽句子，選出缺少的單字',quiz:true});
+  if(L.quiz.length>=5)m.push({id:'pick',ic:'📖',c:'c-violet',t:'句型選擇',d:'看中文，選出正確的英文句子',quiz:true});
+  if(L.story.length)m.push({id:'story',ic:'📚',c:'c-violet',t:'小故事',d:'一句一句聽小兔子的故事',quiz:false});
+  return m;
+}
+const quizModes=L=>modesFor(L).filter(m=>m.quiz);
+const stampCount=L=>quizModes(L).filter(m=>((progress[L.id]||{})[m.id]||0)>=PASS).length;
+
+/* ---- bonus mini-games (fun practice; scored separately from the stamps above) ---- */
+function buildPool(L){
+  const seen=new Set();
+  return L.items.filter(it=>{
+    if(!it.sen)return false;
+    const words=it.sen.replace(/[.?!]+$/,'').split(/\s+/).filter(Boolean);
+    if(words.length<3||words.length>8)return false;
+    const k=it.sen.toLowerCase();if(seen.has(k))return false;seen.add(k);return true;
+  });
+}
+function gamesFor(L){
+  const g=[];
+  if(picEligible(L).length>=6)g.push({id:'gmatch',ic:'🧩',c:'c-cyan',t:'眼明耳快',d:'聽單字，趕快找出對的圖卡',view:'gmatch'});
+  if(L.items.length>=6)g.push({id:'gbubble',ic:'🫧',c:'c-pink',t:'泡泡聽力',d:'聽單字，搶在泡泡飄走前戳破它',view:'gbubble'});
+  if(buildPool(L).length>=5)g.push({id:'gbuild',ic:'🧱',c:'c-teal',t:'句子拼圖',d:'聽句子，把單字排回正確順序',view:'gbuild'});
+  if(L.id===4)g.push({id:'grun',ic:'🏃',c:'c-green',t:'動作大冒險',d:'聽動詞發音，選對路標往前跑到終點',view:'grun'});
+  return g;
+}
+const bestOf=(L,id)=>(gameBest[L.id]||{})[id];
+function setBest(L,id,score){
+  const g=gameBest[L.id]=gameBest[L.id]||{};
+  if(g[id]==null||score>g[id]){g[id]=score;saveGameBest();return true}
+  return false;
+}
+
+/* ========== question builders ========== */
+function others(pool,item,keyf,n=3){
+  const seen=new Set([keyf(item)]),out=[];
+  for(const x of shuffle(pool)){const k=keyf(x);if(!k||seen.has(k))continue;seen.add(k);out.push(x);if(out.length===n)break}
+  return out;
+}
+function buildQuestions(L,mode,N=10){
+  const Q=[];
+  if(mode==='word'){
+    shuffle(L.items).slice(0,N).forEach(it=>{
+      const opts=shuffle([it,...others(L.items,it,x=>x.en.toLowerCase())]);
+      Q.push({ask:'聽一聽，是哪一個字？',audio:it.en,
+        opts:opts.map(o=>({label:o.en,ok:o===it})),
+        info:`${it.e!==NOEMO?it.e+' ':''}${it.en}`,sub:it.zh,after:it.en});
+    });
+  }
+  if(mode==='pic'){
+    const pool=picEligible(L);
+    shuffle(pool).slice(0,N).forEach(it=>{
+      const opts=shuffle([it,...others(pool,it,x=>x.e)]);
+      Q.push({ask:'聽一聽，哪一張圖是它？',audio:it.en,kind:'emoji',
+        opts:opts.map(o=>({label:o.e,ok:o===it})),
+        info:`${it.e} ${it.en}`,sub:it.zh,after:it.en});
+    });
+  }
+  if(mode==='sense'){
+    const pool=L.items.filter(i=>i.sen&&i.szh);
+    shuffle(pool).slice(0,N).forEach(it=>{
+      const opts=shuffle([it,...others(pool,it,x=>x.szh)]);
+      Q.push({ask:'聽一聽，這句話是什麼意思？',audio:it.sen,kind:'long',
+        opts:opts.map(o=>({label:o.szh,ok:o===it})),
+        info:it.sen,sub:it.szh,after:it.sen});
+    });
+  }
+  if(mode==='cloze'){
+    const auto=clozeAuto(L);
+    const all=[...L.cloze.map(c=>({en:c.en,zh:c.zh,ans:c.ans,wrong:c.wrong,full:c.full})),...auto];
+    const seen=new Set();const uniq=all.filter(c=>{const k=c.full.toLowerCase();if(seen.has(k))return false;seen.add(k);return true});
+    shuffle(uniq).slice(0,N).forEach(c=>{
+      let wrong=c.wrong;
+      if(!wrong){
+        const pos=c.item.pos;
+        const pool=L.items.filter(x=>x!==c.item&&!/\s/.test(x.en)===!/\s/.test(c.item.en));
+        const same=pool.filter(x=>x.pos===pos);
+        const pick=others(same.length>=3?same:pool,c.item,x=>x.en.toLowerCase(),3);
+        wrong=pick.map(x=>c.atStart?x.en[0].toUpperCase()+x.en.slice(1):x.en);
+      }
+      const opts=shuffle([{label:c.ans,ok:true},...wrong.map(w=>({label:w,ok:false}))]);
+      Q.push({ask:'聽一聽，句子裡缺少哪一個字？',audio:c.full,kind:'',text:c.en.replace('___','＿＿＿'),qzh:c.zh,
+        opts,info:c.full,sub:c.zh,after:c.full});
+    });
+  }
+  if(mode==='pick'){
+    shuffle(L.quiz).slice(0,N).forEach(q=>{
+      const opts=shuffle([{label:q.ans,ok:true},...q.wrong.map(w=>({label:w,ok:false}))]);
+      Q.push({ask:'這句話的英文是哪一個？',kind:'long',text:q.zh,opts,info:q.ans,sub:q.zh,after:q.ans});
+    });
+  }
+  return Q;
+}
+
+/* ========== views ========== */
+let view={name:'home'};
+let cleanup=null;
+function go(v){
+  if(cleanup){cleanup();cleanup=null}
+  stopAudio();
+  view=v;render();window.scrollTo(0,0);
+}
+function render(){
+  const f={home,level:levelPage,flash,radio,quiz,result,story,gmatch,gbubble,gbuild,grun}[view.name];
+  f();
+}
+function rerender(){if(cleanup){cleanup();cleanup=null}stopAudio();render()}
+function accentPill(){
+  return `<button class="pill" data-act="accent" aria-pressed="false" title="切換美式／英式發音">${prefs.accent==='uk'?'🇬🇧 英式':'🇺🇸 美式'}</button>`;
+}
+function topbar(title,back,extra=''){
+  return `<div class="bar">${back?`<button class="pill" data-act="back" aria-label="返回">← 返回</button>`:''}<h2>${title}</h2>${extra}
+    ${accentPill()}
+    <button class="pill" data-act="slow" aria-pressed="${prefs.slow}" title="放慢語速">🐢 慢速</button></div>`;
+}
+function wireCommon(back){
+  $app.querySelectorAll('[data-act="slow"]').forEach(b=>b.onclick=()=>{prefs.slow=!prefs.slow;savePrefs();b.setAttribute('aria-pressed',prefs.slow)});
+  $app.querySelectorAll('[data-act="accent"]').forEach(b=>b.onclick=()=>{prefs.accent=prefs.accent==='uk'?'us':'uk';savePrefs();rerender()});
+  const bk=$app.querySelector('[data-act="back"]');if(bk)bk.onclick=back;
+}
+
+/* ---- home ---- */
+function home(){
+  const total=LEVELS.reduce((a,L)=>a+quizModes(L).length,0);
+  const got=LEVELS.reduce((a,L)=>a+stampCount(L),0);
+  $app.innerHTML=`
+  <div class="bar"><span class="eyebrow" style="flex:1">English Passport</span>
+    ${accentPill()}
+    <button class="pill" data-act="slow" aria-pressed="${prefs.slow}">🐢 慢速</button></div>
+  <section class="cover">
+    <div>
+      <div class="eyebrow">English Passport</div>
+      <h1>南投土城國小 2026 英語護照</h1>
+      <div class="credit">Sandra C. 2026 著作</div>
+      <div class="who"><label for="nm">護照持有人</label><input id="nm" maxlength="12" placeholder="寫上你的名字" value="${esc(prefs.name)}" autocomplete="off"></div>
+    </div>
+    <div class="globe" aria-label="已蓋章 ${got} 個"><div><b>${got}</b><span>STAMPS</span><br><span>/ ${total}</span></div></div>
+  </section>
+  <div class="sec"><h2>${prefs.name?esc(prefs.name)+'，':''}選一關開始旅行</h2><span class="eyebrow">${LEVELS.length} 關</span></div>
+  <div class="grid">
+  ${LEVELS.map(L=>{
+    const qm=quizModes(L),sc=stampCount(L),done=qm.length&&sc===qm.length;
+    return `<button class="visa ${done?'done':''}" data-lv="${L.id}">
+      <span class="no">Stage ${String(L.id).padStart(2,'0')}</span>
+      ${done?'<span class="seal">PASS</span>':''}
+      <span class="emo">${L.emoji}</span>
+      <span class="nm">${esc(L.zh)}</span>
+      <span class="dots" aria-label="${sc}/${qm.length} 個印章">${qm.map((m,i)=>`<i class="dot ${i<sc?'on':''}"></i>`).join('')}</span>
+    </button>`}).join('')}
+  </div>
+  <p class="hint">每一關有 3~5 種練習，分數達 ${PASS} 分就能蓋章，還有好玩的小遊戲跟錄音跟讀可以練口說。<br>按右上角 🇺🇸／🇬🇧 可以切換美式和英式發音，聽聽看有什麼不一樣。<br>聲音不夠大聲時，請把平板的音量調大。<br>家長小提醒：用 Safari 開啟後，按「分享」→「加入主畫面」，就會像 App 一樣出現在桌面。</p>
+  ${canDownloadAll()?`<div class="tools"><button class="pill" id="dlall">📥 預先下載全部音檔（之後不用網路也能練習）</button></div><p class="hint" id="dlmsg" style="margin-top:6px"></p>`:''}`;
+  wireCommon();
+  $app.querySelectorAll('[data-lv]').forEach(b=>b.onclick=()=>go({name:'level',id:+b.dataset.lv}));
+  const dl=document.getElementById('dlall');if(dl)dl.onclick=downloadAll;
+  const nm=document.getElementById('nm');nm.oninput=()=>{prefs.name=nm.value.trim();savePrefs()};
+  nm.onchange=()=>render();
+}
+
+/* ---- level page ---- */
+function levelPage(){
+  const L=lvById(view.id),ms=modesFor(L),pr=progress[L.id]||{},gs=gamesFor(L);
+  ensurePack(L.id);
+  $app.innerHTML=topbar(`Stage ${String(L.id).padStart(2,'0')}`,true)+`
+  <div class="lvhead"><div class="emo">${L.emoji}</div><div><h1>${esc(L.zh)}</h1><p>${esc(L.en)}・${L.items.length} 個單字</p></div></div>
+  <div class="modes">${ms.map(m=>{
+    const best=pr[m.id];const on=m.quiz&&best>=PASS;
+    return `<button class="mode" data-mode="${m.id}"><span class="ic ${m.c}">${m.ic}</span>
+      <span><b>${m.t}</b><small>${m.d}</small></span>
+      ${m.quiz?`<span class="stamp ${on?'on':''}">${on?'已蓋章':(best!=null?'最高 '+best:'')}</span>`:''}</button>`}).join('')}</div>
+  ${gs.length?`<div class="gamesec"><h3>🎮 好玩遊戲<span class="eyebrow" style="font-weight:400"> ・ 練聽力和口說，不影響蓋章</span></h3>
+  <div class="modes">${gs.map(g=>{
+    const hi=bestOf(L,g.id);
+    return `<button class="gamecard" data-game="${g.view}"><span class="ic ${g.c}">${g.ic}</span>
+      <span><b>${g.t}</b><small>${g.d}</small></span>
+      <span class="hi">最高分<b>${hi!=null?hi:'－'}</b></span></button>`}).join('')}</div></div>`:''}`;
+  wireCommon(()=>go({name:'home'}));
+  $app.querySelectorAll('[data-mode]').forEach(b=>b.onclick=()=>{
+    const id=b.dataset.mode;
+    if(id==='flash')go({name:'flash',id:L.id,i:0});
+    else if(id==='radio')go({name:'radio',id:L.id});
+    else if(id==='story')go({name:'story',id:L.id});
+    else go({name:'quiz',id:L.id,mode:id});
+  });
+  $app.querySelectorAll('[data-game]').forEach(b=>b.onclick=()=>go({name:b.dataset.game,id:L.id}));
+}
+
+/* ---- flashcards ---- */
+function flash(){
+  const L=lvById(view.id),it=L.items[view.i],n=L.items.length;
+  $app.innerHTML=topbar(`單字卡・${esc(L.zh)}`,true)+`
+  <article class="fc">
+    <div class="big" aria-hidden="true">${it.e!==NOEMO?it.e:'💬'}</div>
+    <div class="word">${esc(it.en)}</div>
+    <div class="zh">${prefs.zh?esc(it.zh):'<button class="chip" id="showzh">點一下看中文</button>'}</div>
+    ${it.pos?`<span class="chip">${esc(it.pos)}</span>`:''}
+    <div class="accents"><button class="say" id="sayus">🇺🇸 美式</button><button class="say uk" id="sayuk">🇬🇧 英式</button></div>
+    ${it.sen?`<div class="sent"><div class="en">${esc(it.sen)}</div>${prefs.zh&&it.szh?`<div class="zh2">${esc(it.szh)}</div>`:''}
+      <div class="accents"><button class="say sm" id="sensus">🇺🇸 聽句子</button><button class="say sm uk" id="sensuk">🇬🇧 聽句子</button></div></div>`:''}
+    <div class="recbox">
+      <button class="recbtn" id="rec" ${micSupported()?'':'disabled'}>🎙️ 按住錄音、放開就播放</button>
+      <div class="recmsg" id="recmsg">${micSupported()?'錄下你念的，馬上聽聽看跟老師像不像':'離線版或這個瀏覽器暫時無法用麥克風錄音'}</div>
+    </div>
+  </article>
+  <div class="nav">
+    <button class="btn ghost" id="prev" ${view.i===0?'disabled':''}>◀ 上一個</button>
+    <span class="count">${view.i+1} / ${n}</span>
+    <button class="btn" id="next">${view.i===n-1?'完成 ✓':'下一個 ▶'}</button>
+  </div>
+  <div class="tools"><button class="pill" id="zhtog" aria-pressed="${prefs.zh}">中文提示：${prefs.zh?'開':'關'}</button></div>`;
+  wireCommon(()=>go({name:'level',id:L.id}));
+  document.getElementById('sayus').onclick=()=>speak(it.en,L.id,'us');
+  document.getElementById('sayuk').onclick=()=>speak(it.en,L.id,'uk');
+  const su=document.getElementById('sensus');if(su)su.onclick=()=>speak(it.sen,L.id,'us');
+  const sk=document.getElementById('sensuk');if(sk)sk.onclick=()=>speak(it.sen,L.id,'uk');
+  const sz=document.getElementById('showzh');if(sz)sz.onclick=()=>{prefs.zh=true;savePrefs();flash()};
+  document.getElementById('zhtog').onclick=()=>{prefs.zh=!prefs.zh;savePrefs();flash()};
+  document.getElementById('prev').onclick=()=>{view.i--;flash()};
+  document.getElementById('next').onclick=()=>{if(view.i===n-1)go({name:'level',id:L.id});else{view.i++;flash()}};
+  attachRecorder(document.getElementById('rec'),document.getElementById('recmsg'));
+  cleanup=()=>recRelease();
+  speak(it.en,L.id);
+}
+
+/* ---- radio (auto play) ---- */
+function radio(){
+  const L=lvById(view.id);let i=view.i||0,running=false,tok=0;
+  const items=L.items;
+  function draw(){
+    const it=items[i];
+    $app.innerHTML=topbar(`連續聽・${esc(L.zh)}`,true)+`
+    <article class="fc"><div class="big">${it.e!==NOEMO?it.e:'💬'}</div>
+      <div class="word">${esc(it.en)}</div><div class="zh">${esc(it.zh)}</div>
+      ${it.sen?`<div class="sent"><div class="en">${esc(it.sen)}</div>${it.szh?`<div class="zh2">${esc(it.szh)}</div>`:''}</div>`:''}
+    </article>
+    <div class="nav"><button class="btn ghost" id="rp">⏮</button>
+      <button class="btn" id="rt">${running?'⏸ 暫停':'▶ 開始播放'}</button>
+      <button class="btn ghost" id="rn">⏭</button></div>
+    <p class="hint">${i+1} / ${items.length}　・　會依序播放：單字 → 句子 → 下一個</p>
+    <div class="list">${items.map((x,k)=>`<div class="row ${k===i?'cur':''}" data-k="${k}"><span style="font-size:30px">${x.e!==NOEMO?x.e:'💬'}</span><div class="t"><b>${esc(x.en)}</b><span>${esc(x.zh)}</span></div><button class="say sm" data-p="${k}" aria-label="播放 ${esc(x.en)}">🔊</button></div>`).join('')}</div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    document.getElementById('rt').onclick=()=>{running?pause():start()};
+    document.getElementById('rp').onclick=()=>jump(i-1);
+    document.getElementById('rn').onclick=()=>jump(i+1);
+    $app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{pause(true);i=+b.dataset.p;view.i=i;draw();speak(items[i].en,L.id)});
+    const cur=$app.querySelector('.row.cur');if(cur&&running)cur.scrollIntoView({block:'nearest'});
+  }
+  function pause(silent){running=false;tok++;stopAudio();if(!silent)draw()}
+  function jump(k){const was=running;pause(true);i=(k+items.length)%items.length;view.i=i;running=false;draw();if(was)start()}
+  async function start(){
+    running=true;const my=++tok;draw();
+    while(running&&my===tok){
+      const it=items[i];
+      await speak(it.en,L.id);if(my!==tok)return;
+      await sleep(prefs.slow?1200:700);if(my!==tok)return;
+      if(it.sen){await speak(it.sen,L.id);if(my!==tok)return;}
+      await sleep(prefs.slow?1800:1200);if(my!==tok)return;
+      i=(i+1)%items.length;view.i=i;draw();
+    }
+  }
+  cleanup=()=>{running=false;tok++};
+  draw();
+}
+
+/* ---- story ---- */
+function story(){
+  const L=lvById(view.id);let playing=false,tok=0;
+  const S=L.story;
+  function draw(cur){
+    $app.innerHTML=topbar(`小故事・${esc(L.zh)}`,true)+`
+    <div class="tools" style="margin-block:0 6px"><button class="btn" id="pa">${playing?'⏸ 暫停':'▶ 從頭播放'}</button>
+      <button class="pill" id="zhtog" aria-pressed="${prefs.zh}">中文：${prefs.zh?'開':'關'}</button></div>
+    <div class="list">${S.map((s,k)=>`<div class="row ${k===cur?'cur':''}"><div class="t"><b>${esc(s.en)}</b>${prefs.zh?`<span>${esc(s.zh)}</span>`:''}</div><button class="say sm" data-p="${k}" aria-label="播放第 ${k+1} 句">🔊</button></div>`).join('')}</div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    $app.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{playing=false;tok++;speak(S[+b.dataset.p].en,L.id)});
+    document.getElementById('zhtog').onclick=()=>{prefs.zh=!prefs.zh;savePrefs();draw(cur)};
+    document.getElementById('pa').onclick=()=>{if(playing){playing=false;tok++;stopAudio();draw(cur)}else run()};
+  }
+  async function run(){
+    playing=true;const my=++tok;
+    for(let k=0;k<S.length&&my===tok;k++){draw(k);const r=$app.querySelector('.row.cur');if(r)r.scrollIntoView({block:'center',behavior:'smooth'});await speak(S[k].en,L.id);if(my!==tok)return;await sleep(500)}
+    if(my===tok){playing=false;draw(-1)}
+  }
+  cleanup=()=>{playing=false;tok++};
+  draw(-1);
+}
+
+/* ---- quiz ---- */
+function quiz(){
+  const L=lvById(view.id),mode=view.mode,m=modesFor(L).find(x=>x.id===mode);
+  if(!view.qs){view.qs=buildQuestions(L,mode);view.qi=0;view.score=0;view.wrongs=[]}
+  const qs=view.qs,q=qs[view.qi];
+  let answered=false,timer=null;
+  const kind=q.kind||'';
+  const oneCol=kind==='long';
+  $app.innerHTML=topbar(`${m.ic} ${m.t}`,true)+`
+  <div class="qhead"><span>第 ${view.qi+1} 題 / ${qs.length}</span><span>答對 ${view.score}</span></div>
+  <div class="prog"><i style="width:${view.qi/qs.length*100}%"></i></div>
+  <section class="qcard">
+    <div class="ask">${q.ask}</div>
+    ${q.text?`<div class="qtext">${esc(q.text)}</div>`:''}
+    ${q.qzh?`<div class="qzh">${esc(q.qzh)}</div>`:''}
+    ${q.audio?`<button class="say round" id="rep" aria-label="再聽一次">🔊</button>`:''}
+  </section>
+  <div class="opts ${oneCol?'one':''}" id="opts">
+    ${q.opts.map((o,k)=>`<button class="opt ${kind}" data-k="${k}">${esc(o.label)}</button>`).join('')}
+  </div>
+  <div class="reveal" id="rev"></div>`;
+  wireCommon(()=>go({name:'level',id:L.id}));
+  const rep=document.getElementById('rep');if(rep)rep.onclick=()=>speak(q.audio,L.id);
+  const optEls=[...document.querySelectorAll('.opt')];
+  optEls.forEach(b=>b.onclick=()=>{
+    if(answered)return;answered=true;
+    const k=+b.dataset.k,ok=q.opts[k].ok;
+    optEls.forEach((e,j)=>{e.disabled=true;if(q.opts[j].ok)e.classList.add('right');else if(j===k)e.classList.add('wrong');else e.classList.add('dim')});
+    if(ok){view.score++;sfxOk()}else{sfxNo();view.wrongs.push(q.info)}
+    const last=view.qi===qs.length-1;
+    document.getElementById('rev').innerHTML=`
+      <div class="msg ${ok?'ok':'no'}">${ok?'答對了！':'再接再厲！'}<small>${esc(q.info)}${q.sub?'　'+esc(q.sub):''}</small></div>
+      <button class="btn" id="nx">${last?'看結果 ✓':'下一題 ▶'}</button>`;
+    const nx=document.getElementById('nx');
+    const next=()=>{clearTimeout(timer);if(last)finish(L,mode);else{view.qi++;quiz()}};
+    nx.onclick=next;nx.focus({preventScroll:true});
+    let manual=false;nx.addEventListener('pointerdown',()=>manual=true);
+    speak(q.after,L.id).then(()=>{ if(ok&&!manual&&view.name==='quiz'){timer=setTimeout(next,900)} });
+  });
+  cleanup=()=>clearTimeout(timer);
+  if(q.audio)speak(q.audio,L.id);
+}
+function finish(L,mode){
+  const pct=Math.round(view.score/view.qs.length*100);
+  const pr=progress[L.id]=progress[L.id]||{};
+  const first=(pr[mode]||0)<PASS&&pct>=PASS;
+  if(pr[mode]==null||pct>pr[mode])pr[mode]=pct;
+  store.set('ep.progress',progress);
+  go({name:'result',id:L.id,mode,pct,score:view.score,total:view.qs.length,wrongs:view.wrongs,first});
+}
+function result(){
+  const L=lvById(view.id),m=modesFor(L).find(x=>x.id===view.mode),pass=view.pct>=PASS;
+  const qm=quizModes(L),all=qm.length&&stampCount(L)===qm.length;
+  const nextMode=qm.find(x=>((progress[L.id]||{})[x.id]||0)<PASS&&x.id!==view.mode);
+  $app.innerHTML=topbar(`${m.ic} ${m.t}`,true)+`
+  <div class="result">
+    <div class="stampbig ${pass?'':'no'}"><div><span>${pass?L.emoji:'💪'}</span>${pass?'PASSED':'TRY AGAIN'}</div></div>
+    <div class="score">${view.score} / ${view.total}</div>
+    <p style="font-size:22px;font-weight:600">${pass?(all?'太厲害了！這一關全部蓋滿章！':'通過了！蓋章成功！'):'差一點點，再練習一次就會更好！'}</p>
+    ${view.wrongs.length?`<p class="hint" style="margin-top:0">答錯的：${view.wrongs.map(esc).join('、')}</p>`:''}
+    <div class="btnrow">
+      <button class="btn" id="again">再玩一次</button>
+      ${pass&&nextMode?`<button class="btn ghost" id="nm">試試「${nextMode.t}」</button>`:''}
+      <button class="btn ghost" id="lv">回到這一關</button>
+    </div>
+  </div>`;
+  wireCommon(()=>go({name:'level',id:L.id}));
+  document.getElementById('again').onclick=()=>go({name:'quiz',id:L.id,mode:view.mode});
+  const nmb=document.getElementById('nm');if(nmb)nmb.onclick=()=>go({name:'quiz',id:L.id,mode:nextMode.id});
+  document.getElementById('lv').onclick=()=>go({name:'level',id:L.id});
+  if(pass){confetti();tone([[523,.12],[659,.12],[784,.12],[1047,.3]])}
+}
+
+/* ---- game: 眼明耳快 (listening match grid) ---- */
+function gmatch(){
+  const L=lvById(view.id);
+  const pool=shuffle(picEligible(L)).slice(0,10);
+  let remaining=pool.slice(),lives=3,score=0,answered=false,target=null;
+  function pickTarget(){target=remaining[Math.random()*remaining.length|0]}
+  function draw(opts){
+    opts=opts||{};
+    $app.innerHTML=topbar('🧩 眼明耳快',true)+`
+    <div class="qhead"><span>找到 ${score} / ${pool.length}</span><span>${'❤️'.repeat(lives)}${'🖤'.repeat(3-lives)}</span></div>
+    <p class="hint" style="margin-top:0">${opts.msg||'聽一聽，點出正確的圖卡'}</p>
+    <div style="text-align:center"><button class="say round" id="rep" aria-label="再聽一次">🔊</button></div>
+    <div class="mgrid">${pool.map((it,k)=>{
+      const found=!remaining.includes(it),cls=opts.flashK===k?opts.flashCls:'';
+      return `<button class="mcard ${found?'found':''} ${cls}" data-k="${k}" ${found||answered?'disabled':''} aria-label="${esc(it.zh)}">${it.e}</button>`;
+    }).join('')}</div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    const rep=document.getElementById('rep');if(rep)rep.onclick=()=>speak(target.en,L.id);
+    $app.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>tap(+b.dataset.k));
+  }
+  function tap(k){
+    if(answered)return;
+    const it=pool[k];
+    if(it===target){
+      answered=true;sfxOk();score++;remaining=remaining.filter(x=>x!==it);
+      draw({msg:'答對了！',flashK:k,flashCls:'right'});
+      if(remaining.length===0)setTimeout(()=>finish(true),600);
+      else setTimeout(()=>{answered=false;pickTarget();draw();speak(target.en,L.id)},650);
+    }else{
+      sfxNo();lives--;
+      if(lives<=0){answered=true;draw({msg:'再試一次！',flashK:k,flashCls:'wrong'});setTimeout(()=>finish(false),650)}
+      else draw({msg:'不是這一個，仔細聽聽看',flashK:k,flashCls:'wrong'});
+    }
+  }
+  function finish(win){
+    const isHi=setBest(L,'gmatch',score);
+    $app.innerHTML=topbar('🧩 眼明耳快',true)+`
+    <div class="result">
+      <div class="stampbig ${win?'':'no'}"><div><span>${win?'🎉':'💪'}</span>${win?'全部找到！':'再試一次！'}</div></div>
+      <div class="score">${score} / ${pool.length}</div>
+      ${isHi?'<p class="hint" style="margin-top:0">🌟 打破紀錄！</p>':''}
+      <div class="btnrow"><button class="btn" id="again">再玩一次</button><button class="btn ghost" id="lv">回到這一關</button></div>
+    </div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    document.getElementById('again').onclick=()=>go({name:'gmatch',id:L.id});
+    document.getElementById('lv').onclick=()=>go({name:'level',id:L.id});
+    if(win){confetti();tone([[523,.12],[659,.12],[784,.12],[1047,.3]])}
+  }
+  pickTarget();draw();speak(target.en,L.id);
+}
+
+/* ---- game: 泡泡聽力 (bubble pop listening) ---- */
+function gbubble(){
+  const L=lvById(view.id),pool=L.items,ROUNDS=Math.min(10,pool.length);
+  const order=shuffle(pool).slice(0,ROUNDS);
+  let ri=0,score=0,lives=3,tok=0,answered=false;
+  const lifespan=()=>Math.max(1800,4200-ri*250);
+  function head(msg){
+    $app.innerHTML=topbar('🫧 泡泡聽力',true)+`
+    <div class="qhead"><span>第 ${ri+1} / ${ROUNDS} 題</span><span>${'❤️'.repeat(lives)}${'🖤'.repeat(3-lives)}</span></div>
+    <p class="hint" style="margin-top:0">${msg||'聽一聽，搶快戳破對的泡泡'}</p>
+    <div style="text-align:center"><button class="say round" id="rep" aria-label="再聽一次">🔊</button></div>
+    <div class="bubblearea" id="area"></div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    const rep=document.getElementById('rep');if(rep)rep.onclick=()=>speak(order[ri].en,L.id);
+  }
+  function markTimeout(target,area){sfxNo();[...area.children].forEach(el=>{if(el.textContent===target.en)el.classList.add('right');else el.classList.add('pop')})}
+  function round(){
+    answered=false;const my=++tok,target=order[ri];
+    const distract=others(pool,target,x=>x.en.toLowerCase(),2);
+    const opts=shuffle([target,...distract]);
+    head();
+    const area=document.getElementById('area'),dur=lifespan(),cols=shuffle([0,1,2]);
+    opts.forEach((it,idx)=>{
+      const b=document.createElement('button');
+      b.className='bubble';b.textContent=it.en;
+      const col=cols[idx],x=14+col*30+Math.random()*10,y=14+Math.random()*66;
+      b.style.left=x+'%';b.style.top=y+'%';b.style.transition=`opacity ${dur}ms linear`;
+      area.appendChild(b);
+      requestAnimationFrame(()=>{b.style.opacity='0.15'});
+      b.onclick=()=>{
+        if(answered||my!==tok)return;
+        if(it===target){
+          answered=true;tok++;sfxOk();score++;
+          b.classList.add('right','pop');
+          setTimeout(()=>next(),350);
+        }else{
+          sfxNo();lives--;b.classList.add('wrong');setTimeout(()=>b.classList.remove('wrong'),350);
+          if(lives<=0){answered=true;tok++;markTimeout(target,area);setTimeout(()=>next(),500)}
+        }
+      };
+    });
+    speak(target.en,L.id);
+    setTimeout(()=>{
+      if(answered||my!==tok)return;answered=true;lives--;markTimeout(target,area);setTimeout(()=>next(),500);
+    },dur);
+  }
+  function next(){
+    if(lives<=0){finish();return}
+    ri++;
+    if(ri>=ROUNDS){finish();return}
+    round();
+  }
+  function finish(){
+    const isHi=setBest(L,'gbubble',score),win=lives>0;
+    $app.innerHTML=topbar('🫧 泡泡聽力',true)+`
+    <div class="result">
+      <div class="stampbig ${win?'':'no'}"><div><span>${win?'🎉':'💪'}</span>${win?'挑戰成功！':'再試一次！'}</div></div>
+      <div class="score">${score} / ${ROUNDS}</div>
+      ${isHi?'<p class="hint" style="margin-top:0">🌟 打破紀錄！</p>':''}
+      <div class="btnrow"><button class="btn" id="again">再玩一次</button><button class="btn ghost" id="lv">回到這一關</button></div>
+    </div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    document.getElementById('again').onclick=()=>go({name:'gbubble',id:L.id});
+    document.getElementById('lv').onclick=()=>go({name:'level',id:L.id});
+    if(win){confetti();tone([[523,.12],[659,.12],[784,.12],[1047,.3]])}
+  }
+  cleanup=()=>{tok++};
+  round();
+}
+
+/* ---- game: 動作大冒險 (verb runner, Stage 4 only) ---- */
+function grun(){
+  const L=lvById(view.id),pool=L.items,ROUNDS=pool.length;
+  const order=shuffle(pool);
+  const STARTX=8,ENDX=84,TROPHYX=92;
+  // 20 checkpoints is twice the other games' usual round count, so give proportionally more lives
+  // (a child still learning these words shouldn't lose the whole run after 3 slips in the first few rounds)
+  const MAXLIVES=Math.min(6,Math.max(3,Math.ceil(ROUNDS/4)));
+  let ri=0,score=0,lives=MAXLIVES,pos=STARTX,answered=false,tok=0;
+  function draw(msg){
+    const target=order[ri];
+    const distract=others(pool,target,x=>x.en.toLowerCase(),2);
+    const opts=shuffle([target,...distract]);
+    const targetPos=STARTX+(ri/ROUNDS)*(ENDX-STARTX);
+    window.__grunTarget=target.en;   // harmless debug hook: lets automated tests play a correct run
+    $app.innerHTML=topbar('🏃 動作大冒險',true)+`
+    <div class="qhead"><span>第 ${ri+1} / ${ROUNDS} 關卡</span><span>${'❤️'.repeat(lives)}${'🖤'.repeat(MAXLIVES-lives)}</span></div>
+    <p class="hint" style="margin-top:0">${msg||'聽一聽，選對的路標才能往前跑'}</p>
+    <div style="text-align:center"><button class="say round" id="rep" aria-label="再聽一次">🔊</button></div>
+    <div class="trackwrap">
+      <div class="trackpath"></div>
+      <span class="trackflag" style="left:34%">🚩</span>
+      <span class="trackflag" style="left:60%">🚩</span>
+      <span class="trophy" style="left:${TROPHYX}%">🏆</span>
+      <span class="runner" id="runner" style="left:${pos}%">🏃</span>
+    </div>
+    <div class="signposts" id="signs">${opts.map((o,k)=>`<button class="signpost" data-k="${k}">${esc(o.en)}</button>`).join('')}</div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    const rep=document.getElementById('rep');if(rep)rep.onclick=()=>speak(target.en,L.id);
+    const runnerEl=document.getElementById('runner');
+    requestAnimationFrame(()=>{runnerEl.style.left=targetPos+'%';pos=targetPos});
+    document.querySelectorAll('#signs [data-k]').forEach(b=>b.onclick=()=>tap(+b.dataset.k,opts,target));
+  }
+  function tap(k,opts,target){
+    if(answered)return;
+    const it=opts[k],my=tok;
+    if(it===target){
+      answered=true;sfxOk();score++;ri++;
+      if(ri>=ROUNDS){
+        const runnerEl=document.getElementById('runner');if(runnerEl)runnerEl.style.left=TROPHYX+'%';
+        setTimeout(()=>{if(my!==tok)return;finish(true)},650);
+      }else{
+        setTimeout(()=>{if(my!==tok)return;answered=false;draw();speak(order[ri].en,L.id)},550);
+      }
+    }else{
+      sfxNo();lives--;
+      const runnerEl=document.getElementById('runner');if(runnerEl){runnerEl.classList.remove('bump');void runnerEl.offsetWidth;runnerEl.classList.add('bump')}
+      const btn=document.querySelector(`#signs [data-k="${k}"]`);if(btn){btn.classList.add('wrong');setTimeout(()=>btn.classList.remove('wrong'),350)}
+      if(lives<=0){answered=true;setTimeout(()=>{if(my!==tok)return;finish(false)},500)}
+    }
+  }
+  function finish(win){
+    const isHi=setBest(L,'grun',score);
+    $app.innerHTML=topbar('🏃 動作大冒險',true)+`
+    <div class="result">
+      <div class="stampbig ${win?'':'no'}"><div><span>${win?'🏆':'💪'}</span>${win?'抵達終點！':'再試一次！'}</div></div>
+      <div class="score">${score} / ${ROUNDS}</div>
+      ${isHi?'<p class="hint" style="margin-top:0">🌟 打破紀錄！</p>':''}
+      <div class="btnrow"><button class="btn" id="again">再玩一次</button><button class="btn ghost" id="lv">回到這一關</button></div>
+    </div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    document.getElementById('again').onclick=()=>go({name:'grun',id:L.id});
+    document.getElementById('lv').onclick=()=>go({name:'level',id:L.id});
+    if(win){confetti();tone([[523,.12],[659,.12],[784,.12],[1047,.3]])}
+  }
+  cleanup=()=>{tok++};
+  draw();speak(order[0].en,L.id);
+}
+
+/* ---- game: 句子拼圖 (sentence word-order builder) ---- */
+function gbuild(){
+  const L=lvById(view.id),pool=buildPool(L),ROUNDS=Math.min(8,pool.length);
+  const order=shuffle(pool).slice(0,ROUNDS);
+  let ri=0,score=0,chosen=[],tokens=[],shufIdx=[],firstTry=true;
+  function setupRound(){
+    const it=order[ri];
+    tokens=it.sen.replace(/\s+/g,' ').trim().split(' ');
+    shufIdx=shuffle(tokens.map((_,i)=>i));
+    let guard=0;while(tokens.length>1&&shufIdx.every((v,i)=>v===i)&&guard++<8)shufIdx=shuffle(shufIdx);
+    chosen=[];firstTry=true;
+  }
+  function draw(msg,lock){
+    const it=order[ri];
+    $app.innerHTML=topbar('🧱 句子拼圖',true)+`
+    <div class="qhead"><span>第 ${ri+1} / ${ROUNDS} 題</span><span>一次答對 ${score}</span></div>
+    <p class="hint" style="margin-top:0">${msg||'聽一聽句子，把單字依照順序點回去'}</p>
+    ${it.szh?`<p class="hint" style="margin-top:0">${esc(it.szh)}</p>`:''}
+    <div style="text-align:center"><button class="say round" id="rep" aria-label="再聽一次">🔊</button></div>
+    <div class="answerrow" id="ans">${chosen.map((ti,pos)=>`<button class="tile ans" data-pos="${pos}">${esc(tokens[ti])}</button>`).join('')}</div>
+    <div class="tilesrow" id="tiles">${shufIdx.map(ti=>`<button class="tile ${chosen.includes(ti)?'used':''}" data-ti="${ti}" ${chosen.includes(ti)||lock?'disabled':''}>${esc(tokens[ti])}</button>`).join('')}</div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    const rep=document.getElementById('rep');if(rep)rep.onclick=()=>speak(it.sen,L.id);
+    if(!lock){
+      $app.querySelectorAll('#tiles [data-ti]').forEach(b=>{if(!b.disabled)b.onclick=()=>place(+b.dataset.ti)});
+      $app.querySelectorAll('#ans [data-pos]').forEach(b=>b.onclick=()=>remove(+b.dataset.pos));
+    }
+  }
+  function place(ti){
+    if(chosen.includes(ti))return;
+    chosen.push(ti);draw();
+    if(chosen.length===tokens.length)check();
+  }
+  function remove(pos){chosen.splice(pos,1);draw()}
+  function check(){
+    const ok=chosen.every((v,i)=>v===i);
+    if(ok){
+      if(firstTry)score++;
+      sfxOk();draw('答對了！句子排對了 🎉',true);
+      setTimeout(()=>{ri++;if(ri>=ROUNDS)finish();else{setupRound();draw();speak(order[ri].sen,L.id)}},1200);
+    }else{
+      firstTry=false;sfxNo();draw('順序不太對，再排排看',true);
+      setTimeout(()=>{chosen=[];draw()},1100);
+    }
+  }
+  function finish(){
+    const isHi=setBest(L,'gbuild',score),win=score===ROUNDS;
+    $app.innerHTML=topbar('🧱 句子拼圖',true)+`
+    <div class="result">
+      <div class="stampbig ${win?'':'no'}"><div><span>${win?'🎉':'💪'}</span>${win?'全部一次排對！':'完成挑戰！'}</div></div>
+      <div class="score">${score} / ${ROUNDS}</div>
+      ${isHi?'<p class="hint" style="margin-top:0">🌟 打破紀錄！</p>':''}
+      <div class="btnrow"><button class="btn" id="again">再玩一次</button><button class="btn ghost" id="lv">回到這一關</button></div>
+    </div>`;
+    wireCommon(()=>go({name:'level',id:L.id}));
+    document.getElementById('again').onclick=()=>go({name:'gbuild',id:L.id});
+    document.getElementById('lv').onclick=()=>go({name:'level',id:L.id});
+    if(win){confetti();tone([[523,.12],[659,.12],[784,.12],[1047,.3]])}
+  }
+  setupRound();draw();speak(order[0].sen,L.id);
+}
+
+
+/* ========== passcode lock ========== */
+/* Deters casual use only: the check runs in the page itself, so it is not real security. */
+const LOCK_HASH=8767423805995754;
+function cyrb53(str,seed=0){let h1=0xdeadbeef^seed,h2=0x41c6ce57^seed;for(let i=0,ch;i<str.length;i++){ch=str.charCodeAt(i);h1=Math.imul(h1^ch,2654435761);h2=Math.imul(h2^ch,1597334677)}h1=Math.imul(h1^(h1>>>16),2246822507)^Math.imul(h2^(h2>>>13),3266489909);h2=Math.imul(h2^(h2>>>16),2246822507)^Math.imul(h1^(h1>>>13),3266489909);return 4294967296*(2097151&h2)+(h1>>>0)}
+let unlocked=false;
+try{unlocked=sessionStorage.getItem('ep.ok')==='1'}catch(e){}
+function lockScreen(){
+  let code='';
+  const el=document.createElement('div');el.className='lock';
+  el.innerHTML=`<div class="box">
+    <div class="eyebrow">English Passport</div>
+    <h1>南投土城國小 2026 英語護照</h1>
+    <div class="credit2">Sandra C. 2026 著作</div>
+    <div class="msg" id="lmsg" aria-live="polite">請輸入 4 位數密碼</div>
+    <div class="pdots" id="pd"><i></i><i></i><i></i><i></i></div>
+    <div class="pad">${[1,2,3,4,5,6,7,8,9].map(n=>`<button data-n="${n}" aria-label="${n}">${n}</button>`).join('')}
+      <button class="ghost" disabled aria-hidden="true"></button><button data-n="0" aria-label="0">0</button><button class="ghost" data-del="1" aria-label="刪除">⌫</button></div>
+  </div>`;
+  document.body.appendChild(el);
+  const pd=el.querySelector('#pd'),msg=el.querySelector('#lmsg');
+  function paint(){[...pd.children].forEach((d,i)=>d.classList.toggle('on',i<code.length))}
+  function press(n){
+    if(code.length>=4)return;code+=n;paint();
+    if(code.length===4){
+      if(cyrb53('ep-lock:'+code)===LOCK_HASH){
+        unlocked=true;try{sessionStorage.setItem('ep.ok','1')}catch(e){}
+        removeEventListener('keydown',onkey);el.remove();render();
+      }else{
+        msg.textContent='密碼不對，再試一次';msg.classList.add('bad');
+        pd.classList.remove('shake');void pd.offsetWidth;pd.classList.add('shake');
+        setTimeout(()=>{code='';paint();msg.textContent='請輸入 4 位數密碼';msg.classList.remove('bad')},650);
+      }
+    }
+  }
+  el.querySelectorAll('[data-n]').forEach(b=>b.onclick=()=>press(b.dataset.n));
+  el.querySelector('[data-del]').onclick=()=>{code=code.slice(0,-1);paint()};
+  function onkey(e){if(/^[0-9]$/.test(e.key))press(e.key);else if(e.key==='Backspace'){code=code.slice(0,-1);paint()}}
+  addEventListener('keydown',onkey);
+}
+
+/* ========== offline cache helpers (only when served from the web) ========== */
+function canDownloadAll(){return !!(navigator.serviceWorker&&location.protocol.indexOf('http')===0&&!(AUD_US[1]&&AUD_UK[1]))}
+async function downloadAll(){
+  const btn=document.getElementById('dlall'),msg=document.getElementById('dlmsg');
+  if(btn)btn.disabled=true;
+  let ok=0;const N=LEVELS.length*2;
+  for(const L of LEVELS){
+    for(const accent of ['us','uk']){
+      if(msg)msg.textContent='下載中… '+ok+' / '+N+'（美式＋英式，請保持連線，不要離開這一頁）';
+      await ensurePack(L.id,accent);
+      if(packState[L.id+'|'+accent]==='ok')ok++;
+    }
+  }
+  if(msg)msg.textContent=ok===N?'完成！美式和英式發音都已存在這台 iPad，沒有網路也能練習。':'有部分音檔沒有下載成功，請連上網路後再按一次。';
+  if(btn)btn.disabled=false;
+}
+if('serviceWorker' in navigator&&location.protocol.indexOf('http')===0){
+  window.addEventListener('load',()=>{navigator.serviceWorker.register('sw.js').catch(()=>{})});
+}
+if(unlocked)render();else lockScreen();
+</script>
+</body></html>
